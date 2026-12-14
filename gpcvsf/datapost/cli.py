@@ -279,18 +279,32 @@ def _pub_cfg() -> dict:
 
 
 def _pendente(pasta, pub: dict) -> tuple[bool, bool]:
-    """(falta publicar em alguma rede?, já saiu em alguma rede?)"""
+    """(falta publicar em alguma rede?, já saiu em alguma rede?)
+
+    Usa as mesmas regras por rede do publicador (eqpost.publicar.fora_da_rede: atraso_max_dias,
+    max_por_dia, pausa_apos_recusa_h): uma rede que não recebe este vídeo agora não conta como
+    "falta", senão o piloto acordaria o celular só para o publicador dizer "agora não"."""
     import json
     from pathlib import Path
+    import sys
+    phyjs = str(Path(__file__).resolve().parents[2] / "phyjs")
+    if phyjs not in sys.path:
+        sys.path.insert(0, phyjs)
+    from eqpost.publicar import fora_da_rede
     arq = Path(pub["estado"])
     itens = json.loads(arq.read_text(encoding="utf-8"))["itens"] if arq.exists() else {}
+    estado = {"itens": itens}
     redes = [r for r, c in (pub.get("redes") or {}).items() if (c or {}).get("ativo", True)]
     falta = saiu = False
     for r in redes:
         e = itens.get(f"{pasta.name}:{r}", {})
         if e.get("status") in ("publicado", "verificar"):
             saiu = True
+        elif e.get("status") == "pulado":
+            continue
         elif e.get("tentativas", 0) < int(pub.get("max_tentativas", 3)):
+            if fora_da_rede(Path(pasta), r, pub, estado):
+                continue
             falta = True
     return falta, saiu
 

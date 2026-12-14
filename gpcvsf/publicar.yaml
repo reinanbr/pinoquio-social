@@ -28,7 +28,7 @@ publicacao:
   estado: "${PINOQUIO}/gpcvsf/publicacoes.json"
   serial: "${CELULAR_SERIAL}"
   redes:                           # ordem de publicação; "ativo: false" pula a rede
-    instagram: {conta: "${GPCVSF_INSTAGRAM}"}
+    instagram: {conta: "${GPCVSF_INSTAGRAM}", pausa_apos_recusa_h: 24}   # recusou um envio → 24 h sem tentar (como no phyjs)
     tiktok:    {conta: "${GPCVSF_TIKTOK}"}
     x:         {conta: "${GPCVSF_X}", nome: "${GPCVSF_X_NOME}"}  # nome = como aparece no "Mudar para…"
     # Kwai: o app completo (com.kwai.video), como no phyjs; ID e nome do perfil vêm do .env
