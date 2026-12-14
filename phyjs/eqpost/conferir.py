@@ -257,15 +257,22 @@ def _reduzir(img) -> np.ndarray:
 
 def pela_barra_se_preciso(res: dict, caps: list[tuple[float, np.ndarray]], dur: float) -> dict:
     """Se os quadros não decidiram, a barra de progresso decide. Só diz "cortado" com folga grande
-    (menos de 85% do arquivo): na dúvida fica inconclusivo, e o aviso pede para conferir no app."""
-    if res["resultado"] != "inconclusivo":
+    (menos de 85% do arquivo): na dúvida fica inconclusivo, e o aviso pede para conferir no app.
+
+    A barra também é o árbitro de um "cortado" dos quadros. 14/12/2026: o globo do tempo do gpcvsf
+    (20,2 s) deu "recomeça depois de ~15 s", mas o reel estava inteiro (barra: 20,2 s; os quadros
+    chegavam a 20,0 s). O globo quase igual em várias cenas fez um quadro do meio parecer o começo.
+    Num corte de verdade (Wien, 13/12: ~16 s de 57 s) a barra anda mais rápido e confirma o corte."""
+    if res["resultado"] not in ("inconclusivo", "cortado"):
         return res
     pub = pela_barra(caps)
     if pub is None:
         return res
+    quadros = res.get("motivo", "") if res["resultado"] == "cortado" else ""
     res = {**res, "metodo": "barra de progresso", "duracao_publicada": round(pub, 1), "maximo_visto": round(pub, 1)}
     if abs(pub - dur) <= FOLGA:
-        return {**res, "resultado": "completo", "motivo": f"pela barra de progresso: ~{pub:.1f} s de {dur:.1f} s"}
+        return {**res, "resultado": "completo", "motivo": f"pela barra de progresso: ~{pub:.1f} s de {dur:.1f} s"
+                + (f" (os quadros diziam: {quadros})" if quadros else "")}
     if pub < 0.85 * dur:
         return {**res, "resultado": "cortado",
                 "motivo": f"pela barra de progresso o reel tem ~{pub:.0f} s; o arquivo tem {dur:.0f} s"}

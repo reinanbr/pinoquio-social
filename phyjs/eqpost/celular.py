@@ -30,6 +30,12 @@ DIALOGO_PERMISSAO = re.compile(r"permissioncontroller", re.I)
 # Só estas permissões são concedidas automaticamente (o vídeo precisa ser lido da galeria).
 # Todo o resto — principalmente LOCALIZAÇÃO, que entregaria o país real — é negado.
 EDITAVEL = re.compile(r"(EditText|AutoCompleteTextView)$")
+
+
+def _inicio(s: str) -> str:
+    """Só letras e números do começo de um texto, em minúsculas (sem emoji, pontuação e espaços):
+    para comparar o começo da legenda com o que ficou no campo."""
+    return re.sub(r"[\W_]+", "", (s or "").lower())[:12]
 # Notificação flutuante da barra do sistema (heads-up), que cobre o topo do app aberto.
 NOTIFICACAO = re.compile(r"expandableNotificationRow$")
 PERMISSAO_MIDIA = re.compile(r"foto|v[íi]deo|m[íi]dia|photo|video|media", re.I)
@@ -475,23 +481,33 @@ class Celular:
         pausa(0.8, 1.6)
         campo = self.campo_atual(no)  # o toque pode ter aberto um editor maior em outro lugar
         trecho = texto.strip().splitlines()[0][:24].lower()
+        inicio = _inicio(texto)
 
         def entrou() -> bool:
             return not trecho or any(trecho in (n["texto"] or "").lower() for n in self.nos())
 
-        modo = None
-        if campo:
+        def comeco_certo() -> bool:
+            """O campo começa pelo nosso texto (sem letra solta antes)?"""
+            c = self.campo_atual(no)
+            return not (c and c["texto"]) or not inicio or _inicio(c["texto"]).startswith(inicio)
+
+        def colar() -> str | None:
+            c = self.campo_atual(no) or campo
+            if not c:
+                return None
             try:
                 self.d.set_clipboard(texto)
-                self.toque_longo(campo)
-                colar = self.esperar([botao("colar", "paste")], 3, [])
-                if colar:
-                    self.tocar(colar)
+                self.toque_longo(c)
+                botao_colar = self.esperar([botao("colar", "paste")], 3, [])
+                if botao_colar:
+                    self.tocar(botao_colar)
                     pausa(0.8, 1.6)
-                    modo = "colado" if entrou() else None
+                    return "colado" if entrou() else None
             except Exception:
-                modo = None
-        if not modo:  # plano B: escrita direta (substitui o que estiver no campo)
+                pass
+            return None
+
+        def escrever_direto() -> str:  # escrita pela acessibilidade (substitui o que estiver no campo)
             alvo = self.d(focused=True)
             if not alvo.exists:
                 ref = self.campo_atual(no) or campo or no
@@ -500,8 +516,25 @@ class Celular:
                 alvo.set_text(texto)
             except Exception as e:
                 raise Falha(f"o campo de texto sumiu da tela antes de escrever ({type(e).__name__})")
-            modo = "escrito"
             pausa(0.8, 1.6)
+            return "escrito"
+
+        # 14/12/2026 (Kwai, globo do gpcvsf): a tela da legenda abriu atrasada, o robô tocou de novo
+        # no "Próximo" e o campo ficou com um "g" solto; nem colar nem escrever entraram e o post não
+        # saiu. Agora: campo com texto que não é o nosso é limpo antes; colar/escrever ganham uma 2ª
+        # rodada (com o campo limpo); e o texto tem de começar pelo nosso (nada de letra solta antes).
+        if campo and campo["texto"] and not comeco_certo():
+            self._limpar_campo(no)
+        modo, inicio_ok = None, False
+        for rodada in (1, 2):
+            modo = colar() or escrever_direto()
+            inicio_ok = comeco_certo()   # conferido com o campo ainda focado (antes de fechar o teclado)
+            if entrou() and inicio_ok:
+                break
+            if rodada == 1:
+                log("    o texto não entrou direito no campo: limpando e tentando de novo")
+                self._limpar_campo(no)
+                pausa(0.8, 1.4)
         # Com o teclado aberto, "voltar" só fecha o teclado. Mas o Android às vezes ainda diz
         # "teclado aberto" depois que o app fechou o editor (Instagram, ao colar): aí "voltar"
         # sairia da tela. Só aperta se ainda houver um campo de texto na tela.
@@ -509,8 +542,24 @@ class Celular:
             self.voltar()
         if not entrou():
             raise Falha("o texto não entrou no campo")
+        if not inicio_ok:
+            raise Falha("o campo ficou com texto a mais antes da legenda")
         self._conferir_texto(no, texto)
         return modo
+
+    def _limpar_campo(self, no: dict) -> None:
+        """Apaga o que houver no campo de texto (o focado; senão o do passo)."""
+        alvo = self.d(focused=True)
+        if not alvo.exists:
+            ref = self.campo_atual(no) or no
+            alvo = self.d(resourceId=ref["id"]) if ref["id"] else self.d(className=ref["classe"])
+        try:
+            alvo.clear_text()
+        except Exception:
+            try:
+                alvo.set_text("")
+            except Exception:
+                pass
 
     def _conferir_texto(self, no: dict, texto: str) -> None:
         """Avisa se o app cortou o texto (ex.: TikTok descarta hashtags além do limite)."""

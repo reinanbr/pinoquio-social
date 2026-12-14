@@ -527,7 +527,27 @@ def garantir_conta(cel: Celular, app: dict, pacote: str, aquecer: int = 0) -> st
             cel.fechar_aviso(cel.nos(), avisos)
             log(f"    olhando o feed ({aquecer} deslizes)")
             cel.aquecer(aquecer, pacote)
-        rodar(cel, conta["ver"], {}, avisos)
+        try:
+            rodar(cel, conta["ver"], {}, avisos)
+        except Falha as e:
+            # 14/12/2026 (globo do gpcvsf): no olhar do feed, o TikTok abriu o menu de um vídeo
+            # ("Baixar / Não tenho interesse…") e o Kwai entrou numa live; a aba Perfil ficou escondida
+            # e o post não saiu. Voltar fecha a folha / sai da live; se nem assim, o app é fechado e
+            # aberto de novo (sem rolar o feed).
+            log(f"    {e}: voltando para a tela do app")
+            for _ in range(2):
+                cel.voltar()
+                pausa(1.2, 2.0)
+            try:
+                if cel.em_primeiro_plano() != pacote:
+                    cel.abrir_app(pacote)
+                    pausa(2, 3)
+                rodar(cel, conta["ver"], {}, avisos)
+            except Falha:
+                log("    ainda sem a tela da conta: fechando o app e abrindo de novo")
+                cel.fechar_app(pacote)
+                pausa(1.5, 2.5)
+                continue
         if cel.esperar(conta["ativa"], 15, avisos):
             return "trocada" if trocou else "certa"
         if trocou:

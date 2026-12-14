@@ -27,6 +27,7 @@ trocar o post que já está no ar exige apagar e repostar, e isso precisa do OK 
 | O quê | Onde |
 |---|---|
 | Satélite recusa imagem cortada: mede a área mostrada antes de virar vídeo, desliza a caixa para o lado com dados ou troca de cena; camada viva e urbana lado a lado | `datapost/templates/satellite_view.py` (`c79ee23`) |
+| **Globo do tempo, 4º post de 14/12** (pedido do usuário): `world-weather` com a chuva no Brasil (NOAA GFS). Instagram 15:01, X 15:06, YouTube 15:11, TikTok 15:23; Kwai com 2 tentativas com erro, falta 1. O "cortado" do Instagram foi alarme falso (conferido: 20,2 s de 20,2 s) | pacote `saida/2026-12-14_globo` (slot extra "globo", ordem 4) |
 | **Uma camada por vídeo, com cortina sobre a cor real** (pedido de 14/12): cidade → só a camada urbana; mata e natureza → só a camada viva; as duas não aparecem mais lado a lado. Agricultura continua com a camada agrícola. Prévias conferidas: Floresta Amazônica (viva) e Plano Piloto (urbana) | `datapost/templates/satellite_view.py` (este commit) |
 | Exigência de cobertura subiu de 99,5% para **99,9%** | `satellite_view.py`, `COBERTURA_MIN` (este commit) |
 | Verificador do eqpost antes de subir (zona segura "bloquear") | `publicar.yaml` (`ccdfc60`) |

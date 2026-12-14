@@ -73,6 +73,9 @@ funciona agora.
 | O limite de 1 por dia só era aplicado com o celular já acordado (o piloto acordaria o celular só para anotar "pulado") | Atraso, limite por dia e pausa viraram uma regra só (`fora_da_rede`), que o piloto também consulta antes de escolher o post |
 | Não dava para saber por qual país a internet saía em cada envio antigo | Cada registro em `publicacoes.json` guarda `saida_internet` (país, cidade e VPN ligada ou não) |
 | A conferência no app gravava o perfil em vez do reel: o toque seco (`d.click`) na miniatura parou de abrir o reel ("o vídeo na tela não foi reconhecido": gpcvsf 10:43 de 14/12, e provavelmente o phyjs das 07:39) | Toque humano na parte de cima da miniatura, com uma 2ª tentativa; se não abrir, o aviso diz isso. Testado no próprio código do robô às 14:38 (gpcvsf: inteiro, 20,6 s pela barra) e às 14:41 (phyjs: inteiro, 55,0 s pelos quadros) |
+| Globo do tempo do gpcvsf (14/12, 15:01): a conferência no app disse "cortado, recomeça em ~15 s", mas o reel estava inteiro (conferido à mão: 20,2 s pela barra, quadros até 20,0 s). O globo quase igual em várias cenas fez um quadro do meio parecer o começo | A barra de progresso também arbitra o "cortado" dos quadros (`conferir.pela_barra_se_preciso`): se ela mede a duração do arquivo, vale "completo"; num corte de verdade ela confirma o corte |
+| TikTok e Kwai do globo (14/12, 15:03 e 15:07): no "olhar o feed" antes de publicar, o TikTok abriu o menu de um vídeo e o Kwai entrou numa live; a aba Perfil ficou escondida e o post não saiu | `garantir_conta`: se a aba Perfil não aparece, volta duas vezes e tenta de novo; se nem assim, fecha o app e abre de novo, sem rolar o feed |
+| Kwai do globo (14/12, 15:36): a tela da legenda abriu atrasada, o robô tocou de novo no "Próximo" e o campo ficou com um "g" solto; nem colar nem escrever entraram | `Celular.escrever`: campo com texto que não é o nosso é limpo antes; colar/escrever ganham uma 2ª rodada com o campo limpo; e o texto tem de começar pela legenda (nada de letra solta antes), senão o post não sai |
 | Conferência no app "inconclusiva" no reel do eq_onda (fundo de papel liso, quadros parecidos) | Reserva pela barra de progresso do app (`conferir.pela_barra`): duração = largura da tela ÷ velocidade da barra. Testada nas capturas de 14/12: 55,3 s medidos, 55,3 s no arquivo; nas capturas sem reel tocando, não acha nada. Só diz "cortado" abaixo de 85% do arquivo |
 
 Além disso, o Kwai do blue_sky falhou às 05:08. Não foi o robô: o celular recebeu toques de fora
@@ -121,6 +124,24 @@ Conclusão:
   14:38: inteiro (20,6 s de 20,6 s) e com legenda. Faltam 15:30 e 20:00.
 - Tudo saiu pela VPN, saída EUA (Seattle). O celular esquentou duas vezes (status térmico 3) e
   descansou de tela apagada, como previsto.
+- gpcvsf, 4º post pedido pelo usuário: globo do tempo (chuva no Brasil). Instagram 15:01 (inteiro,
+  conferido à mão), X 15:06, YouTube 15:11, TikTok 15:23 (2ª tentativa). Kwai: 2 tentativas com
+  erro (aba Perfil escondida por uma live; depois a legenda não entrou); falta 1, com o código
+  corrigido.
+
+### Pinóquio Social: um só projeto (14/12, 15:40)
+
+- As cinco marcas viraram um só projeto aberto, o **Pinóquio Social** (GPL-3.0, pt-BR, público
+  no GitHub como `reinanbr/pinoquio-social`). Cada marca é uma pasta: `phyjs/`, `gpcvsf/`,
+  `invest/`, `ilumitvale/`, `cminme/`.
+- PIN do celular, contas de cada rede e número de série saíram do código e foram para o `.env`
+  da raiz, que fica fora do git (modelo em `.env.example`).
+- Às 15:41 os pilotos antigos foram parados, sem nenhum post em andamento.
+- Às 15:43 os pilotos voltaram pela pasta nova (`deploy/instalar.sh`), com o histórico de
+  publicações, os vídeos gerados e as músicas copiados. As cinco marcas leram o histórico certo:
+  - phyjs: último post às 12:53;
+  - gpcvsf: próximo, o post das 15:30.
+- As pastas antigas ficam como backup e não são mais usadas.
 
 ### Pendências e decisões do usuário
 
