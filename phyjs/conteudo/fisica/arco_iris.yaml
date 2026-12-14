@@ -1,0 +1,24 @@
+# Conceito do dia — escrito direto em português
+id: arco_iris
+tipo: conceito
+idioma: pt
+ordem: 15
+titulo: Como Se Forma o Arco-Íris
+gancho: Por que o arco-íris é sempre um *arco*, e sempre do lado oposto ao Sol?
+equacao: '\theta \approx 42^{\circ}'
+tags: [arcoiris, luz, optica]
+legenda: >
+  Cada gota de chuva refrata, reflete e dispersa a luz do Sol, que volta concentrada perto de 42° da
+  direção oposta ao Sol. Todas as gotas nesse ângulo formam um círculo, e o chão esconde a metade de baixo.
+capitulos:
+  - texto: Cada gota de chuva é um pequeno prisma. A luz do Sol entra, reflete lá dentro e sai.
+  - texto: Na entrada e na saída, cada cor se desvia um pouco diferente. É a *dispersão*.
+  - texto: A luz volta concentrada perto de 42° da direção oposta ao Sol, o vermelho por fora e o violeta por dentro.
+    tex: '\theta \approx 42^{\circ}'
+  - texto: As gotas a 42° dessa direção formam um *círculo*, e o chão esconde a parte de baixo.
+  - texto: Por isso ele aparece com o Sol nas suas costas, e mais no começo ou no fim do dia.
+  - ano: 1637
+    texto: René Descartes explicou esse ângulo em 1637. Newton depois explicou as cores.
+curiosidade: Às vezes aparece um segundo arco, mais fraco, perto de 51°, com as cores *invertidas*. Entre os dois, o céu fica mais escuro.
+fontes:
+  - 'Descartes, R. (1637). Les Météores, Discurso VIII.'

@@ -1,0 +1,24 @@
+# Tradução pt-BR de point_999.yaml (mesmo id); vírgula decimal
+id: point_999
+tipo: prova
+ordem: 7
+titulo: 0,999... = 1
+gancho: 0,999... é igual a 1. Não aproximadamente. *Exatamente* 1.
+equacao: '0{,}999\ldots = 1'
+tags: [dizimaperiodica, numeros]
+legenda: >
+  Uma das provas mais curtas e mais discutidas da matemática da escola. A versão rigorosa usa a
+  série 9/10 + 9/100 + 9/1000 + … = 1 e chega ao mesmo resultado.
+passos:
+  - tex: 'x = 0{,}999\ldots'
+    nota: Chame o número de x.
+  - tex: '10x = 9{,}999\ldots'
+    nota: Multiplique por 10, e a vírgula anda uma casa.
+  - tex: '10x - x = 9{,}999\ldots - 0{,}999\ldots'
+    nota: Subtraia x dos dois lados.
+  - tex: '9x = 9'
+    nota: As caudas infinitas de 9 se cancelam.
+  - tex: 'x = 1'
+    nota: Divida por 9...
+  - tex: '0{,}999\ldots = 1'
+    nota: Não cabe nenhum número entre eles, então são *o mesmo número*.

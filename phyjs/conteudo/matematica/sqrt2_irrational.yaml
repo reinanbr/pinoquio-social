@@ -1,0 +1,28 @@
+id: sqrt2_irrational
+tipo: prova
+ordem: 8
+titulo: Why √2 Is Irrational
+gancho: The diagonal of a square hides a number that *no fraction* can ever write.
+equacao: '\sqrt{2} \notin \mathbb{Q}'
+diagrama: quadrado_diagonal
+tags: [irrationalnumbers, proof]
+legenda: >
+  A proof by contradiction known since ancient Greece: assume √2 is a fraction p/q in lowest terms
+  and show that p and q would both have to be even, which is impossible.
+passos:
+  - etapa: mostrar
+    tex: '\sqrt{2} = \frac{p}{q}'
+    nota: Suppose √2 is a fraction p/q in lowest terms.
+  - tex: '2 = \frac{p^2}{q^2}'
+    nota: Square both sides.
+  - tex: 'p^2 = 2q^2'
+    nota: So p² is even, which means p is even too.
+  - tex: 'p = 2k'
+    nota: If p is even, we can write p = 2k.
+  - tex: '4k^2 = 2q^2'
+    nota: Substitute p = 2k into the equation...
+  - tex: 'q^2 = 2k^2'
+    nota: So q² is even, and *q is even too*!
+  - etapa: destacar
+    tex: '\sqrt{2} \notin \mathbb{Q}'
+    nota: But p/q was in lowest terms, so both can't be even. Contradiction! √2 is irrational.

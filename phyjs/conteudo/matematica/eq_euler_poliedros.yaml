@@ -1,0 +1,38 @@
+# Equação do dia — escrito direto em português
+id: eq_euler_poliedros
+tipo: equacao
+idioma: pt
+ordem: 4
+titulo: A Relação de Euler
+gancho: Conte cantos, arestas e faces de um poliedro. A conta *sempre* dá 2.
+equacao: 'V - A + F = 2'
+tags: [geometria, poliedros, euler]
+legenda: >
+  Relação de Euler: em todo poliedro convexo, vértices menos arestas mais faces é igual a 2. Vale
+  para o cubo, para a pirâmide e até para a bola de futebol.
+simbolos:
+  - tex: V
+    nome: vértices
+    texto: Os cantos, onde as arestas se encontram.
+  - tex: A
+    nome: arestas
+    texto: As linhas onde duas faces se encontram.
+  - tex: F
+    nome: faces
+    texto: As superfícies planas que formam o sólido.
+  - tex: '2'
+    nome: sempre 2
+    texto: Para *qualquer* poliedro convexo, grande ou pequeno.
+exemplo:
+  - tex: '8 - 12 + 6 = 2'
+    nota: 'Cubo: 8 vértices, 12 arestas, 6 faces.'
+  - tex: '60 - 90 + 32 = 2'
+    nota: 'Bola de futebol: 60 vértices, 90 arestas e 32 faces (12 pentágonos e 20 hexágonos).'
+curiosidade: Num poliedro com um túnel no meio, em forma de anel, a mesma conta dá 0 em vez de 2.
+fontes:
+  - 'Euler, L. (1758). "Elementa doctrinae solidorum." Novi Commentarii Academiae Scientiarum Petropolitanae 4.'
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidades:
+  - "Euler contou essa relação numa *carta* ao matemático Goldbach, em 1750."
+  - "Só existem *5 poliedros regulares*, os sólidos de Platão. Essa fórmula ajuda a provar isso."

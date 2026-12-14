@@ -1,0 +1,41 @@
+# Tradução pt-BR de wien_law.yaml (mesmo id)
+# 14/12/2026: refeito (o reel do Instagram saiu cortado duas vezes) em outro visual e outra faixa,
+# com os conceitos revistos: corpo negro ideal, mais quente = mais luz E pico mais curto, o pico do
+# Sol fica no verde-azulado (não "no meio" do visível), sem o ano 1893 parado em cima do Sol e das
+# estrelas, e a curiosidade certa: não existem estrelas verdes. Depois (pedido do mesmo dia): blocos
+# ligados uns aos outros e quatro curiosidades conferidas (Teff do fundo cósmico 2,725 K → 1,06 mm;
+# 30.000 K → 97 nm; Órion nasce no começo da noite em dezembro nos dois hemisférios).
+id: wien_law
+tipo: conceito
+ordem: 2
+estilo: lousa
+trilha: Mountains
+titulo: Por Que as Estrelas Têm Cores Diferentes
+gancho: Por que algumas estrelas são *vermelhas* e outras *azuis*? Uma equação curtinha explica.
+equacao: '\lambda_{\max} = \frac{b}{T}'
+diagrama: corpo_negro
+tags: [leidewien, estrelas, luz]
+legenda: >
+  Lei do deslocamento de Wien: o comprimento de onda em que um corpo negro mais brilha é inversamente
+  proporcional à sua temperatura. As estrelas se comportam quase como corpos negros, por isso a lei
+  explica as cores delas, da vermelho-alaranjada Betelgeuse à branco-azulada Rigel, e também por que
+  câmeras térmicas enxergam você no escuro.
+capitulos:
+  - etapa: curvas
+    texto: Todo corpo emite luz térmica. Num corpo negro ideal, e as estrelas chegam perto disso, a curva só depende da *temperatura*.
+  - etapa: picos
+    texto: Mais quente, mais luz, e o pico vai para ondas mais curtas, do vermelho ao amarelo e ao azul.
+  - texto: Essa é a lei de Wien, descoberta por Wilhelm Wien em 1893.
+    tex: '\lambda_{\max} = \frac{2{,}898 \times 10^{-3}\ \mathrm{m \cdot K}}{T}'
+  - texto: Funciona com o Sol. A superfície dele, a cerca de 5.800 K, tem o pico perto de 500 nm, no verde-azulado.
+    tex: '\lambda_{\max} \approx 500\ \mathrm{nm}'
+  - texto: E dá para ver a olho nu. Betelgeuse, a cerca de 3.500 K, é vermelho-alaranjada. Rigel, a uns 12.000 K, é branco-azulada.
+  - texto: E você? A 310 K, seu corpo também brilha, no infravermelho. É isso que as *câmeras térmicas* veem.
+    tex: '\lambda_{\max} \approx 9{,}3\ \mu\mathrm{m}'
+curiosidade: Não existem estrelas verdes. Com o pico no verde, a estrela emite todas as cores juntas e parece branca, como o Sol.
+curiosidades:
+  - A luz mais antiga do Universo, a radiação cósmica de fundo, está a 2,7 K. O pico dela fica perto de 1 mm, nas *micro-ondas*.
+  - As estrelas mais quentes passam de 30.000 K. O pico delas fica no *ultravioleta*, invisível para nós.
+  - Betelgeuse e Rigel ficam em *Órion*, que aparece nas noites de dezembro. Compare as cores hoje à noite.
+fontes:
+  - 'Wien, W. (1893). "Eine neue Beziehung der Strahlung schwarzer Körper zum zweiten Hauptsatz der Wärmetheorie." Sitzungsberichte der Preußischen Akademie der Wissenschaften zu Berlin, p. 55–62.'

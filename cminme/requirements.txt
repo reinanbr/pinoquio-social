@@ -1,0 +1,6 @@
+instaloader==4.16.1
+cryptography==51.0.1
+nudenet==3.4.2
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+uiautomator2==3.9.0

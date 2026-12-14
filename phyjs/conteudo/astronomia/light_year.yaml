@@ -1,0 +1,21 @@
+id: light_year
+tipo: conceito
+ordem: 1
+titulo: What Is a Light-Year?
+gancho: A light-year measures *distance*, not time. And looking at the sky means looking into the past.
+equacao: '1\ \mathrm{ly} \approx 9.46 \times 10^{12}\ \mathrm{km}'
+tags: [lightyear, cosmicdistances]
+legenda: >
+  A light-year is a distance: about 9.46 trillion km, how far light travels in one year. Because
+  light takes time to reach us, every look at the night sky is a look into the past.
+capitulos:
+  - texto: Light is the fastest thing in the universe. It covers almost 300,000 km every second.
+    tex: 'c \approx 3 \times 10^5\ \mathrm{km/s}'
+  - texto: A light-year is the distance light travels in one year.
+    tex: 'd = c \times 1\ \mathrm{year}'
+  - texto: That's about 9.46 trillion kilometers.
+    tex: '1\ \mathrm{ly} \approx 9.46 \times 10^{12}\ \mathrm{km}'
+  - texto: Sunlight takes about 8 minutes and 20 seconds to reach us. You always see the Sun as it was *8 minutes ago*.
+  - texto: The nearest star, Proxima Centauri, is 4.2 light-years away. The light you see left it over 4 years ago.
+  - texto: The Andromeda Galaxy is 2.5 million light-years away. Its light left when our *early human ancestors* walked the Earth.
+curiosidade: With telescopes like JWST we see galaxies whose light has traveled for more than 13 billion years.

@@ -1,0 +1,24 @@
+id: geometric_series
+tipo: prova
+ordem: 10
+titulo: Infinitely Many Numbers That Add Up to 1
+gancho: Add up *infinitely many* numbers and get exactly 1? You can, and you can see it.
+equacao: '\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \cdots = 1'
+diagrama: serie_geometrica
+tags: [geometricseries, infinity, zenoparadox]
+legenda: >
+  This is math's answer to Zeno's paradox: infinitely many steps, each half the previous one, fit
+  inside a finite distance. The picture and the algebra tell the same story.
+passos:
+  - etapa: quadrado
+    tex: 'S = \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \cdots'
+    nota: A square with area 1. Shade half, then half of what's left...
+  - etapa: preencher
+    nota: Each piece is half the previous one, and none ever leaves the square.
+  - tex: '2S = 1 + \frac{1}{2} + \frac{1}{4} + \cdots'
+    nota: Now the algebra. Multiply everything by 2.
+  - tex: '2S = 1 + S'
+    nota: After the 1, the sum S shows up again!
+  - etapa: total
+    tex: 'S = 1'
+    nota: So S = 1, the whole square.

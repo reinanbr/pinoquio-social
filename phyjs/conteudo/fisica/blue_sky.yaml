@@ -1,0 +1,30 @@
+id: blue_sky
+tipo: conceito
+ordem: 5
+titulo: Why Is the Sky Blue?
+gancho: Why is the sky blue and not violet? The answer is a *fourth power*.
+equacao: 'I \propto \frac{1}{\lambda^4}'
+tags: [bluesky, rayleighscattering, light]
+legenda: >
+  Rayleigh scattering: molecules much smaller than the wavelength scatter short wavelengths far
+  more strongly, with intensity proportional to 1/λ⁴. That's why the sky is blue, sunsets are red,
+  and sunsets on Mars are blue.
+capitulos:
+  - texto: Sunlight looks white, but it contains every color, from violet to red.
+  - texto: Air molecules are much smaller than light's wavelength. They scatter it in all directions. This is *Rayleigh scattering*.
+  - ano: 1871
+    texto: Lord Rayleigh showed in 1871 that the scattering strength goes as 1 over the wavelength to the fourth power.
+    tex: 'I \propto \frac{1}{\lambda^4}'
+  - texto: Blue light at 450 nm versus red at 700 nm. Blue is scattered almost 6 times more.
+    tex: '\left(\frac{700}{450}\right)^4 \approx 5.9'
+  - texto: So scattered blue light reaches your eyes from *every direction* of the sky.
+  - texto: Violet scatters even more, but sunlight has less violet, and our eyes are less sensitive to it.
+  - texto: At sunset, light crosses much more air. The blue is scattered away, and the *reds and oranges* get through.
+curiosidade: On Mars it's the other way around. Fine dust makes the daytime sky butterscotch and the sunsets blue.
+fontes:
+  - 'Strutt, J. W. (Lord Rayleigh) (1871). "On the light from the sky, its polarization and colour." Phil. Mag. 41, 107–120.'
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidades:
+  - "Near the horizon the sky looks *paler*. There the light crosses much more air and scatters again, mixing the colors."
+  - "The Moon has no atmosphere. That's why its sky is *black*, even in daytime."

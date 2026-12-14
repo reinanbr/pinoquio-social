@@ -1,0 +1,34 @@
+# Tradução pt-BR de quadratic_history.yaml (mesmo id); no Brasil: "fórmula de Bhaskara"
+id: quadratic_history
+tipo: historia
+ordem: 6
+titulo: A Fórmula de Bhaskara Tem 4.000 Anos
+gancho: A fórmula de Bhaskara que você aprendeu na escola tem *quase 4.000 anos*.
+equacao: 'x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}'
+assinatura: Babilônia → Índia → Bagdá → Europa
+tags: [bhaskara, historiadamatematica, algebra]
+legenda: >
+  Equações do 2º grau são resolvidas há quase 4.000 anos. O método passou por matemáticos babilônios,
+  indianos e do mundo islâmico muito antes de alguém escrevê-lo com letras.
+capitulos:
+  - ano: -1800
+    ano_texto: c. 1800 a.C.
+    texto: Há quase 4.000 anos, escribas babilônios já resolviam problemas do 2º grau em *tábuas de argila*.
+  - ano: 628
+    texto: O indiano Brahmagupta descreve uma regra para resolvê-las, com palavras em vez de símbolos.
+  - ano: 820
+    ano_texto: c. 820
+    texto: Em Bagdá, al-Khwarizmi as resolve *completando o quadrado*, literalmente, com figuras geométricas.
+  - texto: O nome dele nos deu a palavra algoritmo. O título do seu livro nos deu a palavra álgebra.
+  - ano: 1150
+    ano_texto: século XII
+    texto: Na Índia, Bhaskara II também escreve sobre essas equações. No Brasil, a fórmula ainda leva o nome dele.
+  - ano: 1591
+    texto: François Viète passa a usar letras tanto para as incógnitas quanto para as quantidades conhecidas.
+  - ano: 1637
+    texto: Descartes escolhe x, y, z para as incógnitas e a, b, c para as constantes. A notação de hoje.
+    tex: 'ax^2 + bx + c = 0'
+curiosidade: Sem números negativos, al-Khwarizmi tratava 6 tipos de equação do 2º grau separadamente.
+fontes:
+  - 'Katz, V. J. (2009). A History of Mathematics. Addison-Wesley.'
+  - 'Boyer, C. B.; Merzbach, U. C. (2011). A History of Mathematics. Wiley.'

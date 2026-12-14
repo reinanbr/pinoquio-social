@@ -1,0 +1,12 @@
+[Unit]
+Description=Piloto automático do gpcvsf (gpcvsf): publica cada post na hora certa pelo celular
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@RAIZ@/gpcvsf
+ExecStart=/usr/bin/systemd-inhibit --what=sleep:idle --who=datapost --why="publicando vídeos pelo celular" /usr/bin/python3 -m datapost piloto
+StandardOutput=append:@RAIZ@/gpcvsf/saida/piloto.log
+StandardError=append:@RAIZ@/gpcvsf/saida/piloto.log
+Nice=5
+TimeoutStartSec=3h

@@ -1,0 +1,31 @@
+id: quadratic_formula
+tipo: prova
+ordem: 5
+titulo: Deriving the Quadratic Formula
+gancho: Where does the *quadratic formula* come from? 7 steps, no memorizing.
+equacao: 'x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}'
+tags: [quadraticformula, algebra]
+legenda: >
+  You don't need to memorize it: it falls out of completing the square. Add b²/4a² to both
+  sides and the left side becomes a perfect square.
+passos:
+  - tex: 'ax^2 + bx + c = 0'
+    nota: Any quadratic equation, with a ≠ 0.
+  - tex: 'x^2 + \frac{b}{a}x + \frac{c}{a} = 0'
+    nota: Divide everything by a.
+  - tex: 'x^2 + \frac{b}{a}x = -\frac{c}{a}'
+    nota: Move c/a to the other side.
+  - tex: 'x^2 + \frac{b}{a}x + \frac{b^2}{4a^2} = \frac{b^2}{4a^2} - \frac{c}{a}'
+    nota: Add b²/4a² to both sides to *complete the square*.
+  - tex: '\left(x + \frac{b}{2a}\right)^2 = \frac{b^2 - 4ac}{4a^2}'
+    nota: The left side is now a perfect square.
+  - tex: 'x + \frac{b}{2a} = \pm\frac{\sqrt{b^2 - 4ac}}{2a}'
+    nota: Take the square root of both sides (±).
+  - tex: 'x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}'
+    nota: Isolate x. There it is!
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidade: "Calling it *Bhaskara's formula* is a Brazilian custom. The Indian mathematician lived in the 12th century, and the formula is older than him."
+curiosidades:
+  - "The *Babylonians* already solved quadratic problems by completing the square, almost 4,000 years ago."
+  - "For *5th degree* equations there is no formula like this, using only roots. Niels Abel proved it in 1824."

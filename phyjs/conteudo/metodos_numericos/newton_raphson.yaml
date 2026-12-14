@@ -1,0 +1,29 @@
+id: newton_raphson
+tipo: prova
+ordem: 1
+titulo: "Newton's Method: √2 in 4 Steps"
+gancho: How does a computer find √2? With a 300-year-old trick that *doubles the correct digits* every step.
+equacao: 'x_{n+1} = x_n - \frac{f(x_n)}{f''(x_n)}'
+diagrama: newton_raphson
+conclusao: CONVERGED
+tags: [newtonsmethod, rootfinding]
+legenda: >
+  Newton–Raphson: replace the curve with its tangent line and jump to where the tangent hits zero.
+  For √2 it becomes the ancient "Babylonian" (Heron's) method, which averages x and 2/x. Convergence is
+  quadratic: the number of correct digits roughly doubles every step.
+passos:
+  - etapa: curva
+    tex: 'f(x) = x^2 - 2'
+    nota: We want √2, the point where f(x) = x² − 2 crosses zero.
+  - tex: 'x_{n+1} = x_n - \frac{f(x_n)}{f''(x_n)}'
+    nota: The idea. Follow the tangent line down to where it hits the x-axis.
+  - etapa: iterar
+    tex: 'x_{n+1} = \frac{1}{2}\left(x_n + \frac{2}{x_n}\right)'
+    nota: With f′(x) = 2x the update becomes an average. Start at x₀ = 2.
+  - tex: 'x_1 = 1.5,\quad x_2 = 1.41666\ldots'
+    nota: Each tangent lands closer to the root.
+  - etapa: raiz
+    tex: 'x_3 = 1.4142156\ldots'
+    nota: The number of correct digits roughly *doubles* each step.
+  - tex: 'x_4 = 1.41421356237\ldots'
+    nota: After just 4 steps, 11 correct decimal places.

@@ -1,0 +1,17 @@
+# ambiente
+.venv/
+__pycache__/
+*.pyc
+
+# conteúdo de terceiros e gerado (fica só na máquina): posts baixados, vídeos, músicas
+downloads/
+publicar/
+musicas/
+analise_posts.json
+revisao.json
+*.log
+saida/
+
+# lista de quem autorizou a divulgação (dado pessoal: fica só na máquina)
+contas_autorizadas.txt
+contas_maiores.txt

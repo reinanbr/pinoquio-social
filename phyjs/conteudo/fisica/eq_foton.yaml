@@ -1,0 +1,32 @@
+# Equação do dia — escrito direto em português
+id: eq_foton
+tipo: equacao
+idioma: pt
+ordem: 12
+titulo: A Energia do Fóton
+gancho: Por que a luz *ultravioleta* queima a pele e a luz vermelha não?
+equacao: 'E = h \cdot f'
+tags: [luz, fisicaquantica, planck]
+legenda: >
+  E = h·f, a relação de Planck: a luz chega em pacotes, os fótons, e a energia de cada um é
+  proporcional à frequência. Fótons ultravioleta carregam energia bastante para danificar o DNA.
+simbolos:
+  - tex: E
+    nome: energia do fóton
+    texto: A energia de *um único* pacote de luz.
+    unidade: '\mathrm{J}'
+  - tex: h
+    nome: constante de Planck
+    texto: 6,63 × 10⁻³⁴. O "tamanho" de cada pacote de energia.
+    unidade: '\mathrm{J \cdot s}'
+  - tex: f
+    nome: frequência
+    texto: Quanto maior a frequência da luz, mais energia por fóton.
+    unidade: '\mathrm{Hz}'
+exemplo:
+  - tex: ['E_{\mathrm{vermelho}} \approx 2{,}8 \times 10^{-19}\ \mathrm{J}', 'E_{\mathrm{UV}} \approx 6{,}6 \times 10^{-19}\ \mathrm{J}']
+    nota: Um fóton ultravioleta (300 nm) tem mais que o dobro da energia de um vermelho (700 nm).
+curiosidade: Einstein ganhou o Nobel de 1921 por usar essa ideia para explicar o efeito fotoelétrico, não pela relatividade.
+fontes:
+  - 'Planck, M. (1901). Annalen der Physik 309(3).'
+  - 'The Nobel Prize in Physics 1921 — nobelprize.org'

@@ -1,0 +1,31 @@
+# Equação do dia — escrito direto em português
+id: eq_quadrado_soma
+tipo: equacao
+idioma: pt
+ordem: 8
+titulo: O Quadrado da Soma
+gancho: (a + b)² *não* é a² + b². Falta um pedaço que quase todo mundo esquece.
+equacao: '(a + b)^2 = a^2 + 2ab + b^2'
+tags: [algebra, produtosnotaveis, enem]
+legenda: >
+  (a + b)² = a² + 2ab + b², o primeiro produto notável. Geometricamente: um quadrado de lado a + b
+  é feito de um quadrado a², um quadrado b² e dois retângulos a × b.
+simbolos:
+  - tex: '(a + b)^2'
+    nome: quadrado da soma
+    texto: A área de um quadrado de lado a + b.
+  - tex: 'a^2'
+    nome: quadrado de lado a
+    texto: Um pedaço do quadrado grande.
+  - tex: 'b^2'
+    nome: quadrado de lado b
+    texto: Outro pedaço, no canto oposto.
+  - tex: '2ab'
+    nome: dois retângulos
+    texto: Dois retângulos a × b. É o pedaço que *todo mundo esquece*.
+exemplo:
+  - tex: ['(3 + 4)^2 = 7^2 = 49', '9 + 24 + 16 = 49']
+    nota: Com a = 3 e b = 4, dá 49. Sem o 2ab, daria só 25.
+curiosidade: Euclides já mostrava essa identidade com quadrados e retângulos nos Elementos, por volta de 300 a.C.
+fontes:
+  - 'Euclides, Elementos, Livro II, Proposição 4.'

@@ -1,0 +1,36 @@
+# Equação do dia — escrito direto em português
+id: eq_onda
+tipo: equacao
+idioma: pt
+ordem: 5
+titulo: A Equação Fundamental da Onda
+gancho: O seu *Wi-Fi* e a sua *rádio FM* obedecem à mesma equação.
+equacao: 'v = \lambda \cdot f'
+tags: [ondas, ondulatoria, wifi]
+legenda: >
+  v = λ·f: a velocidade de uma onda é o comprimento de onda vezes a frequência. Para ondas de
+  rádio, que andam na velocidade da luz, mais frequência significa ondas mais curtas.
+simbolos:
+  - tex: v
+    nome: velocidade
+    texto: Quão rápido a onda anda. Ondas de rádio andam na velocidade da luz.
+    unidade: '\mathrm{m/s}'
+  - tex: '\lambda'
+    nome: comprimento de onda
+    texto: A distância entre duas cristas seguidas.
+    unidade: '\mathrm{m}'
+  - tex: f
+    nome: frequência
+    texto: Quantas cristas passam por segundo.
+    unidade: '\mathrm{Hz}'
+exemplo:
+  - tex: '\lambda = \frac{3 \times 10^8}{100 \times 10^6} = 3\ \mathrm{m}'
+    nota: Uma rádio FM em 100 MHz transmite ondas de 3 metros.
+  - tex: '\lambda = \frac{3 \times 10^8}{2{,}4 \times 10^9} = 0{,}125\ \mathrm{m}'
+    nota: O Wi-Fi em 2,4 GHz usa ondas de 12,5 centímetros.
+curiosidade: O forno de micro-ondas trabalha em 2,45 GHz, quase a mesma frequência do Wi-Fi.
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidades:
+  - "A luz visível vibra uns *500 trilhões* de vezes por segundo. A mesma conta dá ondas de 0,0006 mm."
+  - "No ar, o som anda a uns 343 m/s. A nota *lá* de 440 Hz tem onda de cerca de 78 cm."

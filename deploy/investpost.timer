@@ -1,0 +1,11 @@
+[Unit]
+Description=Run investpost every day after the US close data settles
+
+[Timer]
+# 06:30 local time: Asia has closed, Europe/US closes from the previous session are final,
+# ECB rates are from the previous working day. Adjust to your time zone / posting schedule.
+OnCalendar=*-*-* 06:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

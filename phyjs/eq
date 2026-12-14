@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Atalho: ./eq <comando>  (usa o ambiente virtual do projeto)
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PATH="$HOME/.local/bin:$PATH"   # LaTeX (TinyTeX) instalado pelo usuário, se houver
+cd "$DIR"
+exec "$DIR/.venv/bin/python" -m eqpost "$@"

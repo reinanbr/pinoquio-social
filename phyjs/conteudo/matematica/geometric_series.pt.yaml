@@ -1,0 +1,25 @@
+# Tradução pt-BR de geometric_series.yaml (mesmo id)
+id: geometric_series
+tipo: prova
+ordem: 10
+titulo: Infinitos Números Que Somam 1
+gancho: Somar *infinitos* números e dar exatamente 1? Dá, e dá para ver.
+equacao: '\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \cdots = 1'
+diagrama: serie_geometrica
+tags: [seriegeometrica, infinito, paradoxodezenao]
+legenda: >
+  É a resposta da matemática ao paradoxo de Zenão: infinitos passos, cada um com metade do anterior,
+  cabem numa distância finita. O desenho e a álgebra contam a mesma história.
+passos:
+  - etapa: quadrado
+    tex: 'S = \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \cdots'
+    nota: Um quadrado de área 1. Pinte metade, depois metade do que sobrou…
+  - etapa: preencher
+    nota: Cada pedaço é metade do anterior, e nenhum sai do quadrado.
+  - tex: '2S = 1 + \frac{1}{2} + \frac{1}{4} + \cdots'
+    nota: Agora a álgebra. Multiplique tudo por 2.
+  - tex: '2S = 1 + S'
+    nota: Depois do 1, a soma S aparece de novo!
+  - etapa: total
+    tex: 'S = 1'
+    nota: Então S = 1, o quadrado inteiro.

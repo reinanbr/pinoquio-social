@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.cache/
+saida/
+# estado local (o que já saiu, o que já foi publicado)
+usados.json
+publicacoes.json
+.sem_conteudo.json
+*.tmp
+*.lock

@@ -1,0 +1,27 @@
+# Tradução pt-BR de emc2.yaml (mesmo id)
+id: emc2
+tipo: historia
+ordem: 1
+titulo: A História de E = mc²
+gancho: Um funcionário de escritório de patentes, de 26 anos, escreveu a *equação mais famosa do mundo* em 3 páginas.
+equacao: 'E = mc^2'
+personagem: Albert Einstein
+ano: 1905
+tags: [einstein, relatividade]
+legenda: >
+  Em 1905, o "ano milagroso" de Einstein, um artigo de três páginas mostrou que massa e energia são
+  equivalentes. É essa mesma conversão que faz o Sol brilhar.
+capitulos:
+  - ano: 1905
+    texto: Albert Einstein, aos 26 anos, trabalha no escritório de patentes de Berna, na Suíça.
+  - texto: Nesse ano ele publica quatro artigos que mudam a física. Ficou conhecido como o seu *ano milagroso*.
+  - texto: No último, com só 3 páginas, ele conclui que um corpo que emite energia também perde massa.
+    tex: '\Delta m = \frac{E}{c^2}'
+  - texto: Massa e energia são *duas formas da mesma coisa*. E c², a velocidade da luz ao quadrado, é enorme.
+    tex: 'c^2 \approx 9 \times 10^{16}\ \mathrm{m^2/s^2}'
+  - texto: O resultado? Um único grama de matéria equivale a cerca de 21 quilotons de TNT.
+    tex: '1\ \mathrm{g} \times c^2 \approx 9 \times 10^{13}\ \mathrm{J}'
+  - texto: É assim que o Sol brilha. Ele converte cerca de *4 milhões de toneladas* de massa em energia a cada segundo.
+curiosidade: No artigo original, Einstein nem usou a letra E. Ele chamou a energia de L e a velocidade da luz de V.
+fontes:
+  - 'Einstein, A. (1905). "Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?" Annalen der Physik 18, 639–641.'

@@ -1,0 +1,58 @@
+# Publicação do invest pelo celular, com o publicador e o piloto do eqpost (phyjs):
+#   python -m investpost pacote --post market       (gera o pacote do post: video.mp4 + legendas.json)
+#   phyjs/eq --config invest/publicar.yaml publicar --data AAAA-MM-DD --post market
+#   phyjs/eq --config invest/publicar.yaml piloto --status
+# Este arquivo é lido pelo eqpost (que roda de dentro de phyjs/): os caminhos usam ${PINOQUIO}, a
+# raiz do projeto. A trava do celular é a mesma de todas as marcas: nunca duas publicações ao mesmo tempo.
+
+marca:
+  nome: invest
+  raiz: "${PINOQUIO}/invest"
+  posts: [market, feature]          # posts do dia, na ordem (investpost/cli.py → SLOTS)
+  gerar: [python3, -m, investpost, pacote, --data, "{data}", --post, "{post}", --force]
+
+investpost:
+  # Trilhas reais (as mesmas pastas das outras marcas); o crédito vai na legenda.
+  music_dirs:
+    - "${PINOQUIO}/phyjs/music"
+    - "${PINOQUIO}/gpcvsf/music"
+
+# Piloto automático (timer do systemd a cada 10 min): cada post sai na sua hora, intercalado
+# com as outras marcas. Os dados do mercado são de "agora": o post é gerado na hora de sair.
+automacao:
+  ativo: true
+  horarios: ["11:30", "17:00"]      # market, feature
+  janela: ["07:30", "23:30"]
+  intervalo_min: 20
+  atraso_max_dias: 0                  # mercado de ontem não vale a pena postar
+  inicio: "2026-12-13"
+  gerar_dias: 0                     # não gera com antecedência (dados ao vivo)
+
+saida:
+  pasta: "${PINOQUIO}/invest/saida"      # capturas de tela do celular vão em saida/.celular/
+
+publicacao:
+  pacotes: "${PINOQUIO}/invest/saida"    # saida/<data>_<post>/ com video.mp4 + legendas.json
+  estado: "${PINOQUIO}/invest/publicacoes.json"
+  serial: "${CELULAR_SERIAL}"
+  # Contas: o usuário vai criar e logar no celular (13/12/2026). Preencha "conta" e troque
+  # ativo para true em cada rede; enquanto nenhuma estiver ativa, o piloto não publica nada.
+  redes:
+    instagram: {conta: "${INVEST_INSTAGRAM}", ativo: false}
+    tiktok:    {conta: "${INVEST_TIKTOK}", ativo: false}
+    x:         {conta: "${INVEST_X}", nome: "${INVEST_X_NOME}", ativo: false}   # nome = nome de exibição (usado no "Mudar para …")
+    kwai:      {conta: "${INVEST_KWAI}", nome: "${INVEST_KWAI_NOME}", ativo: false}   # conta = ID do Kwai; nome = nome do perfil
+    youtube:   {conta: "${INVEST_YOUTUBE}", ativo: false}             # nome do canal
+  # Verificador antes de subir (eqpost/verificar.py, 13/12/2026): incompleto reprova e o pacote é
+  # refeito com marca.gerar; conteúdo perto das bordas só avisa (artes e imagens vão até a borda)
+  verificacao:
+    zona_segura: avisar
+  vpn:
+    exigir: true
+    paises_bloqueados: ["BR"]       # conteúdo internacional em inglês: não publicar saindo pelo Brasil
+  trilhas: []                       # o vídeo já leva a trilha embutida
+  pausa_entre_apps: [20, 60]
+  aquecimento: [2, 4]
+  espera_envio: 60
+  max_tentativas: 3
+  pasta_no_celular: /storage/emulated/0/Movies/investpost

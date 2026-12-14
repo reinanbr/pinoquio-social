@@ -1,0 +1,6 @@
+numpy>=1.26
+pycairo>=1.25
+Pillow>=10.0
+PyYAML>=6.0
+requests>=2.31
+# system: ffmpeg (with h264_vaapi for GPU encoding on Intel), a TrueType font (Inter recommended)

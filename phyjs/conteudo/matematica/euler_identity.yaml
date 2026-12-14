@@ -1,0 +1,34 @@
+id: euler_identity
+tipo: prova
+ordem: 4
+titulo: Euler's Identity
+gancho: The most beautiful equation in math links *5 famous numbers*. But why is it true?
+equacao: 'e^{i\pi} + 1 = 0'
+diagrama: circulo_unitario
+tags: [euler, complexnumbers, calculus]
+legenda: >
+  From the Taylor series of the exponential to Euler's formula, e^(ix) = cos x + i sin x.
+  Set x = π, take half a turn around the unit circle, and you land on −1.
+passos:
+  - tex: 'e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots'
+    nota: The exponential can be written as an infinite sum.
+  - tex: 'e^{ix} = 1 + ix - \frac{x^2}{2!} - i\frac{x^3}{3!} + \cdots'
+    nota: Replace x with ix, and remember that i² = −1.
+  - tex: 'e^{ix} = \left(1 - \frac{x^2}{2!} + \cdots\right) + i\left(x - \frac{x^3}{3!} + \cdots\right)'
+    nota: Split it into a real part and an imaginary part.
+  - etapa: mostrar
+    tex: 'e^{ix} = \cos x + i \sin x'
+    nota: Those two series are exactly *cosine* and *sine*. That's Euler's formula.
+  - etapa: girar
+    tex: 'e^{i\pi} = \cos \pi + i \sin \pi'
+    nota: Now set x = π, half a turn around the circle.
+  - tex: 'e^{i\pi} = -1'
+    nota: Since cos π = −1 and sin π = 0...
+  - tex: 'e^{i\pi} + 1 = 0'
+    nota: e, i, π, 1 and 0, all in one line.
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidade: "*i to the power i* is a real number: e to the −π/2, about 0.208."
+curiosidades:
+  - "Euler's formula, with cosine and sine, came out in 1748 in the book *Introductio in analysin infinitorum*."
+  - "In a poll by *The Mathematical Intelligencer*, launched in 1988, readers voted this the most beautiful formula in mathematics."

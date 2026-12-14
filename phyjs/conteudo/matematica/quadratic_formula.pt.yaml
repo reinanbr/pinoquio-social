@@ -1,0 +1,32 @@
+# Tradução pt-BR de quadratic_formula.yaml (mesmo id); no Brasil: "fórmula de Bhaskara"
+id: quadratic_formula
+tipo: prova
+ordem: 5
+titulo: Deduzindo a Fórmula de Bhaskara
+gancho: De onde vem a *fórmula de Bhaskara*? 7 passos, sem decoreba.
+equacao: 'x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}'
+tags: [bhaskara, algebra]
+legenda: >
+  Não precisa decorar: ela sai de completar o quadrado. Some b²/4a² dos dois lados e o lado
+  esquerdo vira um quadrado perfeito.
+passos:
+  - tex: 'ax^2 + bx + c = 0'
+    nota: Qualquer equação do 2º grau, com a ≠ 0.
+  - tex: 'x^2 + \frac{b}{a}x + \frac{c}{a} = 0'
+    nota: Divida tudo por a.
+  - tex: 'x^2 + \frac{b}{a}x = -\frac{c}{a}'
+    nota: Passe c/a para o outro lado.
+  - tex: 'x^2 + \frac{b}{a}x + \frac{b^2}{4a^2} = \frac{b^2}{4a^2} - \frac{c}{a}'
+    nota: Some b²/4a² dos dois lados para *completar o quadrado*.
+  - tex: '\left(x + \frac{b}{2a}\right)^2 = \frac{b^2 - 4ac}{4a^2}'
+    nota: O lado esquerdo agora é um quadrado perfeito.
+  - tex: 'x + \frac{b}{2a} = \pm\frac{\sqrt{b^2 - 4ac}}{2a}'
+    nota: Tire a raiz quadrada dos dois lados (±).
+  - tex: 'x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}'
+    nota: Isole o x. Aí está!
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidade: "O nome *Bhaskara* é costume do Brasil. O matemático indiano viveu no século XII, e a fórmula é mais antiga que ele."
+curiosidades:
+  - "Os *babilônios* já resolviam problemas de 2º grau completando o quadrado, há quase 4.000 anos."
+  - "Para equações de *5º grau* não existe fórmula assim, só com raízes. Niels Abel provou isso em 1824."

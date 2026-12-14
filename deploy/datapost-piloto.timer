@@ -1,0 +1,10 @@
+[Unit]
+Description=Roda o piloto automático do gpcvsf (gpcvsf) a cada 10 minutos (5 min depois do phyjs)
+
+[Timer]
+OnCalendar=*:05/10
+AccuracySec=30s
+RandomizedDelaySec=45
+
+[Install]
+WantedBy=timers.target

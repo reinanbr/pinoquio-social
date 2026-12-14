@@ -1,0 +1,22 @@
+# MODELO — dedução passo a passo. Crie um novo com:  ./eq novo prova <categoria> <id>
+# Textos em INGLÊS (público internacional). *palavras entre asteriscos* ficam destacadas.
+# Fórmulas: TeX entre aspas simples. Prefira \mathrm{..} a \text{..}. Para "f'" use f'' (YAML).
+id: example
+tipo: prova
+ordem: 100                     # posição na fila da categoria (menor sai antes)
+titulo: Title Shown at the Top
+gancho: A short, curious hook that *stops the scroll*.
+equacao: 'a^2 + b^2 = c^2'     # equação mostrada no gancho
+# diagrama: pitagoras          # opcional — veja ./eq info / README (lista de diagramas e etapas)
+# conclusao: Q.E.D. ∎          # opcional — selo final (padrão do idioma)
+tags: [tag1, tag2]             # viram hashtags (sem #)
+legenda: >
+  Description used in the captions of every platform (2–3 sentences).
+passos:
+  - tex: 'x + 1 = 2'
+    nota: What happens in this step, in at most ~20 words.
+    # etapa: montar             # aciona uma etapa do diagrama neste passo
+    # fala: Optional narration text, if different from the note.
+    # transicao: transformar    # transformar | reescrever | substituir
+  - tex: 'x = 1'
+    nota: Next step.

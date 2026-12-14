@@ -1,0 +1,24 @@
+# Tradução pt-BR de pythagoras.yaml (mesmo id, mesmas etapas e fórmulas)
+id: pythagoras
+tipo: prova
+ordem: 1
+titulo: O Teorema de Pitágoras
+gancho: Dá para provar Pitágoras *sem nenhuma conta difícil*. Olha só.
+equacao: 'a^2 + b^2 = c^2'
+diagrama: pitagoras
+tags: [pitagoras, geometria]
+legenda: >
+  A prova por rearranjo: o mesmo quadrado grande, os mesmos 4 triângulos, dois arranjos diferentes.
+  O que sobra é c² num caso e a² + b² no outro, então as duas áreas têm que ser iguais.
+passos:
+  - etapa: montar
+    tex: '(a+b)^2 = c^2 + 4 \cdot \frac{ab}{2}'
+    nota: Um quadrado de lado a + b com 4 triângulos retângulos iguais. O espaço livre é um quadrado de lado c.
+  - etapa: rearranjar
+    tex: '(a+b)^2 = a^2 + b^2 + 4 \cdot \frac{ab}{2}'
+    nota: Agora mude os *mesmos* 4 triângulos de lugar. O espaço livre vira dois quadrados, a² e b².
+  - tex: 'c^2 + 4 \cdot \frac{ab}{2} = a^2 + b^2 + 4 \cdot \frac{ab}{2}'
+    nota: Mesmo quadrado, mesmos triângulos, então as áreas que sobram são iguais.
+  - etapa: destacar
+    tex: 'a^2 + b^2 = c^2'
+    nota: Tire os 4 triângulos dos dois lados e o teorema aparece.

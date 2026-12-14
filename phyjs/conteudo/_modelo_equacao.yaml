@@ -1,0 +1,32 @@
+# MODELO — equação do dia (~30 s): cada símbolo é destacado DENTRO da equação, com nome, explicação
+# e unidade; depois um exemplo numérico e uma curiosidade.   ./eq novo equacao <categoria> <id>
+# Pode ser escrito direto em português (idioma: pt), sem original em inglês.
+id: example
+tipo: equacao
+idioma: pt
+ordem: 100
+titulo: Nome da Equação
+gancho: Uma pergunta que a equação *responde*.
+equacao: 'F = m \cdot a'          # TeX compatível com o mathtext (sem \text, sem aligned)
+tags: [tag1, tag2]
+legenda: >
+  Texto para as legendas nas redes.
+simbolos:                          # na ordem em que aparecem na explicação (~3 s cada; ideal 3–5)
+  - tex: F                         # trecho EXATO do TeX da equação (é achado e destacado nela)
+    nome: força resultante
+    texto: O que o símbolo significa, em até ~20 palavras. *Ênfase* em amarelo.
+    unidade: '\mathrm{N}'          # opcional, em TeX
+    # ocorrencia: 2                # se o trecho aparece mais de uma vez na equação
+    # cor: destaque                # secundaria | destaque | verde | primaria | texto (padrão: rodízio)
+  - tex: m
+    nome: massa
+    texto: Quanto de matéria o corpo tem.
+    unidade: '\mathrm{kg}'
+exemplo:                           # opcional: a fórmula de cada passo se transforma na do passo seguinte
+  - tex: 'F = 2\ \mathrm{kg} \cdot 3\ \mathrm{m/s^2}'
+    nota: Uma conta concreta, com números.
+  - tex: 'F = 6\ \mathrm{N}'
+    nota: O resultado, em uma frase.
+curiosidade: Um fato verificável para o cartão final.
+fontes:
+  - 'Fonte primária ou livro-texto.'

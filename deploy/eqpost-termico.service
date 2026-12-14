@@ -1,0 +1,18 @@
+[Unit]
+Description=Vigia de temperatura do PC e do celular (eqpost): registra, apaga a tela do celular quente e congela os pilotos com a CPU quente
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=@RAIZ@/phyjs
+ExecStart=@RAIZ@/phyjs/eq termico vigiar
+# se o vigia cair, os pilotos congelados por ele são soltos na volta (termico.vigiar)
+ExecStopPost=/bin/sh -c 'systemctl --user thaw eqpost-piloto.service datapost-piloto.service 2>/dev/null; true'
+Restart=always
+RestartSec=15
+StandardOutput=append:@RAIZ@/phyjs/saida/termico.log
+StandardError=append:@RAIZ@/phyjs/saida/termico.log
+
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,7 @@
+manim==0.22.1
+pyyaml>=6.0
+matplotlib>=3.9      # fórmulas sem LaTeX (mathtext)
+ephem>=4.2           # boletim astronômico "Sky This Week"
+uiautomator2==3.9.0   # publicação pelo celular (./eq publicar); traz o adb
+# opcional — narração por voz neural:
+# edge-tts>=7.0

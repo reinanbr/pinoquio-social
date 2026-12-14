@@ -1,0 +1,6 @@
+# Datas fixas (opcional). Sobrepõem o rodízio automático.
+#   AAAA-MM-DD: id_do_roteiro     → publica esse roteiro nessa data
+#   AAAA-MM-DD: sky               → boletim "Sky This Week" calculado para a data
+# Exemplos:
+# 2026-12-13: sky                 # véspera do pico das Geminídeas
+# 2027-03-14: euler_identity      # Dia do Pi

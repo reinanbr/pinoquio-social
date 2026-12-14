@@ -1,0 +1,23 @@
+id: monte_carlo_pi
+tipo: prova
+ordem: 2
+titulo: Estimating π with Random Points
+gancho: You can estimate π by *throwing random dots*. Seriously.
+equacao: '\pi \approx 4 \cdot \frac{N_{\mathrm{in}}}{N}'
+diagrama: monte_carlo_pi
+conclusao: RANDOM, YET IT WORKS
+tags: [montecarlo, pi, probability]
+legenda: >
+  The Monte Carlo method: the fraction of random points that land inside a circle approaches π/4.
+  Developed by Stanisław Ulam and John von Neumann at Los Alamos in the 1940s and named after the
+  famous casino, it now powers simulations in physics, finance and computer graphics.
+passos:
+  - etapa: quadrado
+    tex: '\frac{\pi r^2}{(2r)^2} = \frac{\pi}{4}'
+    nota: A circle inside a square. The circle covers π/4 of the square's area.
+  - etapa: sortear
+    tex: '\pi \approx 4 \cdot \frac{N_{\mathrm{in}}}{N}'
+    nota: Throw random points. The fraction landing inside the circle approaches π/4.
+  - tex: '\mathrm{error} \sim \frac{1}{\sqrt{N}}'
+    nota: Accuracy improves slowly. 100 times more points buys only about 1 more digit.
+  - nota: This is the *Monte Carlo method*, named after the casino. It powers simulations in physics, finance and graphics.

@@ -1,0 +1,8 @@
+[Unit]
+Description=investpost: render today's finance videos
+
+[Service]
+Type=oneshot
+WorkingDirectory=@RAIZ@/invest
+ExecStart=@RAIZ@/invest/scripts/daily.sh 2
+Nice=10

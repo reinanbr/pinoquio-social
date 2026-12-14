@@ -1,0 +1,12 @@
+[Unit]
+Description=Roda o piloto automático da marca %i a cada 10 minutos
+
+[Timer]
+# phyjs em :x0, gpcvsf em :x5; as outras marcas em :x2 (mais o atraso aleatório); o celular tem
+# trava própria, então duas marcas nunca publicam ao mesmo tempo
+OnCalendar=*:02/10
+AccuracySec=30s
+RandomizedDelaySec=150
+
+[Install]
+WantedBy=timers.target

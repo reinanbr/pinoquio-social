@@ -1,0 +1,29 @@
+id: boltzmann
+tipo: historia
+ordem: 11
+titulo: "Entropy: The Equation on Boltzmann's Grave"
+gancho: This equation is *carved on the grave* of the physicist behind it.
+equacao: 'S = k \log W'
+personagem: Ludwig Boltzmann
+ano: 1877
+tags: [boltzmann, entropy, thermodynamics]
+legenda: >
+  Boltzmann linked entropy to the number of possible microscopic arrangements, at a time when many
+  scientists didn't believe in atoms. The formula S = k log W is carved on his grave in Vienna.
+capitulos:
+  - ano: 1877
+    texto: Austrian physicist Ludwig Boltzmann links entropy to something surprising, *counting possibilities*.
+  - texto: W is the number of ways to arrange the atoms without changing what we see from the outside.
+  - texto: Entropy is the logarithm of that count. Heat flows from hot to cold because that's the most probable outcome.
+    tex: 'S = k \log W'
+  - texto: At the time, many scientists didn't even believe atoms existed. Boltzmann spent years defending his ideas.
+  - ano: 1900
+    texto: Interestingly, it was Max Planck who wrote the formula in this form and introduced the constant k.
+    tex: 'k \approx 1.38 \times 10^{-23}\ \mathrm{J/K}'
+  - ano: 1906
+    texto: Boltzmann dies in 1906. Within a few years, experiments confirm that *atoms are real*.
+  - texto: Today the formula is carved on his tombstone in Vienna's Central Cemetery.
+curiosidade: Boltzmann's constant is now one of the 7 constants that define the International System of Units.
+fontes:
+  - 'Boltzmann, L. (1877). "Über die Beziehung zwischen dem zweiten Hauptsatze der mechanischen Wärmetheorie und der Wahrscheinlichkeitsrechnung." Wiener Berichte 76, 373–435.'
+  - 'Cercignani, C. (1998). Ludwig Boltzmann: The Man Who Trusted Atoms. Oxford University Press.'

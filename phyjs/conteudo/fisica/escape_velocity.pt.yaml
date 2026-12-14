@@ -1,0 +1,32 @@
+# Tradução pt-BR de escape_velocity.yaml (mesmo id)
+id: escape_velocity
+tipo: prova
+ordem: 3
+titulo: Velocidade de Escape (e Buracos Negros)
+gancho: Qual a velocidade para *escapar da Terra para sempre*? E o que isso tem a ver com buracos negros?
+equacao: 'v_e = \sqrt{\frac{2GM}{R}}'
+tags: [velocidadedeescape, gravidade, buracosnegros]
+legenda: >
+  Some a energia cinética com a energia potencial gravitacional, iguale a zero e sai a velocidade de
+  escape: 11,2 km/s na Terra. Leve-a até a velocidade da luz e o mesmo cálculo newtoniano dá o raio de
+  Schwarzschild de um buraco negro (uma ideia imaginada primeiro por John Michell em 1783 e, por uma feliz
+  coincidência, o mesmo resultado da relatividade geral de Einstein).
+passos:
+  - tex: '\frac{1}{2}mv^2 - \frac{GMm}{R} = 0'
+    nota: Para escapar, a energia cinética precisa vencer a atração da gravidade. A energia total é zero.
+  - tex: '\frac{1}{2}v^2 = \frac{GM}{R}'
+    nota: A massa m se cancela. Uma pedrinha e uma nave precisam da *mesma* velocidade!
+  - tex: 'v_e = \sqrt{\frac{2GM}{R}}'
+    nota: Isole v. Essa é a velocidade de escape.
+  - tex: 'v_e^{\mathrm{Terra}} \approx 11{,}2\ \mathrm{km/s}'
+    nota: Na Terra, cerca de 11,2 km/s, ou uns 40.000 km/h.
+  - tex: 'v_e = c \ \Rightarrow\ R = \frac{2GM}{c^2}'
+    nota: E se a velocidade de escape fosse igual à da luz? Sai o raio de um *buraco negro*.
+  - tex: 'R_{\mathrm{Terra}} \approx 9\ \mathrm{mm}'
+    nota: Para virar um buraco negro, a Terra teria que ser espremida até uns 9 mm.
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidade: "Na Lua, a velocidade de escape é só 2,4 km/s. Em Júpiter, cerca de 60 km/s."
+curiosidades:
+  - "As sondas *Voyager 1 e 2* já passaram da velocidade de escape do Sol. Nunca mais voltam."
+  - "Para o Sol virar um buraco negro, ele teria que caber numa bola de uns *3 km* de raio."

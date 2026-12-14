@@ -1,0 +1,23 @@
+# Conceito do dia — escrito direto em português
+id: astronautas_flutuam
+tipo: conceito
+idioma: pt
+ordem: 10
+titulo: Por Que os Astronautas Flutuam?
+gancho: Na Estação Espacial a gravidade é *quase igual* à daqui. Então por que todo mundo flutua?
+equacao: 'g_{400\,\mathrm{km}} \approx 0{,}9\, g'
+tags: [estacaoespacial, gravidade, orbita]
+legenda: >
+  A gravidade a 400 km de altura ainda é cerca de 90% da gravidade na superfície. Os astronautas
+  flutuam porque estão em queda livre junto com a estação, que se move tão rápido para o lado que
+  nunca chega ao chão: isso é uma órbita.
+capitulos:
+  - texto: A Estação Espacial voa a uns 400 km de altura. Lá, a gravidade da Terra ainda vale cerca de *90%* da daqui.
+  - texto: A gravidade cai com o quadrado da distância ao centro da Terra, e 400 km é pouco perto dos 6371 km do raio.
+    tex: 'g = \frac{G\,M}{r^2}'
+  - texto: Os astronautas flutuam porque estão *caindo*, junto com a estação, o tempo todo.
+  - texto: Mas a estação também anda para o lado, a quase 28 mil km/h. Enquanto ela cai, a Terra se curva e o chão nunca chega.
+  - texto: Isso é uma *órbita*, uma queda sem fim. Cada volta ao redor da Terra leva cerca de 90 minutos.
+curiosidade: Dando uma volta a cada 92 minutos, a tripulação vê cerca de 16 nasceres do sol por dia.
+fontes:
+  - 'NASA — International Space Station facts and figures.'

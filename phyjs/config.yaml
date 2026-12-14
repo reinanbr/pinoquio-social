@@ -1,0 +1,176 @@
+# ─────────────────────────────────────────────────────────────
+#  Configuração do gerador diário de vídeos de ciência
+#  (o conteúdo publicado é em português do Brasil desde 08/12/2026; antes era em inglês)
+# ─────────────────────────────────────────────────────────────
+
+idioma: pt                         # en | pt — textos fixos do vídeo e roteiros (<id>.pt.yaml)
+
+canal:
+  nome: "PhyJS"
+  site: "phyjs.reinanbr.com"       # marca d'água, chamada final e legendas (sem @)
+  cta: "Siga e veja uma equação por dia"
+
+video:
+  largura: 1080                    # 9:16 vertical (TikTok, Reels, Shorts, Kwai, X)
+  altura: 1920
+  fps: 30
+  duracao_max: 90                  # segundos; acima disso o validador avisa (era 60; 14/12/2026: mais
+                                   # curiosidades por vídeo; Shorts, Reels, TikTok e Kwai aceitam 90 s)
+  velocidade_leitura: 3.0          # palavras/segundo na tela (sem narração)
+  pausa_minima: 1.6                # segundos mínimos em cada passo
+  barra_progresso: true            # barra no topo que enche durante o vídeo
+
+tema:
+  fonte: "Adwaita Sans"            # qualquer fonte instalada (fc-list)
+  fonte_arquivo: null              # ou um .ttf/.otf em assets/fontes/ (tem prioridade)
+  fundo: "#0B1020"
+  grade: "#1B2A4A"
+  texto: "#F1F5F9"
+  texto_suave: "#94A3B8"
+  primaria: "#FFD166"
+  secundaria: "#4CC9F0"
+  destaque: "#EF476F"
+  verde: "#06D6A0"
+
+# Rodízio de visuais (eqpost/estilos.py): cada post sai com uma cara diferente do anterior, alternando
+# fundo claro e escuro. Os estilos fogem do visual típico de vídeo feito por IA (fundo preto com brilho
+# ciano, degradê roxo, 3Blue1Brown): caderno, lousa, pôster mostarda, planta técnica, jornal, café.
+# O "tema" acima continua valendo como o estilo "noturno" (o clássico, fora do rodízio).
+estilos:
+  rodizio: true                    # false = todo post com o tema fixo acima
+  usar: [papel, lousa, mostarda, planta, jornal, cafe]   # ordem do rodízio (astronomia: só os escuros)
+
+formulas:
+  motor: auto                      # auto | latex | mathtext (auto = LaTeX se instalado)
+
+audio:
+  musica_dir: music                # .mp3/.m4a/.wav aqui viram trilha (sorteio por data), cortada no
+                                   # tamanho do vídeo; crédito: creditos.json ou "Autor - Título.m4a"
+                                   # (as faixas livres de Kevin MacLeod continuam em assets/musica)
+  volume_musica: 0.12
+  narracao: false                  # true = narração TTS (pip install edge-tts + internet)
+  voz: "pt-BR-AntonioNeural"       # outras: pt-BR-FranciscaNeural, pt-BR-ThalitaNeural; inglês: en-US-AndrewNeural
+  velocidade_voz: "+5%"
+
+# Assuntos. A pasta conteudo/<categoria>/ define a categoria de cada roteiro.
+categorias:
+  matematica:
+    hashtags: ["#matematica"]
+  fisica:
+    hashtags: ["#fisica"]
+  astronomia:
+    hashtags: ["#astronomia", "#espaco"]
+  metodos_numericos:
+    hashtags: ["#metodosnumericos", "#programacao", "#computacao"]
+
+agenda:
+  # Posts de cada dia, na ordem de publicação (3 por dia desde 09/12/2026; antes era 1).
+  # fila: que roteiros entram no post (tipo e/ou categoria; vários filtros = qualquer um deles).
+  #       Sai o de menor 'ordem' ainda não usado. reserva: só quando a fila acabar.
+  posts:
+    prova:                         # prova matemática do dia
+      nome: Prova do dia
+      fila: {tipo: prova, categoria: [matematica, metodos_numericos]}
+    equacao:                       # equação do dia: cada símbolo explicado + exemplo (~30 s)
+      nome: Equação do dia
+      fila: {tipo: equacao}
+      reserva: {tipo: historia}
+    conceito:                      # conceito de física/matemática do dia
+      nome: Conceito do dia
+      fila:
+        - {tipo: conceito}
+        - {tipo: prova, categoria: [fisica, astronomia]}   # deduções físicas também explicam conceitos
+  informe_semanal: sunday          # 4º post do domingo: boletim "O Céu da Semana" (null = desliga)
+  reciclar: false                  # true = quando a fila acabar, reusa o item mais antigo
+  aviso_fila: 5                    # avisa quando restarem menos roteiros inéditos que isso
+
+saida:
+  pasta: saida
+  qualidade_padrao: alta           # baixa (540p, rápido) | media (720p) | alta (1080p)
+
+plataformas:
+  tiktok:
+    hashtags: ["#ciencia", "#aprendanotiktok", "#fyp"]
+    max_hashtags: 5                # o app corta o que passar de 5 (visto no TikTok 48, dez/2026)
+    max_caracteres: 2200
+  instagram:
+    hashtags: ["#ciencia", "#educacao", "#reels"]
+    max_hashtags: 5
+    max_caracteres: 2200
+  x:
+    hashtags: ["#ciencia"]
+    max_hashtags: 2
+    max_caracteres: 280
+  kwai:
+    hashtags: ["#ciencia", "#educacao", "#kwai"]
+    max_hashtags: 5                # o app corta o que passar de 5 (visto em dez/2026)
+    max_caracteres: 2000
+  youtube:
+    hashtags: ["#shorts", "#ciencia", "#educacao"]
+    max_hashtags: 5
+    max_caracteres: 5000
+    max_titulo: 100
+
+# Piloto automático (./eq piloto, chamado a cada 10 min pelo timer do systemd; veja o README):
+# publica cada post na sua hora, atrasados primeiro, e gera com antecedência o que falta.
+automacao:
+  ativo: true
+  horarios: ["09:00", "12:30", "18:30", "21:00"]   # 1º, 2º, 3º post do dia e o boletim de domingo
+  janela: ["07:30", "23:30"]       # fora disso não publica (os atrasados esperam a manhã)
+  intervalo_min: 20                # minutos, no mínimo, entre dois posts do phyjs
+  atraso_max_dias: 5               # post vencido há mais que isso não sai mais
+  atraso_novos_dias: 0             # vídeo novo só no próprio dia: 3 por dia, sem enxurrada de atrasados (14/12/2026)
+  inicio: "2026-12-10"            # atrasados contam a partir daqui (pedido de 13/12/2026)
+  gerar_dias: 2                    # hoje + amanhã renderizados com antecedência
+
+# Publicação automática pelos apps do celular Android (./eq publicar). Veja o README.
+publicacao:
+  serial: "${CELULAR_SERIAL}"     # qual celular, se houver mais de um conectado
+  redes:                           # ordem de publicação; "ativo: false" pula a rede
+    # 14/12/2026 03h: pausado. Desde 23:32 do dia 13 o Instagram recusa todo envio da conta
+    # ("Não postado" → "Não é possível postar o vídeo": Wien 57 s pelo Compartilhar; Wien 89 s,
+    # escape_velocity 69 s e eq_euler_poliedros 52 s pela galeria),
+    # enquanto TikTok, X, Kwai e YouTube sobem os mesmos vídeos pela mesma VPN. Volta com ativo: true.
+    # max_por_dia: 1 (pedido de 14/12/2026): quando voltar, só o 1º vídeo do dia vai para o Instagram
+    # 14/12/2026 07:37: voltou a aceitar (60 → 61 posts, reel inteiro). As recusas da madrugada foram
+    # COM a VPN ligada saindo pelo Brasil; o envio que passou veio depois de 3 mudanças juntas (saída
+    # pelos EUA, cache limpo, ~4 h de descanso), então não dá para dizer qual resolveu.
+    # atraso_max_dias: 0 → ao voltar, só os vídeos novos (sem a fila dos dias em que ficou fora)
+    # pausa_apos_recusa_h: 24 → uma recusa e o Instagram descansa 24 h, em vez de tentar o próximo vídeo
+    # Religado em 14/12/2026 ~10h a pedido do usuário; como o eq_onda já saiu hoje (07:37), o 1º
+    # vídeo a ir é o das 09:00 de 15/12
+    instagram: {conta: "${PHYJS_INSTAGRAM}", ativo: true, max_por_dia: 1, atraso_max_dias: 0, pausa_apos_recusa_h: 24}
+    tiktok:    {conta: "${PHYJS_TIKTOK}"}
+    x:         {conta: "${PHYJS_X}", nome: "${PHYJS_X_NOME}"}   # nome = como aparece no "Mudar para…"
+    kwai:      {conta: "${PHYJS_KWAI}", nome: "${PHYJS_KWAI_NOME}"}        # Kwai Lite: ID e nome do perfil
+    youtube:   {conta: "${PHYJS_YOUTUBE}"}                           # nome do canal
+  vpn:
+    exigir: true                   # não publica se a VPN estiver desligada ou não cobrir os apps
+    paises_bloqueados: []          # nem se a internet sair por um destes países (BR liberado em
+                                   # 08/12/2026: conteúdo em pt-BR; antes era [BR])
+  # Trilha escolhida DENTRO do app, na biblioteca de sons licenciada dele (TikTok por enquanto):
+  # a MESMA faixa embutida no vídeo (legendas.json → trilha); a lista abaixo só serve para vídeos
+  # sem trilha embutida (sorteio pelo nome da pasta) e para dar uma "busca" especial a uma faixa.
+  # A busca é "título autor" (ou "busca", se houver); só aceita o som se título E autor baterem.
+  # Se não achar, publica sem trilha. Lista vazia = o TikTok recebe o vídeo com a trilha embutida.
+  trilhas:
+    - {titulo: "No Time for Caution", autor: "Hans Zimmer"}         # Interstellar (a cena do acoplamento)
+    - {titulo: "Cornfield Chase", autor: "Hans Zimmer"}             # Interstellar
+    - {titulo: "S.T.A.Y.", autor: "Hans Zimmer"}                    # Interstellar
+    - {titulo: "Can You Hear The Music", autor: "Ludwig Göransson"} # Oppenheimer
+    - {titulo: "Oppenheimer", autor: "Ludwig Göransson"}            # Oppenheimer
+    - {titulo: "The Landing", autor: "Justin Hurwitz", busca: "The Landing Justin Hurwitz First Man"}  # First Man
+  pausa_entre_apps: [20, 60]       # segundos (sorteados) entre um app e outro
+  aquecimento: [3, 11]             # deslizes no feed ao abrir cada app, antes de postar ([0, 0] desliga);
+                                   # desde 14/12/2026 no jeito do usuário (assets/celular/rolagens.json)
+  espera_envio: 60                 # segundos com o app aberto depois de publicar (termina o upload)
+  max_tentativas: 3                # por rede e por vídeo
+  pasta_no_celular: /storage/emulated/0/Movies/phyjs
+  # Verificador antes de subir (eqpost/verificar.py, pedido de 13/12/2026): vídeo incompleto
+  # (truncado, sem som, durações que não batem, último quadro vazio) ou com conteúdo onde o
+  # celular corta (laterais) / embaixo dos botões da direita é reprovado; o pacote vai para
+  # saida/.reprovados/, é refeito com o comando abaixo e conferido de novo.
+  verificacao:
+    zona_segura: bloquear          # bloquear | avisar | false
+    refazer: ["${PINOQUIO}/phyjs/eq", hoje, --data, "{data}", --post, "{post}"]
+    raiz: "${PINOQUIO}/phyjs"

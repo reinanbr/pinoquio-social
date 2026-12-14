@@ -1,0 +1,30 @@
+# Equação do dia — escrito direto em português
+id: eq_area_circulo
+tipo: equacao
+idioma: pt
+ordem: 2
+titulo: A Área do Círculo
+gancho: Uma pizza de *40 cm* ou *duas* de 25 cm. Qual tem mais pizza?
+equacao: 'A = \pi r^2'
+tags: [geometria, circulo, pi]
+legenda: >
+  A = πr²: a área de um círculo cresce com o quadrado do raio. Por isso uma pizza grande costuma
+  render mais do que duas pequenas, mesmo quando o diâmetro não parece tão maior.
+simbolos:
+  - tex: A
+    nome: área
+    texto: O tamanho da superfície dentro do círculo.
+    unidade: '\mathrm{cm^2}'
+  - tex: '\pi'
+    nome: pi
+    texto: A volta de qualquer círculo dividida pelo diâmetro. Vale 3,14159…
+  - tex: r
+    nome: raio
+    texto: Do centro até a borda. Metade do diâmetro, e entra *ao quadrado*.
+    unidade: '\mathrm{cm}'
+exemplo:
+  - tex: ['\pi \cdot 20^2 \approx 1257\ \mathrm{cm^2}', '2 \cdot \pi \cdot 12{,}5^2 \approx 982\ \mathrm{cm^2}']
+    nota: Uma pizza de 40 cm tem uns 28% a mais do que duas de 25 cm juntas.
+curiosidade: Como a área cresce com o quadrado do raio, dobrar o diâmetro da pizza dá *4 vezes* mais pizza.
+fontes:
+  - 'Arquimedes, "A Medida do Círculo" (c. 250 a.C.).'

@@ -1,0 +1,31 @@
+id: escape_velocity
+tipo: prova
+ordem: 3
+titulo: Escape Velocity (and Black Holes)
+gancho: How fast must you go to *escape Earth forever*? And what does it have to do with black holes?
+equacao: 'v_e = \sqrt{\frac{2GM}{R}}'
+tags: [escapevelocity, gravity, blackholes]
+legenda: >
+  Set kinetic plus gravitational potential energy to zero and you get the escape velocity:
+  11.2 km/s for Earth. Push it to the speed of light and the same Newtonian calculation gives the
+  Schwarzschild radius of a black hole (an idea first imagined by John Michell in 1783, and by a happy
+  coincidence the same result as Einstein's general relativity).
+passos:
+  - tex: '\frac{1}{2}mv^2 - \frac{GMm}{R} = 0'
+    nota: To escape, kinetic energy must cancel gravity's pull. Total energy equals zero.
+  - tex: '\frac{1}{2}v^2 = \frac{GM}{R}'
+    nota: The mass m cancels. A pebble and a spacecraft need the *same* speed!
+  - tex: 'v_e = \sqrt{\frac{2GM}{R}}'
+    nota: Solve for v. That's the escape velocity.
+  - tex: 'v_e^{\mathrm{Earth}} \approx 11.2\ \mathrm{km/s}'
+    nota: For Earth, about 11.2 km/s, or roughly 40,000 km/h.
+  - tex: 'v_e = c \ \Rightarrow\ R = \frac{2GM}{c^2}'
+    nota: What if escape velocity equaled the speed of light? You get the radius of a *black hole*.
+  - tex: 'R_{\mathrm{Earth}} \approx 9\ \mathrm{mm}'
+    nota: To become a black hole, Earth would have to be squeezed to about 9 mm.
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidade: "On the Moon, escape velocity is only 2.4 km/s. On Jupiter, about 60 km/s."
+curiosidades:
+  - "The *Voyager 1 and 2* probes are already faster than the Sun's escape velocity. They are never coming back."
+  - "For the Sun to become a black hole, it would have to fit in a ball about *3 km* in radius."

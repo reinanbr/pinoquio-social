@@ -1,0 +1,36 @@
+id: euler_method
+tipo: prova
+ordem: 3
+titulo: "Euler's Method: Solving Equations Step by Step"
+gancho: How do computers solve equations they *can't solve exactly*? One small step at a time.
+equacao: 'y_{n+1} = y_n + h\, f(x_n, y_n)'
+diagrama: metodo_euler
+conclusao: SOLVED NUMERICALLY
+tags: [eulermethod, differentialequations]
+legenda: >
+  Euler's method (1768): follow the slope for a small step h, then repeat. For y' = y it gives
+  (1 + h)^n instead of e^x, and halving the step roughly halves the error. Modern solvers such as
+  Runge–Kutta refine the same idea.
+passos:
+  - etapa: eixos
+    tex: '\frac{dy}{dx} = y,\quad y(0) = 1'
+    nota: A differential equation. The growth rate equals the value itself.
+  - etapa: passos
+    tex: 'y_{n+1} = y_n + h\, f(x_n, y_n)'
+    nota: Euler's method. Take a step of size h in the direction of the slope, then repeat.
+  - tex: 'h = 0.5:\quad y(2) \approx 5.06'
+    nota: With steps of 0.5 we reach y(2) ≈ 5.06...
+  - etapa: exata
+    tex: 'y = e^x:\quad y(2) = e^2 \approx 7.39'
+    nota: But the exact answer is e² ≈ 7.39. Quite a big error!
+  - etapa: refinar
+    tex: 'h = 0.1:\quad y(2) \approx 6.73'
+    nota: Smaller steps, smaller error. With h = 0.1 we get 6.73.
+  - tex: '\mathrm{error} \propto h'
+    nota: The error shrinks in proportion to h. Simple, and the seed of the methods used to simulate orbits and circuits.
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidade: "Leonhard Euler published the method in 1768, almost *two centuries* before the first electronic computer."
+curiosidades:
+  - "Many *game* physics engines use a version of it, semi-implicit Euler, every frame."
+  - "With too big a step, it blows up. In y' = −10y, with h above 0.2, the numbers oscillate and grow forever, while the real solution goes to zero."

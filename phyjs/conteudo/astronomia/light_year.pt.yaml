@@ -1,0 +1,22 @@
+# Tradução pt-BR de light_year.yaml (mesmo id)
+id: light_year
+tipo: conceito
+ordem: 1
+titulo: O Que É um Ano-Luz?
+gancho: Um ano-luz mede *distância*, não tempo. E olhar para o céu é olhar para o passado.
+equacao: '1\ \mathrm{al} \approx 9{,}46 \times 10^{12}\ \mathrm{km}'
+tags: [anoluz, distanciascosmicas]
+legenda: >
+  Um ano-luz é uma distância: cerca de 9,46 trilhões de km, o quanto a luz percorre em um ano. Como a
+  luz leva tempo para chegar até nós, cada olhada para o céu noturno é uma olhada para o passado.
+capitulos:
+  - texto: A luz é a coisa mais rápida do universo. Ela percorre quase 300 mil km a cada segundo.
+    tex: 'c \approx 3 \times 10^5\ \mathrm{km/s}'
+  - texto: Um ano-luz é a distância que a luz percorre em um ano.
+    tex: 'd = c \times 1\ \mathrm{ano}'
+  - texto: Isso dá cerca de 9,46 trilhões de quilômetros.
+    tex: '1\ \mathrm{al} \approx 9{,}46 \times 10^{12}\ \mathrm{km}'
+  - texto: A luz do Sol leva uns 8 minutos e 20 segundos para chegar aqui. Você sempre vê o Sol como ele era *8 minutos atrás*.
+  - texto: A estrela mais próxima, Proxima Centauri, fica a 4,2 anos-luz. A luz que você vê saiu dela há mais de 4 anos.
+  - texto: A Galáxia de Andrômeda fica a 2,5 milhões de anos-luz. A luz dela partiu quando nossos *primeiros ancestrais humanos* andavam pela Terra.
+curiosidade: Com telescópios como o JWST, vemos galáxias cuja luz viajou por mais de 13 bilhões de anos.

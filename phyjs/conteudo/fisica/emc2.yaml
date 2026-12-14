@@ -1,0 +1,26 @@
+id: emc2
+tipo: historia
+ordem: 1
+titulo: The Story of E = mc²
+gancho: A 26-year-old patent clerk wrote the *world's most famous equation* in 3 pages.
+equacao: 'E = mc^2'
+personagem: Albert Einstein
+ano: 1905
+tags: [einstein, relativity]
+legenda: >
+  In 1905, Einstein's "miracle year", a three-page paper showed that mass and energy are
+  equivalent. That same conversion is what makes the Sun shine.
+capitulos:
+  - ano: 1905
+    texto: Albert Einstein, age 26, works at the patent office in Bern, Switzerland.
+  - texto: That year he publishes four papers that change physics. It became known as his *miracle year*.
+  - texto: In the last one, just 3 pages long, he concludes that a body that gives off energy also loses mass.
+    tex: '\Delta m = \frac{E}{c^2}'
+  - texto: Mass and energy are *two forms of the same thing*. And c², the speed of light squared, is enormous.
+    tex: 'c^2 \approx 9 \times 10^{16}\ \mathrm{m^2/s^2}'
+  - texto: The result? A single gram of matter is equivalent to about 21 kilotons of TNT.
+    tex: '1\ \mathrm{g} \times c^2 \approx 9 \times 10^{13}\ \mathrm{J}'
+  - texto: That's how the Sun shines. It converts about *4 million tonnes* of mass into energy every second.
+curiosidade: In the original paper Einstein didn't even use the letter E. He called energy L and the speed of light V.
+fontes:
+  - 'Einstein, A. (1905). "Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?" Annalen der Physik 18, 639–641.'

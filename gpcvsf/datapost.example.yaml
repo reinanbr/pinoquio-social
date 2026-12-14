@@ -1,0 +1,16 @@
+# Copy to datapost.yaml (read from the current directory) and edit.
+# Every key is optional; CLI flags override this file.
+brand:
+  site: "data.reinanbr.com"      # shown top-left on every frame and linked in every caption (no @handle)
+  cta: "Follow for daily data stories"
+
+theme: midnight                    # midnight | paper
+units: metric                      # metric | imperial (°F, mph, mi², ft)
+out_dir: out                       # one folder per post: out/<date>_<slug>/
+cache_dir: .cache/datapost         # HTTP cache (also used as a fallback if the API is down)
+fps: 30
+workers: 0                         # render processes; 0 = all CPU cores
+crf: 18                            # x264 quality (lower = bigger, sharper)
+audio: ambient                     # ambient (generated) | silent | path/to/track.mp3
+platforms: [instagram, tiktok, kwai, shorts, x]
+x_format: "1x1"                    # X gets the square master; "9x16" to post the vertical one

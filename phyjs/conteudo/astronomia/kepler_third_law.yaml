@@ -1,0 +1,33 @@
+id: kepler_third_law
+tipo: prova
+ordem: 6
+titulo: Kepler's Third Law from Newton's Gravity
+gancho: Why does a planet's year depend on its distance from the Sun? *Newton* derived it in 5 lines.
+equacao: 'T^2 = \frac{4\pi^2}{GM}\, r^3'
+diagrama: orbita
+tags: [kepler, orbits, gravity]
+legenda: >
+  Kepler found T² ∝ r³ from observations in 1619. Newton showed in 1687 that it follows from his law
+  of gravitation. Here is the circular-orbit version; for ellipses, r becomes the semi-major axis.
+passos:
+  - etapa: orbita
+    tex: 'F = \frac{GMm}{r^2}'
+    nota: The Sun's gravity pulls on the planet.
+  - etapa: forca
+    tex: '\frac{GMm}{r^2} = \frac{mv^2}{r}'
+    nota: In a circular orbit, gravity provides exactly the centripetal force.
+  - etapa: periodo
+    tex: 'v = \frac{2\pi r}{T}'
+    nota: One full orbit is a distance of 2πr, covered in a time T, the period.
+  - tex: '\frac{GM}{r^2} = \frac{4\pi^2 r}{T^2}'
+    nota: Substitute v and cancel the planet's mass m...
+  - tex: 'T^2 = \frac{4\pi^2}{GM}\, r^3'
+    nota: Kepler's 3rd law. T² is proportional to r³.
+  - tex: 'T_{\mathrm{Mars}} = 1.524^{3/2} \approx 1.88\ \mathrm{years}'
+    nota: Mars is 1.524 times farther from the Sun than Earth, so its year lasts 1.88 Earth years.
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidade: "Kepler published this law in 1619, *68 years* before Newton explained why, in the 1687 Principia."
+curiosidades:
+  - "Neptune takes about 165 years per lap. Discovered in 1846, it only finished its *first orbit* since then in 2011."
+  - "The same math weighs black holes. Star orbits at the center of the Milky Way reveal about *4 million suns* in a single point."

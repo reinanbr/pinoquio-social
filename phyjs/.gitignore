@@ -1,0 +1,30 @@
+# ambiente e caches
+.venv/
+.cache/
+__pycache__/
+*.pyc
+
+# vídeos gerados, capturas do celular e logs
+saida/
+
+# segredo: PIN do celular
+.pin_celular
+
+# travas e estado de execução (mudam a cada post)
+*.lock
+estado.json
+estado.*.json
+publicacoes.json
+*.tmp
+
+# áudio: as trilhas de music/ têm direitos autorais; as de assets/musica são grandes (CC BY,
+# baixe de incompetech.com). Só os créditos vão para o git.
+music/*
+!music/creditos.json
+assets/musica/*
+!assets/musica/creditos.json
+
+# estado do vigia de temperatura (eqpost/termico.py)
+.termico.json
+.termico.lock
+.termico.tmp

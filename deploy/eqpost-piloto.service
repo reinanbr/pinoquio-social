@@ -1,0 +1,13 @@
+[Unit]
+Description=Piloto automático do phyjs: publica cada post na hora certa pelo celular
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@RAIZ@/phyjs
+# segura a suspensão do PC só enquanto trabalha (publicar leva ~15 min com o celular)
+ExecStart=/usr/bin/systemd-inhibit --what=sleep:idle --who=eqpost --why="publicando vídeos pelo celular" @RAIZ@/phyjs/eq piloto
+StandardOutput=append:@RAIZ@/phyjs/saida/piloto.log
+StandardError=append:@RAIZ@/phyjs/saida/piloto.log
+Nice=5
+TimeoutStartSec=3h

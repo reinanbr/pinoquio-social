@@ -1,0 +1,31 @@
+# Equação do dia — escrito direto em português
+id: eq_ohm
+tipo: equacao
+idioma: pt
+ordem: 11
+titulo: A Lei de Ohm
+gancho: Tensão, resistência e corrente. A equação por trás de *todo* circuito.
+equacao: 'U = R \cdot i'
+tags: [eletricidade, circuitos, leideohm]
+legenda: >
+  U = R·i, a primeira lei de Ohm: num resistor, a tensão é a resistência vezes a corrente. Com a
+  mesma tensão, quanto maior a resistência, menor a corrente.
+simbolos:
+  - tex: U
+    nome: tensão
+    texto: O "empurrão" elétrico que faz as cargas andarem no fio.
+    unidade: '\mathrm{V}'
+  - tex: R
+    nome: resistência
+    texto: O quanto o material *dificulta* a passagem da corrente.
+    unidade: '\Omega'
+  - tex: i
+    nome: corrente
+    texto: Quanta carga elétrica passa a cada segundo.
+    unidade: '\mathrm{A}'
+exemplo:
+  - tex: 'i = \frac{U}{R} = \frac{12\ \mathrm{V}}{100\ \Omega} = 0{,}12\ \mathrm{A}'
+    nota: Um resistor de 100 Ω ligado numa bateria de 12 V deixa passar 0,12 A.
+curiosidade: Georg Ohm publicou essa lei em 1827, e no começo muitos colegas a receberam com desconfiança.
+fontes:
+  - 'Ohm, G. S. (1827). Die galvanische Kette, mathematisch bearbeitet.'

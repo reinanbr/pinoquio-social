@@ -1,0 +1,22 @@
+# Conceito do dia — escrito direto em português
+id: paradoxo_aniversario
+tipo: conceito
+idioma: pt
+ordem: 14
+titulo: O Paradoxo do Aniversário
+gancho: Numa sala com só *23 pessoas*, a chance de duas fazerem aniversário no mesmo dia passa de 50%.
+equacao: 'P(23) \approx 50{,}7\%'
+tags: [probabilidade, paradoxo, estatistica]
+legenda: >
+  Com 23 pessoas há 253 pares possíveis, e a chance de pelo menos dois aniversários coincidirem é de
+  50,7%. Com 70 pessoas, passa de 99,9%. (Supondo aniversários igualmente distribuídos pelo ano.)
+capitulos:
+  - texto: Parece pouco, 365 dias e só 23 pessoas. Mas a pergunta não é sobre *você*. É sobre *qualquer par*.
+  - texto: Com 23 pessoas existem 253 pares diferentes. Cada par é uma chance de coincidência.
+    tex: '\frac{23 \cdot 22}{2} = 253'
+  - texto: É mais fácil calcular a chance de *ninguém* coincidir. Cada pessoa nova precisa cair num dia ainda livre.
+    tex: '\frac{365}{365} \cdot \frac{364}{365} \cdot \frac{363}{365} \cdots \frac{343}{365} \approx 0{,}493'
+  - texto: Então a chance de pelo menos uma coincidência é de 50,7%.
+    tex: '1 - 0{,}493 = 0{,}507'
+  - texto: Com 50 pessoas, a chance passa de 97%. Com 70, de 99,9%.
+curiosidade: Num jogo de futebol, com 22 jogadores e o árbitro em campo, a chance de dois fazerem aniversário no mesmo dia é de uns 50%.

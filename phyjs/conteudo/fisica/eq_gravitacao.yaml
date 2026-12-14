@@ -1,0 +1,36 @@
+# Equação do dia — escrito direto em português
+id: eq_gravitacao
+tipo: equacao
+idioma: pt
+ordem: 9
+titulo: A Gravitação Universal
+gancho: Você está *atraindo* a pessoa do seu lado agora mesmo. Com quanta força?
+equacao: 'F = G\,\frac{m_1\, m_2}{d^2}'
+tags: [gravidade, newton, universo]
+legenda: >
+  Lei da gravitação universal de Newton: dois corpos se atraem com força proporcional ao produto das
+  massas e inversamente proporcional ao quadrado da distância entre eles.
+simbolos:
+  - tex: F
+    nome: força gravitacional
+    texto: A atração entre os dois corpos.
+    unidade: '\mathrm{N}'
+  - tex: G
+    nome: constante gravitacional
+    texto: 6,67 × 10⁻¹¹. Um número *minúsculo*. Por isso a gravidade é tão fraca.
+    unidade: '\mathrm{N \cdot m^2/kg^2}'
+  - tex: 'm_1\, m_2'
+    nome: as duas massas
+    texto: Quanto mais massa, mais atração.
+    unidade: '\mathrm{kg}'
+  - tex: d
+    nome: distância
+    texto: Entre os centros. O dobro da distância, *um quarto* da força.
+    unidade: '\mathrm{m}'
+exemplo:
+  - tex: ['F = 6{,}67 \times 10^{-11} \cdot \frac{70 \cdot 70}{1^2}', 'F \approx 0{,}00000033\ \mathrm{N}']
+    nota: Duas pessoas de 70 kg a 1 metro. A Terra puxa cada uma com 686 N, uns 2 bilhões de vezes mais.
+curiosidade: Henry Cavendish mediu essa atração em laboratório pela primeira vez em 1798, com uma balança de torção.
+fontes:
+  - 'Newton, I. (1687). Philosophiæ Naturalis Principia Mathematica, Livro III.'
+  - 'Cavendish, H. (1798). "Experiments to Determine the Density of the Earth." Phil. Trans. R. Soc. 88.'

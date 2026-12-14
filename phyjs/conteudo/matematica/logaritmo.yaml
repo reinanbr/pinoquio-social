@@ -1,0 +1,26 @@
+# Conceito do dia — escrito direto em português
+id: logaritmo
+tipo: conceito
+idioma: pt
+ordem: 11
+titulo: O Que É um Logaritmo?
+gancho: Terremotos, pH e decibéis têm uma coisa em comum. O *logaritmo*.
+equacao: '\log_{10} 1000 = 3'
+tags: [logaritmo, funcoes, enem]
+legenda: >
+  O logaritmo responde a que expoente é preciso elevar a base para chegar a um número. Ele transforma
+  multiplicações em somas e está por trás de escalas como pH e decibéis.
+capitulos:
+  - texto: Um logaritmo responde a uma pergunta. A que expoente eu elevo a base para chegar num número?
+    tex: '\log_b x = y \;\Leftrightarrow\; b^y = x'
+  - texto: Na base 10, 10 elevado a 3 dá 1000. Então o logaritmo de 1000 é 3.
+    tex: '10^3 = 1000 \;\Rightarrow\; \log_{10} 1000 = 3'
+  - texto: Ele transforma multiplicação em *soma*. Por séculos, isso deixou as contas grandes muito mais rápidas.
+    tex: '\log(a \cdot b) = \log a + \log b'
+  - ano: 1614
+    texto: John Napier publicou as primeiras tabelas de logaritmos em 1614.
+  - texto: No pH, cada unidade a menos significa *10 vezes* mais íons de hidrogênio na solução.
+  - texto: Nos decibéis, cada 10 dB a mais significa 10 vezes mais intensidade sonora.
+curiosidade: As réguas de cálculo, usadas por engenheiros até a era Apollo, multiplicavam somando distâncias em escala logarítmica.
+fontes:
+  - 'Napier, J. (1614). Mirifici Logarithmorum Canonis Descriptio.'

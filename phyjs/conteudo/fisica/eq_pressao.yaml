@@ -1,0 +1,31 @@
+# Equação do dia — escrito direto em português
+id: eq_pressao
+tipo: equacao
+idioma: pt
+ordem: 15
+titulo: Pressão
+gancho: O que afunda mais num piso de madeira, um *salto fino* ou a pata de um *elefante*?
+equacao: 'p = \frac{F}{A}'
+tags: [pressao, fisicabasica, curiosidades]
+legenda: >
+  p = F/A: pressão é força dividida pela área. A mesma força concentrada numa área pequena faz uma
+  pressão enorme, e é por isso que facas afiadas cortam e saltos finos marcam o piso.
+simbolos:
+  - tex: p
+    nome: pressão
+    texto: A força que cai em cada pedaço da superfície.
+    unidade: '\mathrm{Pa} = \mathrm{N/m^2}'
+  - tex: F
+    nome: força
+    texto: O peso ou o empurrão sobre a superfície.
+    unidade: '\mathrm{N}'
+  - tex: A
+    nome: área
+    texto: Onde a força se espalha. Área *menor*, pressão *maior*.
+    unidade: '\mathrm{m^2}'
+exemplo:
+  - tex: 'p = \frac{600\ \mathrm{N}}{0{,}0001\ \mathrm{m^2}} = 6\,000\,000\ \mathrm{Pa}'
+    nota: Uma pessoa de 60 kg com todo o peso num salto de 1 cm²…
+  - tex: 'p \approx \frac{50\,000\ \mathrm{N}}{4 \cdot 0{,}1\ \mathrm{m^2}} \approx 125\,000\ \mathrm{Pa}'
+    nota: …faz quase 50 vezes mais pressão que um elefante de 5 toneladas sobre as quatro patas.
+curiosidade: É o mesmo motivo de uma faca afiada cortar melhor. A mesma força, numa área minúscula.

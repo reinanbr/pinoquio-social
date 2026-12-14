@@ -1,0 +1,30 @@
+id: euler_story
+tipo: historia
+ordem: 3
+titulo: "Leonhard Euler: The Genius Who Went Blind"
+gancho: He lost his sight and kept publishing *like few people in history*.
+equacao: 'e^{i\pi} + 1 = 0'
+personagem: Leonhard Euler
+ano: 1748
+tags: [euler, mathhistory]
+legenda: >
+  Leonhard Euler wrote more than 800 works, many of them while blind, dictating calculations to
+  assistants. We owe him e^(ix) = cos x + i sin x and much of the notation we still use today.
+capitulos:
+  - ano: 1707
+    texto: Leonhard Euler is born in Basel, Switzerland. His father, a pastor, wants him to study theology.
+  - texto: The mathematician Johann Bernoulli convinces his father that the boy was born for *mathematics*.
+  - ano: 1738
+    texto: By 1738, Euler has lost almost all the sight in his right eye.
+  - ano: 1748
+    texto: In his book Introductio in analysin infinitorum, he links the exponential to trigonometry.
+    tex: 'e^{ix} = \cos x + i \sin x'
+  - ano: 1771
+    texto: Now almost completely blind, he keeps working at a furious pace, *dictating* his calculations to assistants.
+  - texto: He wrote more than 800 works. His collected works fill over 80 volumes.
+  - texto: We owe him notation we still use, like e, i, f(x) and Σ for sums. He also made π popular.
+    tex: 'e,\quad i,\quad f(x),\quad \Sigma,\quad \pi'
+curiosidade: Set x = π in Euler's formula and you get e^iπ + 1 = 0, voted more than once the most beautiful equation in mathematics.
+fontes:
+  - 'Euler, L. (1748). Introductio in analysin infinitorum.'
+  - 'Dunham, W. (1999). Euler: The Master of Us All. MAA.'

@@ -1,0 +1,23 @@
+id: point_999
+tipo: prova
+ordem: 7
+titulo: 0.999... = 1
+gancho: 0.999... is equal to 1. Not approximately. *Exactly* 1.
+equacao: '0.999\ldots = 1'
+tags: [repeatingdecimals, numbers]
+legenda: >
+  One of the shortest and most argued-about proofs in school math. The rigorous version uses the
+  series 9/10 + 9/100 + 9/1000 + … = 1 and reaches the same result.
+passos:
+  - tex: 'x = 0.999\ldots'
+    nota: Call the number x.
+  - tex: '10x = 9.999\ldots'
+    nota: Multiply by 10, and the decimal point moves one place.
+  - tex: '10x - x = 9.999\ldots - 0.999\ldots'
+    nota: Subtract x from both sides.
+  - tex: '9x = 9'
+    nota: The infinite tails of 9s cancel out.
+  - tex: 'x = 1'
+    nota: Divide by 9...
+  - tex: '0.999\ldots = 1'
+    nota: No number fits between them, so they are *the same number*.

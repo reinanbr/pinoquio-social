@@ -1,0 +1,37 @@
+# Tradução pt-BR de euler_method.yaml (mesmo id)
+id: euler_method
+tipo: prova
+ordem: 3
+titulo: "Método de Euler: Resolvendo Equações Passo a Passo"
+gancho: Como computadores resolvem equações que *não dá para resolver exatamente*? Um passinho de cada vez.
+equacao: 'y_{n+1} = y_n + h\, f(x_n, y_n)'
+diagrama: metodo_euler
+conclusao: RESOLVIDO NUMERICAMENTE
+tags: [metododeeuler, equacoesdiferenciais]
+legenda: >
+  Método de Euler (1768): siga a inclinação por um passo pequeno h e repita. Para y' = y ele dá
+  (1 + h)^n no lugar de e^x, e cortar o passo pela metade corta o erro mais ou menos pela metade.
+  Métodos modernos, como Runge–Kutta, refinam a mesma ideia.
+passos:
+  - etapa: eixos
+    tex: '\frac{dy}{dx} = y;\quad y(0) = 1'
+    nota: Uma equação diferencial. A taxa de crescimento é igual ao próprio valor.
+  - etapa: passos
+    tex: 'y_{n+1} = y_n + h\, f(x_n, y_n)'
+    nota: O método de Euler. Dê um passo de tamanho h na direção da inclinação e repita.
+  - tex: 'h = 0{,}5:\quad y(2) \approx 5{,}06'
+    nota: Com passos de 0,5 chegamos a y(2) ≈ 5,06...
+  - etapa: exata
+    tex: 'y = e^x:\quad y(2) = e^2 \approx 7{,}39'
+    nota: Mas a resposta exata é e² ≈ 7,39. Um erro e tanto!
+  - etapa: refinar
+    tex: 'h = 0{,}1:\quad y(2) \approx 6{,}73'
+    nota: Passos menores, erro menor. Com h = 0,1 dá 6,73.
+  - tex: '\mathrm{erro} \propto h'
+    nota: O erro diminui na proporção de h. Simples, e a semente dos métodos que simulam órbitas e circuitos.
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidade: "Leonhard Euler publicou o método em 1768, quase *dois séculos* antes do primeiro computador eletrônico."
+curiosidades:
+  - "Muitos motores de física de *jogos* usam uma versão dele, o Euler semi-implícito, a cada quadro."
+  - "Com passo grande demais, ele explode. Em y' = −10y, com h maior que 0,2, a conta oscila e cresce sem parar, e a solução real vai a zero."

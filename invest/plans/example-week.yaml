@@ -1,0 +1,17 @@
+# Run with: python -m investpost batch plans/example-week.yaml
+defaults:
+  platforms: [instagram, tiktok, kwai, shorts, x]
+posts:
+  - template: market-wrap
+  - template: versus
+    params: {symbols: "GC=F;BTC-USD;^GSPC", period: 1y}
+  - template: gdp-race
+    params: {indicator: gdp, start: 2000}
+  - template: macro-compare
+    params: {indicator: inflation, group: g20}
+  - template: country-profile
+    params: {country: JPN}
+  - template: fx-board
+    params: {base: USD, set: emerging, period: 1m}
+  - template: money-lesson
+    params: {lesson: compound, monthly: 300, rate: 7, years: 30}

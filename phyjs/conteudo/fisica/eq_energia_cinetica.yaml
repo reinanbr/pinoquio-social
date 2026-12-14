@@ -1,0 +1,31 @@
+# Equação do dia — escrito direto em português
+id: eq_energia_cinetica
+tipo: equacao
+idioma: pt
+ordem: 3
+titulo: Energia Cinética
+gancho: Dobrar a velocidade *dobra* a energia de uma batida? Não. *Quadruplica*.
+equacao: 'E_c = \frac{1}{2}\, m\, v^2'
+tags: [energia, transito, fisicabasica]
+legenda: >
+  E = ½mv²: a energia de um corpo em movimento cresce com o quadrado da velocidade. Duas vezes mais
+  rápido significa quatro vezes mais energia para dissipar numa freada ou numa batida.
+simbolos:
+  - tex: E_c
+    nome: energia cinética
+    texto: A energia que um corpo tem por estar em movimento.
+    unidade: '\mathrm{J}'
+  - tex: m
+    nome: massa
+    texto: Mais massa, mais energia, na mesma proporção.
+    unidade: '\mathrm{kg}'
+  - tex: v
+    nome: velocidade
+    texto: Ela entra *ao quadrado*. É aqui que mora o perigo.
+    unidade: '\mathrm{m/s}'
+exemplo:
+  - tex: '\frac{1}{2} \cdot 1000 \cdot 20^2 = 200\,000\ \mathrm{J}'
+    nota: Um carro de 1000 kg a 72 km/h (20 m/s) carrega 200 mil joules.
+  - tex: '\frac{1}{2} \cdot 1000 \cdot 40^2 = 800\,000\ \mathrm{J}'
+    nota: A 144 km/h, são 800 mil. O dobro da velocidade, 4 vezes a energia.
+curiosidade: Pelo mesmo motivo, a distância de frenagem também cresce com o quadrado da velocidade.

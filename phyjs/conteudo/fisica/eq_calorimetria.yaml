@@ -1,0 +1,38 @@
+# Equação do dia — escrito direto em português
+id: eq_calorimetria
+tipo: equacao
+idioma: pt
+ordem: 7
+titulo: A Equação do Calor
+gancho: Por que a *areia* da praia esquenta tão rápido e o *mar* não?
+equacao: 'Q = m \cdot c \cdot \Delta T'
+tags: [calor, termologia, praia]
+legenda: >
+  Q = m·c·ΔT: o calor necessário para mudar a temperatura de um corpo depende da massa, do material
+  (calor específico) e da variação de temperatura. A água tem um dos maiores calores específicos.
+simbolos:
+  - tex: Q
+    nome: calor
+    texto: A energia térmica que entra ou sai do corpo.
+    unidade: '\mathrm{J}'
+  - tex: m
+    nome: massa
+    texto: Mais massa, mais calor para esquentar.
+    unidade: '\mathrm{g}'
+  - tex: c
+    nome: calor específico
+    texto: Quanto calor cada grama precisa para subir 1 °C. Depende do *material*.
+    unidade: '\mathrm{J/(g \cdot {}^{\circ}C)}'
+  - tex: '\Delta T'
+    nome: variação de temperatura
+    texto: Quanto a temperatura sobe ou desce.
+    unidade: '{}^{\circ}\mathrm{C}'
+exemplo:
+  - tex: ['Q_{\mathrm{agua}} = 1000 \cdot 4{,}18 \cdot 10 \approx 41\,800\ \mathrm{J}', 'Q_{\mathrm{areia}} \approx 1000 \cdot 0{,}8 \cdot 10 = 8\,000\ \mathrm{J}']
+    nota: Para esquentar 1 kg em 10 °C, a água precisa de umas 5 vezes mais calor que a areia seca.
+curiosidade: Por isso, cidades no litoral costumam variar menos de temperatura entre o dia e a noite do que cidades no interior.
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidades:
+  - "A água tem um dos maiores calores específicos entre as substâncias comuns, cerca de *4.186 J* por kg por °C."
+  - "Por isso o radiador do carro usa *água*. Ela tira muito calor do motor esquentando pouco."

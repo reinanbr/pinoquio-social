@@ -1,0 +1,35 @@
+# Tradução pt-BR de euler_identity.yaml (mesmo id); notação brasileira: sen x
+id: euler_identity
+tipo: prova
+ordem: 4
+titulo: A Identidade de Euler
+gancho: A equação mais bonita da matemática liga *5 números famosos*. Mas por que ela é verdadeira?
+equacao: 'e^{i\pi} + 1 = 0'
+diagrama: circulo_unitario
+tags: [euler, numeroscomplexos, calculo]
+legenda: >
+  Da série de Taylor da exponencial à fórmula de Euler, e^(ix) = cos x + i sen x.
+  Ponha x = π, dê meia-volta no círculo unitário e você cai em −1.
+passos:
+  - tex: 'e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots'
+    nota: A exponencial pode ser escrita como uma soma infinita.
+  - tex: 'e^{ix} = 1 + ix - \frac{x^2}{2!} - i\frac{x^3}{3!} + \cdots'
+    nota: Troque x por ix e lembre que i² = −1.
+  - tex: 'e^{ix} = \left(1 - \frac{x^2}{2!} + \cdots\right) + i\left(x - \frac{x^3}{3!} + \cdots\right)'
+    nota: Separe numa parte real e numa parte imaginária.
+  - etapa: mostrar
+    tex: 'e^{ix} = \cos x + i\, \mathrm{sen}\, x'
+    nota: Essas duas séries são exatamente o *cosseno* e o *seno*. Essa é a fórmula de Euler.
+  - etapa: girar
+    tex: 'e^{i\pi} = \cos \pi + i\, \mathrm{sen}\, \pi'
+    nota: Agora ponha x = π, meia-volta no círculo.
+  - tex: 'e^{i\pi} = -1'
+    nota: Como cos π = −1 e sen π = 0...
+  - tex: 'e^{i\pi} + 1 = 0'
+    nota: e, i, π, 1 e 0, tudo numa linha só.
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidade: "*i elevado a i* dá um número real: e elevado a −π/2, cerca de 0,208."
+curiosidades:
+  - "A fórmula de Euler, com cosseno e seno, saiu em 1748 no livro *Introductio in analysin infinitorum*."
+  - "Numa enquete da revista *The Mathematical Intelligencer*, lançada em 1988, os leitores elegeram esta a fórmula mais bonita da matemática."

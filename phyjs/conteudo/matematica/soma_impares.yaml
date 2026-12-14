@@ -1,0 +1,26 @@
+# Prova do dia — escrito direto em português
+id: soma_impares
+tipo: prova
+idioma: pt
+ordem: 12
+titulo: A Soma dos Ímpares
+gancho: Some os primeiros números *ímpares*. O resultado é sempre um quadrado perfeito.
+equacao: '1 + 3 + 5 + \cdots + (2n - 1) = n^2'
+tags: [somatorio, algebra, demonstracao]
+legenda: >
+  1 = 1², 1 + 3 = 2², 1 + 3 + 5 = 3²… A soma dos n primeiros ímpares é sempre n². A prova usa o
+  truque de Gauss para a soma de 1 até n.
+passos:
+  - tex: ['1 = 1^2', '1 + 3 = 4 = 2^2', '1 + 3 + 5 = 9 = 3^2']
+    nota: Os primeiros casos dão 1, 4, 9… quadrados perfeitos.
+  - tex: 'S = \sum_{k=1}^{n} (2k - 1)'
+    nota: Escreva a soma dos n primeiros ímpares.
+    transicao: reescrever
+  - tex: 'S = 2\sum_{k=1}^{n} k \;-\; n'
+    nota: Separe em duas vezes a soma de 1 até n, menos n.
+  - tex: 'S = 2 \cdot \frac{n(n+1)}{2} - n'
+    nota: A soma de 1 até n é o truque de Gauss, n(n + 1)/2.
+  - tex: 'S = n^2 + n - n'
+    nota: Simplifique…
+  - tex: 'S = n^2'
+    nota: Os n primeiros ímpares somam *n ao quadrado*.

@@ -1,0 +1,11 @@
+out/
+logs/
+.cache/
+__pycache__/
+*.pyc
+investpost.yaml
+saida/
+publicacoes.json
+*.tmp
+*.lock
+.sem_conteudo.json

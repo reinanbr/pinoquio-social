@@ -1,0 +1,33 @@
+# Tradução pt-BR de trapezoidal_rule.yaml (mesmo id)
+id: trapezoidal_rule
+tipo: prova
+ordem: 4
+titulo: A Regra dos Trapézios
+gancho: Como computadores calculam a área sob uma curva? Com *trapézios*.
+equacao: '\int_0^1 x^2\, dx = \frac{1}{3}'
+diagrama: trapezios
+conclusao: CONVERGE PARA 1/3
+tags: [regradostrapezios, integracao]
+legenda: >
+  A regra dos trapézios aproxima uma integral com segmentos de reta. O erro cai como h²: dobre o
+  número de fatias e o erro cai cerca de 4 vezes. Ela é a base de muitos métodos de integração numérica.
+passos:
+  - etapa: curva
+    tex: '\int_0^1 x^2\, dx = \frac{1}{3}'
+    nota: A área sob y = x² de 0 a 1 é exatamente 1/3. Mas e se não desse para integrar?
+  - etapa: trapezios
+    tex: 'T = h\left[\frac{f_0 + f_4}{2} + f_1 + f_2 + f_3\right]'
+    nota: Corte a área em 4 fatias e troque cada uma por um trapézio.
+  - tex: 'T_4 = 0{,}34375'
+    nota: Com 4 trapézios já chegamos perto, 0,34375 contra 0,33333...
+  - etapa: refinar
+    tex: 'T_8 = 0{,}33594'
+    nota: Dobre as fatias e o erro cai para cerca de um quarto.
+  - tex: '\mathrm{erro} \propto h^2'
+    nota: O erro diminui como h². Simples, e surpreendentemente preciso.
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidade: "A ideia é antiga. Astrônomos da *Babilônia* já usavam trapézios para calcular o movimento de Júpiter, há mais de 2.000 anos."
+curiosidades:
+  - "Com 1.000 trapézios, o erro aqui cai para 0,00000017."
+  - "Trocando os trapézios por parábolas, vem a *regra de Simpson*, e o erro passa a cair como h⁴."

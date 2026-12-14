@@ -1,0 +1,27 @@
+id: newton_fma
+tipo: historia
+ordem: 7
+titulo: Newton Never Wrote F = ma
+gancho: Newton never wrote F = ma. *Someone else* did.
+equacao: 'F = ma'
+assinatura: Isaac Newton · 1687  /  Leonhard Euler · 1750
+tags: [newton, euler, mechanics]
+legenda: >
+  In the Principia (1687) the second law appears in words and the arguments are geometric.
+  The differential-equation form that became F = ma is due to Leonhard Euler, around 1750.
+capitulos:
+  - ano: 1687
+    texto: Isaac Newton publishes the Principia, with his *three laws of motion*.
+  - texto: The 2nd law is stated in words. The change of motion is proportional to the force applied.
+  - texto: And almost all the proofs in the book are geometric, in the style of the Greeks, not the calculus he had invented.
+  - ano: 1750
+    texto: Leonhard Euler writes the law as a differential equation, the form we still use today.
+    tex: 'F = m\frac{d^2x}{dt^2}'
+  - texto: Call the acceleration a, and it becomes the famous F = ma.
+    tex: 'a = \frac{d^2x}{dt^2} \quad \Rightarrow \quad F = ma'
+  - texto: Today we also write F = dp/dt, where p = mv is momentum. Much closer to *Newton's own words*.
+    tex: 'F = \frac{dp}{dt}'
+curiosidade: Newton called momentum the quantity of motion, and his 2nd law is really about how that quantity changes.
+fontes:
+  - 'Newton, I. (1687). Philosophiæ Naturalis Principia Mathematica.'
+  - 'Euler, L. (1750). "Découverte d''un nouveau principe de mécanique." Mémoires de l''Académie de Berlin (publ. 1752).'

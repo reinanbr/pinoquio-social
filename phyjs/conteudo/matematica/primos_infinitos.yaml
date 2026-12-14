@@ -1,0 +1,25 @@
+# Prova do dia — escrito direto em português
+id: primos_infinitos
+tipo: prova
+idioma: pt
+ordem: 11
+titulo: Os Primos Nunca Acabam
+gancho: 2, 3, 5, 7, 11… Os números primos *acabam* em algum momento? Euclides provou que não.
+equacao: '2,\ 3,\ 5,\ 7,\ 11,\ 13,\ \ldots'
+tags: [numerosprimos, euclides, demonstracao]
+legenda: >
+  A prova de Euclides, de mais de 2.300 anos: se a lista de primos fosse finita, multiplicar todos e
+  somar 1 daria um número sem nenhum fator primo na lista. Absurdo, então os primos são infinitos.
+passos:
+  - tex: 'p_1,\ p_2,\ \ldots,\ p_n'
+    nota: Suponha que exista uma lista com *todos* os primos.
+  - tex: 'N = p_1 \cdot p_2 \cdots p_n + 1'
+    nota: Multiplique todos eles e some 1.
+  - tex: 'N \div p_k\ \ \rightarrow\ \ \mathrm{resto}\ 1'
+    nota: Dividido por qualquer primo da lista, N deixa resto 1. Nenhum deles divide N.
+  - nota: Mas todo número maior que 1 tem algum fator primo. O de N não está na lista. *Absurdo!*
+  - tex: '\#\{\mathrm{primos}\} = \infty'
+    nota: Nenhuma lista finita contém todos os primos.
+conclusao: C.Q.D. ∎  (Euclides, Elementos IX.20)
+fontes:
+  - 'Euclides, Elementos, Livro IX, Proposição 20.'

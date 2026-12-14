@@ -1,0 +1,33 @@
+id: wien_law
+tipo: conceito
+ordem: 2
+estilo: lousa
+trilha: Mountains
+titulo: Why Stars Have Different Colors
+gancho: Why are some stars *red* and others *blue*? One short equation explains it.
+equacao: '\lambda_{\max} = \frac{b}{T}'
+diagrama: corpo_negro
+tags: [wienslaw, stars, light]
+legenda: >
+  Wien's displacement law: the wavelength at which a blackbody shines brightest is inversely
+  proportional to its temperature. Stars behave almost like blackbodies, so the law explains their
+  colors, from orange-red Betelgeuse to blue-white Rigel, and why thermal cameras can see you in the dark.
+capitulos:
+  - etapa: curvas
+    texto: Everything gives off thermal light. For an ideal blackbody, and stars come close, the curve depends only on *temperature*.
+  - etapa: picos
+    texto: Hotter means more light, and the peak moves to shorter waves, from red to yellow to blue.
+  - texto: That's Wien's law, found by Wilhelm Wien in 1893.
+    tex: '\lambda_{\max} = \frac{2.898 \times 10^{-3}\ \mathrm{m \cdot K}}{T}'
+  - texto: It works for the Sun. Its surface, at about 5,800 K, peaks near 500 nm, in the blue-green.
+    tex: '\lambda_{\max} \approx 500\ \mathrm{nm}'
+  - texto: And you can see it with the naked eye. Betelgeuse, at about 3,500 K, is orange-red. Rigel, at around 12,000 K, is blue-white.
+  - texto: And you? At 310 K, your body glows too, in the infrared. That's what *thermal cameras* see.
+    tex: '\lambda_{\max} \approx 9.3\ \mu\mathrm{m}'
+curiosidade: There are no green stars. With the peak in the green, a star gives off every color together and looks white, like the Sun.
+curiosidades:
+  - The oldest light in the Universe, the cosmic microwave background, is at 2.7 K. Its peak sits near 1 mm, in the *microwaves*.
+  - The hottest stars pass 30,000 K. Their peak is in the *ultraviolet*, invisible to us.
+  - Betelgeuse and Rigel are both in *Orion*, which shows up on December nights. Compare their colors tonight.
+fontes:
+  - 'Wien, W. (1893). "Eine neue Beziehung der Strahlung schwarzer Körper zum zweiten Hauptsatz der Wärmetheorie." Sitzungsberichte der Preußischen Akademie der Wissenschaften zu Berlin, p. 55–62.'

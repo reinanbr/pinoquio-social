@@ -1,0 +1,14 @@
+# Copy to investpost.yaml and edit. CLI flags override these values.
+brand:
+  site: "invest.reinanbr.com"           # shown on every frame and referenced in captions
+  cta: "Follow for daily market data"   # closing line in videos and captions
+
+theme: midnight          # midnight | paper | midnight-cvd | paper-cvd (blue gains: colour-blind safe)
+platforms: [instagram, tiktok, kwai, shorts, x]
+x_format: "1x1"          # 1x1 square for X, or 9x16 (scaled to 720x1280)
+audio: ambient           # ambient (generated, royalty-free) | silent | path/to/your_track.mp3
+encoder: auto            # auto = Intel VAAPI GPU if available, else libx264
+fps: 30                  # 24 renders ~20% faster
+workers: 0               # render processes, 0 = all CPU cores
+out_dir: out
+cache_dir: .cache/investpost

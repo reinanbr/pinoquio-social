@@ -1,0 +1,17 @@
+# MODELO — explicação de conceito em blocos (sem anos obrigatórios). ./eq novo conceito <categoria> <id>
+id: example
+tipo: conceito
+ordem: 100
+titulo: What Is Something?
+gancho: A question people *actually wonder about*.
+equacao: 'v = H_0\, d'         # opcional; sem equação, o título vira o destaque
+# diagrama: expansao
+tags: [tag1, tag2]
+legenda: >
+  Description for the captions.
+capitulos:
+  - texto: First idea, in at most ~25 words.
+    # etapa: galaxias
+  - texto: Second idea, with a formula.
+    tex: 'v = H_0\, d'
+curiosidade: A fun fact for the final card.

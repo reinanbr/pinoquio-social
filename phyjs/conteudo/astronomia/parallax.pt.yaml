@@ -1,0 +1,33 @@
+# Tradução pt-BR de parallax.yaml (mesmo id); ″ = segundo de arco
+id: parallax
+tipo: conceito
+ordem: 4
+titulo: "Paralaxe: Como Medimos a Distância das Estrelas"
+gancho: Como sabemos a que distância está uma estrela? Estique o braço e olhe o seu *polegar*.
+equacao: 'd = \frac{1}{p}'
+diagrama: paralaxe
+tags: [paralaxe, parsec, estrelas]
+legenda: >
+  A paralaxe estelar é o deslocamento aparente de uma estrela próxima enquanto a Terra gira em torno do
+  Sol. Meça o ângulo p em segundos de arco e a distância é 1/p parsecs. Um parsec equivale a cerca de
+  3,26 anos-luz.
+capitulos:
+  - texto: Feche um olho, depois o outro. Seu polegar pula em relação ao fundo. Esse deslocamento é a *paralaxe*.
+  - etapa: mostrar
+    texto: Os astrônomos fazem o mesmo usando a órbita da Terra. Observam uma estrela em janeiro e de novo em julho.
+  - etapa: angulo
+    texto: A estrela próxima se desloca em relação às distantes por um ângulo minúsculo, p.
+  - texto: Meça p em segundos de arco, e a distância em parsecs é simplesmente 1 dividido por p.
+    tex: 'd\ [\mathrm{pc}] = \frac{1}{p\ [{}^{\prime\prime}]}'
+  - texto: Um parsec equivale a cerca de 3,26 anos-luz. Para Proxima Centauri, p vale 0,768 segundo de arco.
+    tex: 'd = \frac{1}{0{,}768} \approx 1{,}30\ \mathrm{pc}'
+  - ano: 1838
+    texto: Friedrich Bessel mede a primeira paralaxe estelar, a da estrela 61 Cygni. Cerca de um terço de segundo de arco.
+curiosidade: O telescópio espacial Gaia já mediu a paralaxe de mais de um bilhão de estrelas.
+fontes:
+  - 'Bessel, F. W. (1838). "Bestimmung der Entfernung des 61sten Sterns des Schwans." Astronomische Nachrichten 16, 65–96.'
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidades:
+  - "Um segundo de arco é o tamanho de uma *moeda* vista a uns 4 km de distância."
+  - "O Gaia mede ângulos como a espessura de um *fio de cabelo* visto a 1.000 km."

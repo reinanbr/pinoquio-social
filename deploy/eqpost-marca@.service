@@ -1,0 +1,13 @@
+[Unit]
+Description=Piloto automático da marca %i (eqpost): gera e publica pelo celular na hora certa
+After=network-online.target
+
+[Service]
+Type=oneshot
+# o eqpost roda de dentro de phyjs/; a marca vem do publicar.yaml da pasta dela (@RAIZ@/%i)
+WorkingDirectory=@RAIZ@/phyjs
+ExecStart=/usr/bin/systemd-inhibit --what=sleep:idle --who=eqpost-%i --why="publicando vídeos pelo celular" @RAIZ@/phyjs/eq --config @RAIZ@/%i/publicar.yaml piloto
+StandardOutput=append:@RAIZ@/%i/saida/piloto.log
+StandardError=append:@RAIZ@/%i/saida/piloto.log
+Nice=5
+TimeoutStartSec=3h

@@ -1,0 +1,12 @@
+[Unit]
+Description=Gera com antecedência os posts de hoje e amanhã (phyjs / eqpost)
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@RAIZ@/phyjs
+ExecStart=@RAIZ@/phyjs/eq lote --dias 2
+StandardOutput=append:@RAIZ@/phyjs/saida/geracao.log
+StandardError=append:@RAIZ@/phyjs/saida/geracao.log
+Nice=10
+TimeoutStartSec=4h

@@ -1,0 +1,18 @@
+# caches e ambiente
+.cache/
+.venv/
+__pycache__/
+*.pyc
+
+# vídeos gerados, capturas do celular e logs
+out/
+saida/
+
+# estado de execução
+publicacoes.json
+*.tmp
+*.lock
+
+# áudio com direitos autorais (fica só na máquina)
+music/*
+!music/rodizio.json

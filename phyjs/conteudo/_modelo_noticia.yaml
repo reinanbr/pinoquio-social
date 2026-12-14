@@ -1,0 +1,20 @@
+# MODELO — informe/notícia (ex.: descoberta astronômica, lançamento, eclipse).
+# ./eq novo noticia astronomia <id>   — e fixe a data em agenda.yaml:  2027-08-02: <id>
+# ATENÇÃO: confira cada fato em fonte primária (NASA, ESA, IAU, artigo) e cite em 'fontes'.
+id: example
+tipo: noticia
+ordem: 100
+titulo: "Total Solar Eclipse: What to Know"
+gancho: The headline in one sentence, with the *key fact*.
+tags: [astronomy, news]
+legenda: >
+  Description for the captions, with the main facts and dates.
+capitulos:
+  - ano_texto: AUG 2           # rótulo grande: data, lugar, número…
+    texto: What happens, where and when.
+  - ano_texto: 6 MIN
+    texto: A striking number or detail.
+curiosidade: Practical tip (how/where to watch, safety).
+rotulo_final: HOW TO WATCH     # opcional — título do cartão final
+fontes:
+  - 'NASA / ESA / IAU source URL or reference'

@@ -1,0 +1,33 @@
+id: hubble_law
+tipo: conceito
+ordem: 7
+titulo: "Hubble's Law: The Expanding Universe"
+gancho: Almost every galaxy is *moving away from us*. And the farther they are, the faster they go.
+equacao: 'v = H_0\, d'
+diagrama: expansao
+tags: [hubble, cosmology, expandinguniverse]
+legenda: >
+  Distant galaxies recede at a speed proportional to their distance, v = H₀d, because space itself
+  is expanding. Running the expansion backwards gives an age close to 14 billion years.
+capitulos:
+  - etapa: galaxias
+    texto: In the 1910s and 20s, Vesto Slipher noticed that the light of most galaxies is shifted toward *red*.
+  - ano: 1929
+    etapa: expandir
+    texto: Edwin Hubble shows that the farther away a galaxy is, the faster it moves away.
+  - texto: It isn't galaxies flying through space. It's *space itself* expanding, carrying them along.
+  - texto: The rate is the Hubble constant, about 70 km/s for every megaparsec of distance.
+    tex: 'H_0 \approx 70\ \mathrm{km/s/Mpc}'
+  - texto: Run the film backwards and everything was once together. 1 over H₀ gives an age of about 14 billion years.
+    tex: '\frac{1}{H_0} \approx 14 \times 10^9\ \mathrm{years}'
+  - ano: 1927
+    texto: Georges Lemaître had predicted the relation in 1927. Since 2018, astronomers recommend calling it the Hubble–Lemaître law.
+curiosidade: Different methods give slightly different values for H₀, around 67 versus 73. This puzzle is called the *Hubble tension*.
+fontes:
+  - 'Hubble, E. (1929). "A relation between distance and radial velocity among extra-galactic nebulae." PNAS 15, 168–173.'
+  - 'IAU Resolution B4 (2018), Hubble–Lemaître law.'
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidades:
+  - "Very distant galaxies recede *faster than light*. That doesn't break relativity, it's space itself stretching."
+  - "*Andromeda* is the exception. It is heading toward us at about 110 km/s."

@@ -1,0 +1,33 @@
+id: quadratic_history
+tipo: historia
+ordem: 6
+titulo: The Quadratic Formula Is 4,000 Years Old
+gancho: The quadratic formula you learned in school is *almost 4,000 years old*.
+equacao: 'x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}'
+assinatura: Babylon → India → Baghdad → Europe
+tags: [quadraticformula, mathhistory, algebra]
+legenda: >
+  Quadratic equations have been solved for almost 4,000 years. The method passed through
+  Babylonian, Indian and Islamic mathematicians long before anyone wrote it with letters.
+capitulos:
+  - ano: -1800
+    ano_texto: c. 1800 BC
+    texto: Almost 4,000 years ago, Babylonian scribes were already solving quadratic problems on *clay tablets*.
+  - ano: 628
+    texto: The Indian mathematician Brahmagupta describes a rule for solving them, in words instead of symbols.
+  - ano: 820
+    ano_texto: c. 820
+    texto: In Baghdad, al-Khwarizmi solves them by *completing the square*, literally, with geometric figures.
+  - texto: His name gave us the word algorithm. The title of his book gave us the word algebra.
+  - ano: 1150
+    ano_texto: 12th century
+    texto: In India, Bhaskara II also writes about these equations. In Brazil, the formula is still named after him.
+  - ano: 1591
+    texto: François Viète starts using letters for both unknown and known quantities.
+  - ano: 1637
+    texto: Descartes picks x, y, z for unknowns and a, b, c for constants. That's the notation we still use.
+    tex: 'ax^2 + bx + c = 0'
+curiosidade: Al-Khwarizmi didn't use negative numbers, so he treated 6 types of quadratic equations separately.
+fontes:
+  - 'Katz, V. J. (2009). A History of Mathematics. Addison-Wesley.'
+  - 'Boyer, C. B.; Merzbach, U. C. (2011). A History of Mathematics. Wiley.'

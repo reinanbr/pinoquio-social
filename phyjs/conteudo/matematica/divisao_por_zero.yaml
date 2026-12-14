@@ -1,0 +1,23 @@
+# Prova do dia — escrito direto em português
+id: divisao_por_zero
+tipo: prova
+idioma: pt
+ordem: 14
+titulo: Por Que Não Existe Divisão por Zero
+gancho: Por que não dá para *dividir por zero*? A prova cabe em quatro linhas.
+equacao: '\frac{1}{0} = \;?'
+tags: [divisao, zero, matematicabasica]
+legenda: >
+  Dividir é desfazer a multiplicação. Nenhum número x satisfaz 0 · x = 1, e qualquer x satisfaz
+  0 · x = 0. Sem resposta, ou com infinitas: por isso a divisão por zero não é definida.
+passos:
+  - tex: '\frac{6}{2} = 3 \;\Leftrightarrow\; 6 = 2 \cdot 3'
+    nota: Dividir é desfazer a multiplicação. 6 ÷ 2 = 3 porque 2 × 3 = 6.
+  - tex: '\frac{1}{0} = x \;\Leftrightarrow\; 1 = 0 \cdot x'
+    nota: Se 1 ÷ 0 fosse um número x, teríamos 1 = 0 · x.
+  - tex: '0 \cdot x = 0 \neq 1'
+    nota: Mas zero vezes qualquer número dá zero. *Nenhum* x funciona.
+  - tex: '\frac{0}{0} = x \;\Leftrightarrow\; 0 = 0 \cdot x'
+    nota: E 0 ÷ 0? Aí *qualquer* x funciona, e não dá para escolher um só.
+  - tex: '\frac{a}{0}\ \ \mathrm{indefinido}'
+    nota: Sem resposta, ou com infinitas. Por isso a divisão por zero não é definida.

@@ -1,0 +1,36 @@
+# Equação do dia — escrito direto em português
+id: eq_juros_compostos
+tipo: equacao
+idioma: pt
+ordem: 6
+titulo: Juros Compostos
+gancho: Por que uma dívida no *cartão* cresce tão rápido?
+equacao: 'M = C\,(1 + i)^t'
+tags: [juros, educacaofinanceira, exponencial]
+legenda: >
+  M = C(1 + i)^t: nos juros compostos, os juros de cada mês entram na conta do mês seguinte. O tempo
+  fica no expoente, e é por isso que dívidas e investimentos crescem tão rápido.
+simbolos:
+  - tex: M
+    nome: montante
+    texto: O valor final, depois de todos os períodos.
+    unidade: '\mathrm{R\$}'
+  - tex: C
+    nome: capital
+    texto: O valor inicial, emprestado ou investido.
+    unidade: '\mathrm{R\$}'
+  - tex: i
+    nome: taxa de juros
+    texto: 'Por período, em decimal: 10% vira 0,10.'
+  - tex: t
+    nome: tempo
+    texto: O número de períodos. Ele fica no *expoente*.
+exemplo:
+  - tex: '1000 \cdot (1 + 0{,}10)^{12} \approx 3138'
+    nota: R$ 1000 a 10% ao mês viram mais de R$ 3100 em um ano. Com juros simples, seriam R$ 2200.
+curiosidade: 'Regra do 72: divida 72 pela taxa em % e você tem, aproximado, quantos períodos levam para o valor dobrar.'
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidades:
+  - "A 10% ao mês, a regra do 72 diz que a dívida *dobra* em uns 7 meses. A conta exata dá 7,3."
+  - "Dizem que Einstein chamou os juros compostos de *oitava maravilha do mundo*, mas não há nenhum registro dessa frase."

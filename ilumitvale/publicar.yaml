@@ -1,0 +1,55 @@
+# Publicação do ilumitvale pelo celular, com o publicador e o piloto do eqpost (phyjs):
+#   python3 -m ilumitvale pacote --post citacao        (gera o pacote: video.mp4 + legendas.json)
+#   phyjs/eq --config ilumitvale/publicar.yaml piloto --status
+# Lido pelo eqpost (que roda de dentro de phyjs/): os caminhos usam ${PINOQUIO}. A trava do celular é a
+# mesma de todas as marcas.
+
+marca:
+  nome: ilumitvale
+  assinatura: ilumitvale              # escrito no canto do vídeo
+  raiz: "${PINOQUIO}/ilumitvale"
+  posts: [citacao, arte]              # posts do dia, na ordem
+  gerar: [python3, -m, ilumitvale, pacote, --data, "{data}", --post, "{post}"]
+
+ilumitvale:
+  music_dirs:                         # trilhas reais (as mesmas das outras marcas); crédito na legenda
+    - "${PINOQUIO}/phyjs/music"
+    - "${PINOQUIO}/gpcvsf/music"
+
+automacao:
+  ativo: true
+  horarios: ["08:30", "19:30"]        # citação de manhã, arte à noite
+  janela: ["07:30", "23:30"]
+  intervalo_min: 20
+  atraso_max_dias: 0                  # marca nova: só o post do dia (sem atrasados)
+  inicio: "2026-12-13"
+  gerar_dias: 2                       # hoje e amanhã prontos com antecedência (conteúdo não envelhece)
+
+saida:
+  pasta: "${PINOQUIO}/ilumitvale/saida"
+
+publicacao:
+  pacotes: "${PINOQUIO}/ilumitvale/saida"
+  estado: "${PINOQUIO}/ilumitvale/publicacoes.json"
+  serial: "${CELULAR_SERIAL}"
+  # Contas: o usuário vai criar e logar no celular (13/12/2026). Preencha "conta" e troque
+  # ativo para true; enquanto nenhuma rede estiver ativa, o piloto só gera, não publica.
+  redes:
+    instagram: {conta: "${ILUMITVALE_INSTAGRAM}", ativo: false}
+    tiktok:    {conta: "${ILUMITVALE_TIKTOK}", ativo: false}
+    x:         {conta: "${ILUMITVALE_X}", nome: "${ILUMITVALE_X_NOME}", ativo: false}
+    kwai:      {conta: "${ILUMITVALE_KWAI}", nome: "${ILUMITVALE_KWAI_NOME}", ativo: false}
+    youtube:   {conta: "${ILUMITVALE_YOUTUBE}", ativo: false}
+  # Verificador antes de subir (eqpost/verificar.py, 13/12/2026): incompleto reprova e o pacote é
+  # refeito com marca.gerar; conteúdo perto das bordas só avisa (artes e imagens vão até a borda)
+  verificacao:
+    zona_segura: avisar
+  vpn:
+    exigir: true
+    paises_bloqueados: []             # conteúdo em pt-BR: saída pelo Brasil liberada
+  trilhas: []
+  pausa_entre_apps: [20, 60]
+  aquecimento: [2, 4]
+  espera_envio: 60
+  max_tentativas: 3
+  pasta_no_celular: /storage/emulated/0/Movies/ilumitvale

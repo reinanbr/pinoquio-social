@@ -1,0 +1,24 @@
+# Prova do dia — escrito direto em português
+id: media_mamg
+tipo: prova
+idioma: pt
+ordem: 15
+titulo: Média Aritmética ≥ Média Geométrica
+gancho: A média de dois números positivos *nunca* é menor que a média geométrica. Prova em 4 linhas.
+equacao: '\frac{a + b}{2} \geq \sqrt{ab}'
+tags: [desigualdades, medias, olimpiadas]
+legenda: >
+  A desigualdade das médias: para a e b positivos, (a + b)/2 ≥ √(ab), com igualdade só quando a = b.
+  A prova parte de um fato simples, um quadrado nunca é negativo.
+passos:
+  - tex: '\frac{2 + 8}{2} = 5 \;\geq\; \sqrt{2 \cdot 8} = 4'
+    nota: Com 2 e 8, a média aritmética é 5, e a geométrica é 4.
+  - tex: '(\sqrt{a} - \sqrt{b})^2 \geq 0'
+    nota: Comece com algo óbvio. Um quadrado nunca é negativo (a e b positivos).
+    transicao: reescrever
+  - tex: 'a - 2\sqrt{ab} + b \geq 0'
+    nota: Expanda o quadrado.
+  - tex: 'a + b \geq 2\sqrt{ab}'
+    nota: Passe o termo do meio para o outro lado.
+  - tex: '\frac{a + b}{2} \geq \sqrt{ab}'
+    nota: Divida por 2. A igualdade só vale quando *a = b*.

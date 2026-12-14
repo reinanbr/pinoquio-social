@@ -1,0 +1,24 @@
+# Tradução pt-BR de monte_carlo_pi.yaml (mesmo id)
+id: monte_carlo_pi
+tipo: prova
+ordem: 2
+titulo: Calculando π com Pontos Aleatórios
+gancho: Dá para estimar π *jogando pontos ao acaso*. Sério.
+equacao: '\pi \approx 4 \cdot \frac{N_{\mathrm{dentro}}}{N}'
+diagrama: monte_carlo_pi
+conclusao: ALEATÓRIO, MAS FUNCIONA
+tags: [montecarlo, pi, probabilidade]
+legenda: >
+  O método de Monte Carlo: a fração de pontos aleatórios que cai dentro de um círculo se aproxima de π/4.
+  Criado por Stanisław Ulam e John von Neumann em Los Alamos, nos anos 1940, e batizado com o nome do
+  famoso cassino, hoje ele move simulações em física, finanças e computação gráfica.
+passos:
+  - etapa: quadrado
+    tex: '\frac{\pi r^2}{(2r)^2} = \frac{\pi}{4}'
+    nota: Um círculo dentro de um quadrado. O círculo cobre π/4 da área do quadrado.
+  - etapa: sortear
+    tex: '\pi \approx 4 \cdot \frac{N_{\mathrm{dentro}}}{N}'
+    nota: Jogue pontos ao acaso. A fração que cai dentro do círculo se aproxima de π/4.
+  - tex: '\mathrm{erro} \sim \frac{1}{\sqrt{N}}'
+    nota: A precisão melhora devagar. 100 vezes mais pontos rendem só cerca de 1 dígito a mais.
+  - nota: Este é o *método de Monte Carlo*, batizado com o nome do cassino. Ele move simulações em física, finanças e computação gráfica.

@@ -1,0 +1,37 @@
+# Equação do dia — escrito direto em português
+id: eq_gases_ideais
+tipo: equacao
+idioma: pt
+ordem: 10
+titulo: A Equação dos Gases Ideais
+gancho: Por que a pressão do pneu *sobe* num dia quente?
+equacao: 'p\,V = n\,R\,T'
+tags: [gases, termodinamica, pneu]
+legenda: >
+  pV = nRT, a equação de Clapeyron: pressão, volume, quantidade de gás e temperatura absoluta estão
+  amarrados. Com o volume fixo, esquentar o gás aumenta a pressão.
+simbolos:
+  - tex: p
+    nome: pressão
+    texto: A força que o gás faz em cada pedaço da parede.
+    unidade: '\mathrm{Pa}'
+  - tex: V
+    nome: volume
+    texto: O espaço que o gás ocupa.
+    unidade: '\mathrm{m^3}'
+  - tex: n
+    nome: quantidade de gás
+    texto: Quantos mols de partículas há ali dentro.
+    unidade: '\mathrm{mol}'
+  - tex: R
+    nome: constante dos gases
+    texto: 8,31, o mesmo número para qualquer gás ideal.
+    unidade: '\mathrm{J/(mol \cdot K)}'
+  - tex: T
+    nome: temperatura absoluta
+    texto: Sempre em kelvin. 0 °C são 273 K.
+    unidade: '\mathrm{K}'
+exemplo:
+  - tex: '\frac{p_2}{p_1} = \frac{T_2}{T_1} = \frac{323\ \mathrm{K}}{293\ \mathrm{K}} \approx 1{,}10'
+    nota: Com o volume fixo, de 20 °C para 50 °C a pressão absoluta do ar sobe cerca de 10%.
+curiosidade: É por isso que os fabricantes recomendam calibrar os pneus com eles *frios*.

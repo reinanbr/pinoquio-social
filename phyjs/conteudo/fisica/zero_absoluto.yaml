@@ -1,0 +1,24 @@
+# Conceito do dia — escrito direto em português
+id: zero_absoluto
+tipo: conceito
+idioma: pt
+ordem: 13
+titulo: O Zero Absoluto
+gancho: Existe uma temperatura *mínima* no universo. Mais frio do que isso, impossível.
+equacao: '0\ \mathrm{K} = -273{,}15\ {}^{\circ}\mathrm{C}'
+tags: [temperatura, termodinamica, kelvin]
+legenda: >
+  O zero absoluto, 0 K ou −273,15 °C, é a temperatura em que a agitação das partículas é a mínima
+  possível. As leis da termodinâmica permitem chegar cada vez mais perto, mas nunca atingi-lo.
+capitulos:
+  - texto: Temperatura mede o quanto as partículas de um corpo se agitam. Quanto mais frio, menos agitação.
+  - texto: Tirando energia sem parar, você chegaria a um limite, a menor agitação possível. É o *zero absoluto*.
+  - ano: 1848
+    texto: Ele vale −273,15 °C e é o zero da escala absoluta proposta por Lorde Kelvin em 1848.
+    tex: '0\ \mathrm{K} = -273{,}15\ {}^{\circ}\mathrm{C}'
+  - texto: Pelas leis da termodinâmica, dá para chegar cada vez mais perto, mas *nunca* atingir o zero absoluto.
+  - texto: Em laboratório, cientistas já resfriaram átomos a bilionésimos de grau acima do zero absoluto.
+  - texto: Perto dele surgem fenômenos estranhos, como a supercondutividade e o condensado de Bose-Einstein.
+curiosidade: O espaço vazio não está no zero absoluto. A radiação cósmica de fundo o mantém a cerca de 2,7 K.
+fontes:
+  - 'Thomson, W. (Lord Kelvin) (1848). "On an Absolute Thermometric Scale." Phil. Mag. 33.'

@@ -1,0 +1,31 @@
+# Tradução pt-BR de schrodinger.yaml (mesmo id)
+id: schrodinger
+tipo: historia
+ordem: 5
+titulo: A Equação de Schrödinger
+gancho: A equação que rege o mundo quântico foi descoberta durante umas *férias nos Alpes*.
+equacao: 'i\hbar \frac{\partial \Psi}{\partial t} = \hat{H}\Psi'
+personagem: Erwin Schrödinger
+ano: 1926
+tags: [schrodinger, fisicaquantica]
+legenda: >
+  Se partículas também são ondas, qual equação descreve essas ondas? Schrödinger achou a resposta no
+  inverno de 1925–26 e, com ela, explicou os níveis de energia do átomo de hidrogênio.
+capitulos:
+  - ano: 1924
+    texto: Louis de Broglie propõe uma ideia ousada. Partículas como o elétron também se comportam como *ondas*.
+    tex: '\lambda = \frac{h}{p}'
+  - ano: 1925
+    texto: Num seminário em Zurique, Peter Debye faz a pergunta óbvia. Se é uma onda, cadê a equação de onda?
+  - texto: No Natal de 1925, Schrödinger viaja para Arosa, nos Alpes suíços, e volta com a resposta.
+  - ano: 1926
+    texto: Ele publica a equação. Ela diz como a função de onda Ψ de qualquer sistema muda com o tempo.
+    tex: 'i\hbar \frac{\partial \Psi}{\partial t} = \hat{H}\Psi'
+  - texto: Resolvendo-a para o átomo de hidrogênio, ele reproduz os níveis de energia medidos nos experimentos.
+    tex: 'E_n = -\frac{13{,}6\ \mathrm{eV}}{n^2}'
+  - ano: 1933
+    texto: Schrödinger divide o *Prêmio Nobel de Física* com Paul Dirac.
+curiosidade: Em 1935, para criticar o jeito como a mecânica quântica estava sendo interpretada, ele inventou o famoso gato que está vivo e morto ao mesmo tempo.
+fontes:
+  - 'Schrödinger, E. (1926). "Quantisierung als Eigenwertproblem." Annalen der Physik 79, 361–376.'
+  - 'Moore, W. (1989). Schrödinger: Life and Thought. Cambridge University Press.'

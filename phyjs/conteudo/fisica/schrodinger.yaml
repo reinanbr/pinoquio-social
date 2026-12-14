@@ -1,0 +1,30 @@
+id: schrodinger
+tipo: historia
+ordem: 5
+titulo: The Schrödinger Equation
+gancho: The equation that rules the quantum world was found during a *holiday in the Alps*.
+equacao: 'i\hbar \frac{\partial \Psi}{\partial t} = \hat{H}\Psi'
+personagem: Erwin Schrödinger
+ano: 1926
+tags: [schrodinger, quantumphysics]
+legenda: >
+  If particles are also waves, which equation describes those waves? Schrödinger found the answer
+  in the winter of 1925–26, and with it explained the energy levels of the hydrogen atom.
+capitulos:
+  - ano: 1924
+    texto: Louis de Broglie proposes a bold idea. Particles like the electron also behave like *waves*.
+    tex: '\lambda = \frac{h}{p}'
+  - ano: 1925
+    texto: At a seminar in Zurich, Peter Debye asks the obvious question. If it's a wave, where is the wave equation?
+  - texto: Over Christmas 1925, Schrödinger travels to Arosa in the Swiss Alps, and comes back with the answer.
+  - ano: 1926
+    texto: He publishes the equation. It tells how the wave function Ψ of any system changes over time.
+    tex: 'i\hbar \frac{\partial \Psi}{\partial t} = \hat{H}\Psi'
+  - texto: Solving it for the hydrogen atom, he reproduces the energy levels measured in experiments.
+    tex: 'E_n = -\frac{13.6\ \mathrm{eV}}{n^2}'
+  - ano: 1933
+    texto: Schrödinger shares the *Nobel Prize in Physics* with Paul Dirac.
+curiosidade: In 1935, to criticize how quantum mechanics was being interpreted, he invented the famous cat that is both alive and dead.
+fontes:
+  - 'Schrödinger, E. (1926). "Quantisierung als Eigenwertproblem." Annalen der Physik 79, 361–376.'
+  - 'Moore, W. (1989). Schrödinger: Life and Thought. Cambridge University Press.'

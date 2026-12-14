@@ -1,0 +1,31 @@
+# Tradução pt-BR de blue_sky.yaml (mesmo id)
+id: blue_sky
+tipo: conceito
+ordem: 5
+titulo: Por Que o Céu É Azul?
+gancho: Por que o céu é azul e não violeta? A resposta é uma *quarta potência*.
+equacao: 'I \propto \frac{1}{\lambda^4}'
+tags: [ceuazul, espalhamento, luz]
+legenda: >
+  Espalhamento de Rayleigh: moléculas muito menores que o comprimento de onda espalham muito mais os
+  comprimentos de onda curtos, com intensidade proporcional a 1/λ⁴. É por isso que o céu é azul, o
+  pôr do sol é avermelhado e, em Marte, o pôr do sol é azul.
+capitulos:
+  - texto: A luz do Sol parece branca, mas tem todas as cores.
+  - texto: As moléculas do ar espalham essa luz para todos os lados. É o *espalhamento de Rayleigh*.
+  - ano: 1871
+    texto: Rayleigh mostrou que o espalhamento vai com 1 sobre o comprimento de onda à quarta.
+    tex: 'I \propto \frac{1}{\lambda^4}'
+  - texto: Azul (450 nm) contra vermelho (700 nm). O azul é espalhado quase 6 vezes mais.
+    tex: '\left(\frac{700}{450}\right)^4 \approx 5{,}9'
+  - texto: Por isso o azul chega aos seus olhos vindo de *todo o céu*.
+  - texto: O violeta se espalha ainda mais, mas o Sol emite menos violeta e enxergamos mal essa cor.
+  - texto: No pôr do sol, a luz cruza muito mais ar. O azul se perde e sobram os *vermelhos*.
+curiosidade: Em Marte é o contrário. A poeira deixa o céu do dia cor de caramelo e o pôr do sol azulado.
+fontes:
+  - 'Strutt, J. W. (Lord Rayleigh) (1871). "On the light from the sky, its polarization and colour." Phil. Mag. 41, 107–120.'
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidades:
+  - "Perto do horizonte o céu fica mais *esbranquiçado*. Ali a luz cruza muito mais ar e se espalha de novo, misturando as cores."
+  - "A Lua não tem atmosfera. Por isso o céu de lá é *preto*, mesmo de dia."

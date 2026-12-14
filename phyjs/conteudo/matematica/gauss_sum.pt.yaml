@@ -1,0 +1,26 @@
+# Tradução pt-BR de gauss_sum.yaml (mesmo id)
+id: gauss_sum
+tipo: prova
+ordem: 2
+titulo: O Truque da Soma de Gauss
+gancho: Some todos os números de 1 a 100 em *5 segundos*. O truque do jovem Gauss.
+equacao: '1 + 2 + \cdots + n = \frac{n(n+1)}{2}'
+diagrama: gauss
+tags: [gauss, algebra]
+legenda: >
+  Diz a lenda que o jovem Carl Friedrich Gauss somou 1 + 2 + … + 100 em segundos, na escola.
+  O truque: somar a lista com ela mesma de trás para frente. Na geometria, duas escadas formam um retângulo.
+passos:
+  - etapa: escada
+    tex: 'S = 1 + 2 + 3 + \cdots + n'
+    nota: Cada coluna é um número da soma, de 1 a n.
+  - etapa: copia
+    tex: 'S = n + (n-1) + \cdots + 1'
+    nota: Faça uma cópia e vire-a *de cabeça para baixo*.
+  - etapa: retangulo
+    tex: '2S = n \cdot (n+1)'
+    nota: Juntas, as duas escadas formam um retângulo n × (n+1).
+  - tex: 'S = \frac{n(n+1)}{2}'
+    nota: A nossa soma é exatamente metade do retângulo.
+  - tex: '1 + 2 + \cdots + 100 = 5050'
+    nota: Para n = 100, dá 100 × 101 ÷ 2 = 5050.

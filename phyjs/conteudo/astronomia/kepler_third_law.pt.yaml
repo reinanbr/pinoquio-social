@@ -1,0 +1,34 @@
+# Tradução pt-BR de kepler_third_law.yaml (mesmo id)
+id: kepler_third_law
+tipo: prova
+ordem: 6
+titulo: A 3ª Lei de Kepler pela Gravidade de Newton
+gancho: Por que o ano de um planeta depende da distância ao Sol? *Newton* deduziu isso em 5 linhas.
+equacao: 'T^2 = \frac{4\pi^2}{GM}\, r^3'
+diagrama: orbita
+tags: [kepler, orbitas, gravidade]
+legenda: >
+  Kepler descobriu T² ∝ r³ a partir de observações, em 1619. Newton mostrou, em 1687, que isso decorre da
+  sua lei da gravitação. Esta é a versão para órbita circular; nas elipses, r vira o semieixo maior.
+passos:
+  - etapa: orbita
+    tex: 'F = \frac{GMm}{r^2}'
+    nota: A gravidade do Sol puxa o planeta.
+  - etapa: forca
+    tex: '\frac{GMm}{r^2} = \frac{mv^2}{r}'
+    nota: Numa órbita circular, a gravidade faz exatamente o papel da força centrípeta.
+  - etapa: periodo
+    tex: 'v = \frac{2\pi r}{T}'
+    nota: Uma volta completa tem comprimento 2πr, percorrido num tempo T, o período.
+  - tex: '\frac{GM}{r^2} = \frac{4\pi^2 r}{T^2}'
+    nota: Substitua v e cancele a massa m do planeta...
+  - tex: 'T^2 = \frac{4\pi^2}{GM}\, r^3'
+    nota: A 3ª lei de Kepler. T² é proporcional a r³.
+  - tex: 'T_{\mathrm{Marte}} = 1{,}524^{3/2} \approx 1{,}88\ \mathrm{anos}'
+    nota: A distância de Marte ao Sol é 1,524 vez a da Terra. Por isso o ano marciano dura 687 dias terrestres.
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidade: "Kepler publicou essa lei em 1619, *68 anos* antes de Newton explicar o porquê, nos Principia de 1687."
+curiosidades:
+  - "Netuno leva uns 165 anos por volta. Descoberto em 1846, só completou a *primeira órbita* desde então em 2011."
+  - "A mesma conta pesa buracos negros. As órbitas de estrelas no centro da Via Láctea revelam uns *4 milhões de sóis* num ponto só."

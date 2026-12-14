@@ -1,0 +1,31 @@
+# Tradução pt-BR de euler_story.yaml (mesmo id)
+id: euler_story
+tipo: historia
+ordem: 3
+titulo: "Leonhard Euler: o Gênio que Ficou Cego"
+gancho: Ele perdeu a visão e continuou publicando *como poucos na história*.
+equacao: 'e^{i\pi} + 1 = 0'
+personagem: Leonhard Euler
+ano: 1748
+tags: [euler, historiadamatematica]
+legenda: >
+  Leonhard Euler escreveu mais de 800 obras, muitas delas já cego, ditando os cálculos a
+  assistentes. Devemos a ele e^(ix) = cos x + i sen x e boa parte da notação que usamos até hoje.
+capitulos:
+  - ano: 1707
+    texto: Leonhard Euler nasce em Basileia, na Suíça. O pai, um pastor, quer que ele estude teologia.
+  - texto: O matemático Johann Bernoulli convence o pai de que o menino nasceu para a *matemática*.
+  - ano: 1738
+    texto: Em 1738, Euler já perdeu quase toda a visão do olho direito.
+  - ano: 1748
+    texto: No livro Introductio in analysin infinitorum, ele liga a exponencial à trigonometria.
+    tex: 'e^{ix} = \cos x + i\, \mathrm{sen}\, x'
+  - ano: 1771
+    texto: Já quase totalmente cego, ele segue trabalhando num ritmo furioso, *ditando* os cálculos a assistentes.
+  - texto: Escreveu mais de 800 obras. Suas obras completas ocupam mais de 80 volumes.
+  - texto: Devemos a ele notações que usamos até hoje, como e, i, f(x) e Σ para somas. Ele também popularizou o π.
+    tex: 'e,\quad i,\quad f(x),\quad \Sigma,\quad \pi'
+curiosidade: Ponha x = π na fórmula de Euler e sai e^iπ + 1 = 0, eleita mais de uma vez a equação mais bonita da matemática.
+fontes:
+  - 'Euler, L. (1748). Introductio in analysin infinitorum.'
+  - 'Dunham, W. (1999). Euler: The Master of Us All. MAA.'

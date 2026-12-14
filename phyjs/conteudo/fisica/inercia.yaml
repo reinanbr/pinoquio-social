@@ -1,0 +1,24 @@
+# Conceito do dia — escrito direto em português
+id: inercia
+tipo: conceito
+idioma: pt
+ordem: 9
+titulo: O Que É Inércia?
+gancho: Por que você é *jogado para a frente* quando o ônibus freia?
+equacao: '\sum \vec{F} = \vec{0} \;\Rightarrow\; \vec{v} = \mathrm{constante}'
+tags: [inercia, leisdenewton, fisicabasica]
+legenda: >
+  Inércia é a tendência de um corpo de manter o seu estado de movimento. É a primeira lei de Newton:
+  sem força resultante, a velocidade não muda. Por isso o cinto de segurança é indispensável.
+capitulos:
+  - texto: Um corpo tende a continuar *como está*. Parado, se estava parado. Andando em linha reta, se estava andando.
+  - texto: Essa tendência se chama *inércia*. Quanto mais massa, mais inércia.
+  - texto: No ônibus, você andava junto com ele. Quando ele freia, o seu corpo tenta continuar no mesmo ritmo.
+  - texto: Galileu percebeu isso com bolas rolando em rampas. Sem atrito, a bola seguiria rolando para sempre.
+  - ano: 1687
+    texto: Newton fez disso a sua primeira lei. Sem força resultante, a velocidade não muda.
+    tex: '\sum \vec{F} = \vec{0} \;\Rightarrow\; \vec{v} = \mathrm{constante}'
+  - texto: O cinto de segurança salva vidas porque faz a força que para você *junto* com o carro.
+curiosidade: A sonda Voyager 1 segue se afastando do Sol há décadas sem precisar de motor para continuar em frente.
+fontes:
+  - 'Newton, I. (1687). Philosophiæ Naturalis Principia Mathematica, Lei I.'

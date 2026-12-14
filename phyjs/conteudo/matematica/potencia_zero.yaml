@@ -1,0 +1,23 @@
+# Prova do dia — escrito direto em português
+id: potencia_zero
+tipo: prova
+idioma: pt
+ordem: 13
+titulo: Por Que a⁰ = 1
+gancho: Por que qualquer número elevado a *zero* dá 1? Não é regra decorada.
+equacao: 'a^0 = 1'
+tags: [potencias, algebra, matematicabasica]
+legenda: >
+  Na divisão de potências de mesma base, subtraímos os expoentes. Dividindo um número por ele mesmo,
+  essa regra dá a⁰, e a divisão dá 1. Então a⁰ = 1 para todo a diferente de zero.
+passos:
+  - tex: '\frac{a \cdot a \cdot a \cdot a \cdot a}{a \cdot a \cdot a} = a^2'
+    nota: Cinco fatores a divididos por três. Três se cancelam e sobram dois.
+  - tex: '\frac{a^5}{a^3} = a^{5-3} = a^2'
+    nota: Por isso, na divisão de mesma base, *subtraímos* os expoentes.
+  - tex: '\frac{a^3}{a^3} = a^{3-3} = a^0'
+    nota: Agora divida um número por ele mesmo, com a mesma regra.
+  - tex: '\frac{a^3}{a^3} = 1'
+    nota: Mas qualquer número diferente de zero dividido por si mesmo dá 1.
+  - tex: 'a^0 = 1'
+    nota: É a mesma divisão. Então a⁰ = 1, para todo a ≠ 0.

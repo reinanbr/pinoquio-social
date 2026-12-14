@@ -1,0 +1,21 @@
+# Conceito do dia — escrito direto em português
+id: gelo_flutua
+tipo: conceito
+idioma: pt
+ordem: 12
+titulo: Por Que o Gelo Flutua?
+gancho: Quase toda substância fica *mais densa* ao congelar. A água faz o contrário.
+equacao: '\rho_{\mathrm{gelo}} \approx 0{,}92\ \mathrm{g/cm^3}'
+tags: [agua, densidade, gelo]
+legenda: >
+  Ao congelar, as moléculas de água se organizam numa rede hexagonal cheia de espaços, e o gelo fica
+  menos denso que a água líquida. Por isso ele flutua, e os lagos congelam de cima para baixo.
+capitulos:
+  - texto: Na maioria das substâncias, o sólido é mais denso que o líquido e afunda.
+  - texto: Na água, ao congelar, as moléculas se prendem por *ligações de hidrogênio* numa rede hexagonal, cheia de espaços vazios.
+  - texto: O gelo ocupa uns 9% a mais de espaço que a mesma água líquida. Menos denso, ele flutua.
+    tex: '\rho_{\mathrm{gelo}} \approx 0{,}92 \quad \rho_{\mathrm{agua}} \approx 1{,}00\ \mathrm{g/cm^3}'
+  - texto: A água líquida é mais densa a cerca de 4 °C. No inverno, essa água desce para o fundo dos lagos.
+  - texto: O lago congela de cima para baixo. O gelo isola a água de baixo, e os peixes sobrevivem ao inverno.
+  - texto: É também por isso que uma garrafa de água esquecida no congelador pode *estourar*.
+curiosidade: Cerca de 90% de um iceberg fica debaixo d'água. O gelo tem quase 90% da densidade da água do mar.

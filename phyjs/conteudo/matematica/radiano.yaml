@@ -1,0 +1,22 @@
+# Conceito do dia — escrito direto em português
+id: radiano
+tipo: conceito
+idioma: pt
+ordem: 8
+titulo: O Que É um Radiano?
+gancho: Por que os matemáticos medem ângulos em *radianos* e não em graus?
+equacao: '1\ \mathrm{rad} \approx 57{,}3^{\circ}'
+tags: [trigonometria, angulos, radiano]
+legenda: >
+  Um radiano é o ângulo de um arco do mesmo comprimento do raio. Uma volta tem 2π radianos, e com
+  ângulos em radianos as fórmulas de arcos, senos e derivadas ficam muito mais simples.
+capitulos:
+  - texto: Pegue um círculo de raio r e meça, sobre a borda, um arco do *mesmo tamanho* do raio.
+  - texto: O ângulo que esse arco faz no centro é 1 radiano, cerca de 57,3 graus.
+    tex: '1\ \mathrm{rad} \approx 57{,}3^{\circ}'
+  - texto: A circunferência mede 2πr. Então cabem 2π raios na volta inteira, um pouco mais de 6.
+    tex: '2\pi\ \mathrm{rad} = 360^{\circ}'
+  - texto: Os 360 graus são uma escolha histórica, costuma-se atribuí-la aos babilônios. O radiano sai do *próprio círculo*.
+  - texto: E as fórmulas ficam simples. O comprimento do arco é só o ângulo vezes o raio.
+    tex: 's = \theta \cdot r'
+curiosidade: Para ângulos pequenos medidos em radianos, sen x ≈ x. Por isso físicos e engenheiros preferem radianos.

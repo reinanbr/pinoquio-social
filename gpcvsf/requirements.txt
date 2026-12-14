@@ -1,0 +1,6 @@
+numpy>=1.26
+pillow>=10        # with libraqm for best text shaping (optional)
+pycairo>=1.25
+requests>=2.31
+pyyaml>=6
+# system: ffmpeg (libx264 + aac) on PATH; Inter font recommended (datapost/assets/fonts/ or system-wide)

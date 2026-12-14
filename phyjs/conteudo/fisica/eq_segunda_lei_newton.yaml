@@ -1,0 +1,31 @@
+# Equação do dia — escrito direto em português
+id: eq_segunda_lei_newton
+tipo: equacao
+idioma: pt
+ordem: 1
+titulo: A Segunda Lei de Newton
+gancho: Por que empurrar um *carro* é bem mais difícil que empurrar uma *bicicleta*?
+equacao: 'F = m \cdot a'
+tags: [leisdenewton, forca, fisicabasica]
+legenda: >
+  F = m·a, a segunda lei de Newton: a força resultante sobre um corpo é igual à massa dele vezes a
+  aceleração que ele ganha. Quanto mais massa, mais força é preciso para mudar o movimento.
+simbolos:
+  - tex: F
+    nome: força resultante
+    texto: Tudo o que empurra ou puxa o corpo, somado.
+    unidade: '\mathrm{N}'
+  - tex: m
+    nome: massa
+    texto: Quanto mais massa, mais o corpo *resiste* a mudar de movimento.
+    unidade: '\mathrm{kg}'
+  - tex: a
+    nome: aceleração
+    texto: Quanto a velocidade muda a cada segundo.
+    unidade: '\mathrm{m/s^2}'
+exemplo:
+  - tex: 'F = 1000\ \mathrm{kg} \cdot 3\ \mathrm{m/s^2} = 3000\ \mathrm{N}'
+    nota: Carro de 1000 kg acelerando 3 m/s²? 3000 N. Uma bicicleta de 15 kg? Só 45 N.
+curiosidade: Um newton é mais ou menos o peso de uma maçã pequena, de uns 100 gramas.
+fontes:
+  - 'Newton, I. (1687). Philosophiæ Naturalis Principia Mathematica.'

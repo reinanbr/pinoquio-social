@@ -1,0 +1,35 @@
+# Tradução pt-BR de hubble_law.yaml (mesmo id)
+id: hubble_law
+tipo: conceito
+ordem: 7
+titulo: "Lei de Hubble: o Universo em Expansão"
+gancho: Quase todas as galáxias estão *se afastando de nós*. E quanto mais longe, mais rápido.
+equacao: 'v = H_0\, d'
+diagrama: expansao
+tags: [hubble, cosmologia, universo]
+legenda: >
+  Galáxias distantes se afastam com velocidade proporcional à distância, v = H₀d, porque o próprio
+  espaço está se expandindo. Rodando a expansão de trás para a frente, chega-se a uma idade perto de
+  14 bilhões de anos.
+capitulos:
+  - etapa: galaxias
+    texto: Nas décadas de 1910 e 1920, Vesto Slipher notou que a luz da maioria das galáxias está desviada para o *vermelho*.
+  - ano: 1929
+    etapa: expandir
+    texto: Edwin Hubble mostra que, quanto mais longe está uma galáxia, mais rápido ela se afasta.
+  - texto: Não são as galáxias voando pelo espaço. É o *próprio espaço* que se expande, levando-as junto.
+  - texto: O ritmo é a constante de Hubble, cerca de 70 km/s para cada megaparsec de distância.
+    tex: 'H_0 \approx 70\ \mathrm{km/s/Mpc}'
+  - texto: Volte o filme e tudo já esteve junto. 1 dividido por H₀ dá uma idade de cerca de 14 bilhões de anos.
+    tex: '\frac{1}{H_0} \approx 14 \times 10^9\ \mathrm{anos}'
+  - ano: 1927
+    texto: Georges Lemaître já tinha previsto a relação em 1927. Desde 2018, a União Astronômica Internacional recomenda o nome lei de Hubble–Lemaître.
+curiosidade: Métodos diferentes dão valores um pouco diferentes para H₀, perto de 67 contra 73. Esse enigma se chama *tensão de Hubble*.
+fontes:
+  - 'Hubble, E. (1929). "A relation between distance and radial velocity among extra-galactic nebulae." PNAS 15, 168–173.'
+  - 'IAU Resolution B4 (2018), Hubble–Lemaître law.'
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidades:
+  - "Galáxias muito distantes se afastam *mais rápido que a luz*. Isso não quebra a relatividade, é o espaço que estica."
+  - "*Andrômeda* é exceção. Ela vem na nossa direção, a uns 110 km/s."

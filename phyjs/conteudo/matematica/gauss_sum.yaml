@@ -1,0 +1,25 @@
+id: gauss_sum
+tipo: prova
+ordem: 2
+titulo: Gauss's Sum Trick
+gancho: Add every number from 1 to 100 in *5 seconds*. Young Gauss's trick.
+equacao: '1 + 2 + \cdots + n = \frac{n(n+1)}{2}'
+diagrama: gauss
+tags: [gauss, algebra]
+legenda: >
+  Legend says a young Carl Friedrich Gauss added 1 + 2 + … + 100 in seconds at school.
+  The trick: add the list to itself backwards. Geometrically, two staircases make a rectangle.
+passos:
+  - etapa: escada
+    tex: 'S = 1 + 2 + 3 + \cdots + n'
+    nota: Each column is one number in the sum, from 1 to n.
+  - etapa: copia
+    tex: 'S = n + (n-1) + \cdots + 1'
+    nota: Make a copy and flip it *upside down*.
+  - etapa: retangulo
+    tex: '2S = n \cdot (n+1)'
+    nota: Together the two staircases form an n × (n+1) rectangle.
+  - tex: 'S = \frac{n(n+1)}{2}'
+    nota: Our sum is exactly half of the rectangle.
+  - tex: '1 + 2 + \cdots + 100 = 5050'
+    nota: For n = 100, that's 100 × 101 ÷ 2 = 5050.

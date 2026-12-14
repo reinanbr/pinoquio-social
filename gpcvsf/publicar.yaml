@@ -1,0 +1,52 @@
+# Publicação do gpcvsf pelo celular, usando o publicador do eqpost (phyjs):
+#   python -m datapost publicar            (renderiza o próximo post do dia, se preciso, e publica)
+# Este arquivo é lido pelo eqpost (phyjs/eq --config gpcvsf/publicar.yaml publicar); os caminhos
+# usam ${PINOQUIO} (a raiz do projeto) e as contas vêm do .env. A trava de publicação é a mesma
+# do phyjs: as duas marcas nunca mexem no celular ao mesmo tempo.
+
+datapost:
+  eq: "${PINOQUIO}/phyjs/eq"    # publicador
+  max_idade_h: 3                     # pacote mais velho que isso (e ainda sem nada publicado) é refeito:
+                                     # os dados do tempo são "agora"
+
+# Piloto automático (python -m datapost piloto, chamado a cada 10 min pelo timer do systemd):
+# cada post sai na sua hora (atrasados primeiro), intercalado com os do phyjs (09:00, 12:30, 18:30).
+automacao:
+  ativo: true
+  horarios: ["10:30", "15:30", "20:00"]   # clima, geo, dados
+  janela: ["07:30", "23:30"]
+  intervalo_min: 20
+  atraso_max_dias: 5
+  atraso_novos_dias: 0             # vídeo novo só no próprio dia: 3 por dia, sem enxurrada de atrasados (14/12/2026)
+  inicio: "2026-12-10"            # atrasados contam a partir daqui (pedido de 13/12/2026)
+
+saida:
+  pasta: "${PINOQUIO}/gpcvsf/saida"          # capturas de tela do celular vão em saida/.celular/
+
+publicacao:
+  pacotes: "${PINOQUIO}/gpcvsf/saida"        # saida/<data>_<slot>/ com video.mp4 + legendas.json
+  estado: "${PINOQUIO}/gpcvsf/publicacoes.json"
+  serial: "${CELULAR_SERIAL}"
+  redes:                           # ordem de publicação; "ativo: false" pula a rede
+    instagram: {conta: "${GPCVSF_INSTAGRAM}"}
+    tiktok:    {conta: "${GPCVSF_TIKTOK}"}
+    x:         {conta: "${GPCVSF_X}", nome: "${GPCVSF_X_NOME}"}  # nome = como aparece no "Mudar para…"
+    # Kwai: o app completo (com.kwai.video), como no phyjs; ID e nome do perfil vêm do .env
+    kwai:      {conta: "${GPCVSF_KWAI}", nome: "${GPCVSF_KWAI_NOME}"}   # Kwai completo (pedido do usuário em 13/12/2026)
+    youtube:   {conta: "${GPCVSF_YOUTUBE}"}
+  # Verificador antes de subir (eqpost/verificar.py, 13/12/2026): vídeo incompleto ou com conteúdo
+  # nas faixas cortadas / embaixo dos botões reprova e o pacote é refeito. Layout 9x16 com conteúdo
+  # em x 84..870 (datapost/render/story.py), testado em um vídeo de cada modelo.
+  verificacao:
+    zona_segura: bloquear
+    refazer: [python3, -m, datapost, hoje, --data, "{data}", --post, "{post}", --forcar]
+    raiz: "${PINOQUIO}/gpcvsf"
+  vpn:
+    exigir: true                   # mesmo regime do phyjs
+    paises_bloqueados: []          # conteúdo em pt-BR: saída pelo Brasil liberada
+  trilhas: []                      # TikTok recebe o vídeo com a trilha embutida (music/)
+  pausa_entre_apps: [20, 60]
+  aquecimento: [3, 11]            # deslizes no feed antes de publicar, com a rolagem gravada do usuário (como no phyjs, 14/12/2026)
+  espera_envio: 60
+  max_tentativas: 3
+  pasta_no_celular: /storage/emulated/0/Movies/datapost

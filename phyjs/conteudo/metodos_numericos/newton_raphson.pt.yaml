@@ -1,0 +1,30 @@
+# Tradução pt-BR de newton_raphson.yaml (mesmo id)
+id: newton_raphson
+tipo: prova
+ordem: 1
+titulo: "Método de Newton: √2 em 4 Passos"
+gancho: Como um computador acha √2? Com um truque de 300 anos que *dobra os dígitos certos* a cada passo.
+equacao: 'x_{n+1} = x_n - \frac{f(x_n)}{f''(x_n)}'
+diagrama: newton_raphson
+conclusao: CONVERGIU
+tags: [newtonraphson, calculonumerico]
+legenda: >
+  Newton–Raphson: troque a curva pela reta tangente e pule para onde a tangente cruza o zero.
+  Para √2, ele vira o antigo método "babilônico" (de Herão), que tira a média entre x e 2/x. A convergência
+  é quadrática: o número de dígitos corretos mais ou menos dobra a cada passo.
+passos:
+  - etapa: curva
+    tex: 'f(x) = x^2 - 2'
+    nota: Queremos √2, o ponto onde f(x) = x² − 2 cruza o zero.
+  - tex: 'x_{n+1} = x_n - \frac{f(x_n)}{f''(x_n)}'
+    nota: A ideia. Siga a reta tangente até onde ela encontra o eixo x.
+  - etapa: iterar
+    tex: 'x_{n+1} = \frac{1}{2}\left(x_n + \frac{2}{x_n}\right)'
+    nota: Com f′(x) = 2x, a atualização vira uma média. Comece em x₀ = 2.
+  - tex: 'x_1 = 1{,}5;\quad x_2 = 1{,}41666\ldots'
+    nota: Cada tangente cai mais perto da raiz.
+  - etapa: raiz
+    tex: 'x_3 = 1{,}4142156\ldots'
+    nota: O número de dígitos corretos mais ou menos *dobra* a cada passo.
+  - tex: 'x_4 = 1{,}41421356237\ldots'
+    nota: Depois de só 4 passos, 11 casas decimais corretas.

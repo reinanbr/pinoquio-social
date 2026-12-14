@@ -1,0 +1,10 @@
+[Unit]
+Description=Roda o piloto automático do phyjs a cada 10 minutos
+
+[Timer]
+OnCalendar=*:00/10
+AccuracySec=30s
+RandomizedDelaySec=45
+
+[Install]
+WantedBy=timers.target

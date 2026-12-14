@@ -1,0 +1,23 @@
+id: pythagoras
+tipo: prova
+ordem: 1
+titulo: The Pythagorean Theorem
+gancho: You can prove Pythagoras *without any hard algebra*. Watch.
+equacao: 'a^2 + b^2 = c^2'
+diagrama: pitagoras
+tags: [pythagoras, geometry]
+legenda: >
+  The rearrangement proof: the same big square, the same 4 triangles, two different arrangements.
+  What's left over is c² in one case and a² + b² in the other, so they must be equal.
+passos:
+  - etapa: montar
+    tex: '(a+b)^2 = c^2 + 4 \cdot \frac{ab}{2}'
+    nota: A square of side a + b holding 4 identical right triangles. The gap is a square of side c.
+  - etapa: rearranjar
+    tex: '(a+b)^2 = a^2 + b^2 + 4 \cdot \frac{ab}{2}'
+    nota: Now slide the *same* 4 triangles around. The gap becomes two squares, a² and b².
+  - tex: 'c^2 + 4 \cdot \frac{ab}{2} = a^2 + b^2 + 4 \cdot \frac{ab}{2}'
+    nota: Same big square, same triangles, so the leftover areas must be equal.
+  - etapa: destacar
+    tex: 'a^2 + b^2 = c^2'
+    nota: Remove the 4 triangles from both sides and the theorem appears.

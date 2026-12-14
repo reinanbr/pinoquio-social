@@ -1,0 +1,20 @@
+# Pinóquio Social: o que nunca vai para o git
+# coisas pessoais: PIN do celular, contas, número de série (copie .env.example para .env)
+.env
+.pin_celular
+local/
+
+# recortes da SUA tela do celular (nome/foto das contas) e os SEUS gestos gravados
+phyjs/assets/celular/*_conta_*.png
+phyjs/assets/celular/rolagens.json
+
+# ambiente, caches, travas e estado de execução
+.venv
+__pycache__/
+*.pyc
+.cache/
+*.lock
+*.tmp
+
+# cada pasta de marca tem o seu .gitignore (vídeos gerados, músicas com direitos autorais,
+# downloads, histórico de publicações…)

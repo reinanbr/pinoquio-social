@@ -1,0 +1,31 @@
+# Equação do dia — escrito direto em português (a história de E = mc² fica em emc2.yaml)
+id: eq_emc2
+tipo: equacao
+idioma: pt
+ordem: 14
+titulo: E = mc², Símbolo por Símbolo
+gancho: Um *clipe de papel* de 1 grama guarda mais energia que uma bomba atômica.
+equacao: 'E = m\,c^2'
+tags: [einstein, relatividade, energia]
+legenda: >
+  E = mc²: massa e energia são a mesma coisa em formas diferentes. Como a velocidade da luz ao
+  quadrado é enorme, uma massa pequena corresponde a uma energia gigantesca.
+simbolos:
+  - tex: E
+    nome: energia
+    texto: A energia equivalente à massa do corpo.
+    unidade: '\mathrm{J}'
+  - tex: m
+    nome: massa
+    texto: A massa do corpo, mesmo parado.
+    unidade: '\mathrm{kg}'
+  - tex: 'c^2'
+    nome: velocidade da luz²
+    texto: 300 mil km/s, *ao quadrado*. Um multiplicador gigantesco.
+    unidade: '\mathrm{m^2/s^2}'
+exemplo:
+  - tex: ['E = 0{,}001 \cdot (3 \times 10^8)^2', 'E = 9 \times 10^{13}\ \mathrm{J}']
+    nota: 1 grama de massa equivale a 90 trilhões de joules, mais do que liberou a bomba de Hiroshima.
+curiosidade: Einstein publicou essa ideia em 1905, num artigo de apenas três páginas.
+fontes:
+  - 'Einstein, A. (1905). "Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?" Annalen der Physik 18.'

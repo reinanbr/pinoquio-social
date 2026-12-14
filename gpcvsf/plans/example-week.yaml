@@ -1,0 +1,17 @@
+# python3 -m datapost batch plans/example-week.yaml
+defaults:
+  platforms: [instagram, tiktok, kwai, shorts, x]
+posts:
+  - template: hot-vs-cold
+  - template: city-compare
+    params: {preset: europe, metric: feels}
+  - template: world-weather
+    params: {var: precip}
+  - template: city-forecast
+    params: {city: "São Paulo"}
+  - template: satellite-view
+    params: {spot: "Lençóis Maranhenses", mode: false-color}
+  - template: gw-catalog
+    params: {focus: nearest}
+  - template: river-basin
+    params: {river: Danube, style: hypsometric}

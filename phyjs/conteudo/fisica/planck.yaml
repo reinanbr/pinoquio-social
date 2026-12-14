@@ -1,0 +1,29 @@
+id: planck
+tipo: historia
+ordem: 9
+titulo: Planck and the Birth of Quantum Physics
+gancho: Quantum physics was born from an *act of desperation*.
+equacao: 'E = h\nu'
+personagem: Max Planck
+ano: 1900
+tags: [planck, quantumphysics]
+legenda: >
+  To explain the light given off by hot objects, Max Planck assumed energy is exchanged in packets,
+  E = hν. He himself called it "an act of desperation". It was the beginning of quantum physics.
+capitulos:
+  - texto: Late 1800s. Physicists try to explain the color of light given off by hot objects, like *red-hot iron*.
+  - ano: 1900
+    texto: The formulas of the time kept failing. For infrared light, the data simply didn't match.
+  - texto: In October 1900, Max Planck finds a formula that fits the data perfectly. But he doesn't know why.
+  - texto: To justify it, he assumes something strange. Energy can only be exchanged in *packets*.
+    tex: 'E = h\nu'
+  - texto: He presents the idea on December 14, 1900. Years later he called it an act of desperation.
+  - ano: 1905
+    texto: Einstein takes the idea seriously. Light itself is made of packets, today called photons.
+  - ano: 1918
+    texto: Planck wins the Nobel Prize. The constant h becomes the signature of the quantum world.
+    tex: 'h \approx 6.626 \times 10^{-34}\ \mathrm{J \cdot s}'
+curiosidade: Since 2019, the kilogram has been defined by fixing the exact value of Planck's constant.
+fontes:
+  - 'Planck, M. (1901). "Ueber das Gesetz der Energieverteilung im Normalspectrum." Annalen der Physik 309, 553–563.'
+  - 'BIPM (2019). The International System of Units (SI), 9th edition.'

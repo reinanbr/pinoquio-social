@@ -1,0 +1,22 @@
+# MODELO — história com linha do tempo. ./eq novo historia <categoria> <id>
+id: example
+tipo: historia
+ordem: 100
+titulo: The Story of Some Equation
+gancho: A surprising fact that makes people *keep watching*.
+equacao: 'E = mc^2'
+personagem: Name of the Scientist
+ano: 1905
+# assinatura: Free credit line   # substitui "personagem · ano" no cartão final
+tags: [tag1, tag2]
+legenda: >
+  Description for the captions.
+capitulos:
+  - ano: 1905                 # número grande na tela (negativo = BC); conta de um ano ao outro
+    texto: What happened, in at most ~25 words.
+  - ano_texto: c. 1800 BC     # rótulo livre no lugar do ano
+    texto: Another moment.
+    tex: 'E = mc^2'           # fórmula opcional (ou lista de fórmulas empilhadas)
+curiosidade: A fun fact shown on the final card.
+fontes:
+  - 'Author (year). Title. Journal.'

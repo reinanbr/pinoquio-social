@@ -1,0 +1,51 @@
+# Citação do dia — só frases que estão, letra por letra, no texto da obra (Projeto Gutenberg,
+# domínio público). A grafia é a da edição digitalizada (ex.: "philosopho", "cousa").
+# Conferir antes de publicar: python3 -m ilumitvale conferir
+# gid = número do livro no Gutenberg (ilumitvale/fontes.py → OBRAS). "local" é preenchido
+# sozinho (capítulo/estância) e pode ser escrito à mão quando o automático não acerta.
+citacoes:
+  - {gid: 54829, texto: "Matamos o tempo; o tempo nos enterra."}
+  - {gid: 56737, texto: "o tempo é um rato roedor das cousas, que as diminue ou altera no sentido de lhes dar outro aspecto."}
+  - {gid: 24401, texto: "Imaginar é sonhar, dorme e repousa a vida no entretanto; sentir é viver activamente, cansa-a e consomme-a."}
+  - {gid: 57001, texto: "A loucura, objecto dos meus estudos, era até agora uma ilha perdida no oceano da razão; começo a suspeitar que é um continente."}
+  - {gid: 55752, texto: "Talvez abuso um pouco das reminiscencias osculares; mas a saudade é isto mesmo; é o passar e repassar das memorias antigas."}
+  - {gid: 33056, texto: "Os animaes são as letras soltas do alphabeto: o homem é a syntaxe."}
+  - {gid: 54829, texto: "O mundo era estreito para Alexandre; um desvão de telhado é o infinito para as andorinhas."}
+  - {gid: 55682, texto: "Ao vencido, odio ou compaixão; ao vencedor, as batatas."}
+  - {gid: 67535, texto: "Não é só a morte que nivela; a loucura, o crime e a molestia passam tambem a sua razoura pelas distincções que inventamos."}
+  - {gid: 55797, texto: "Tambem ha ventanias de felicidade, que levam tudo adeante de si."}
+  - {gid: 3333, texto: "Cesse tudo o que a Musa antígua canta,\nQue outro valor mais alto se alevanta."}
+  - {gid: 54829, texto: "Cada estação da vida é uma edição, que corrige a anterior, e que será corrigida tambem, até a edição definitiva, que o editor dá de graça aos vermes."}
+  - {gid: 57001, texto: "A vida é uma lousa, em que o destino, para escrever um novo caso, precisa apagar o caso escripto."}
+  - {gid: 24401, texto: "Saudades dão vida; são a salvação de muita coisa que, em seu pleno gôso e posse pacífica, pereceria de inanição ou morreria da oppressora molestia da saciedade."}
+  - {gid: 56737, texto: "O salto é grande, mas o tempo é um tecido invisivel em que se póde bordar tudo, uma flor, um passaro, uma dama, um castello, um tumulo."}
+  - {gid: 68541, texto: "O coração é o pendulo universal dos rhythmos."}
+  - {gid: 54829, texto: "Crê em ti; mas nem sempre duvides dos outros."}
+  - {gid: 67935, texto: "A vida tem suas encruzilhadas, como outros caminhos da terra."}
+  - {gid: 18220, texto: "Mas o que a Cidade mais deteriora no homem é a Intelligencia, por que ou lh'a arregimenta dentro da banalidade ou lh'a empurra para a extravagancia."}
+  - {gid: 55752, texto: "Não é claro isto, mas nem tudo é claro na vida ou nos livros."}
+  - {gid: 33056, texto: "A alma entende-se a si mesma; uma sensação vale um raciocinio."}
+  - {gid: 55797, texto: "Mas parece que a tristeza é que é cabisbaixa, a alegria distribue os olhos felizes á direita e á esquerda; alguma vez ao ceu tambem."}
+  - {gid: 24401, texto: "A tudo se habitua o homem, a todo o estado se affaz; e não ha vida, por mais extranha, que o tempo e a repettição dos actos lhe não faça natural."}
+  - {gid: 54829, texto: "Não ha amor possivel sem a opportunidade dos sujeitos."}
+  - {gid: 57001, texto: "A vida, Janjão, é uma enorme loteria; os premios são poucos, os mallogrados innumeros, e com os suspiros de uma geração é que se amassam as esperanças de outra."}
+  - {gid: 56737, texto: "Ao cabo, a mentira é alguma vez meia virtude."}
+  - {gid: 67740, texto: "Verdes mares bravios de minha terra natal, onde canta a jandaia nas frondes da carnaúba;"}
+  - {gid: 55682, texto: "Que abysmo que ha entre o espirito e o coração!"}
+  - {gid: 54829, texto: "Digam o que quizerem dizer os hypocondriacos: a vida é uma cousa doce."}
+  - {gid: 24401, texto: "Admiravel condicção da natureza humana, que tudo nos parece melhor e menos feio quando visto de longe!"}
+  - {gid: 55752, texto: "Donde concluo que um dos officios do homem é fechar e apertar muito os olhos, a ver se continua pela noite velha o sonho truncado da noite moça."}
+  - {gid: 67935, texto: "Nem se adivinha nem se crê; mas a alma humana é capaz de esforços grandes, no bem como no mal."}
+  - {gid: 55797, texto: "As theses escolares dedicam-se a paes, a parentes, a amigos; o amor é these para uma só pessoa."}
+  - {gid: 54829, texto: "Em verdade vos digo que toda a sabedoria humana não vale um par de botas curtas."}
+  - {gid: 57001, texto: "Cada dia, ao parecer d'aquelle moralista, é, em si mesmo, uma vida singular; por outros termos, uma vida dentro da vida."}
+  - {gid: 68541, texto: "Vaes encontrar o mundo, disse-me meu pae, á porta do Atheneu. Coragem para a lucta.", local: "cap. I"}  # o livro começa sem o cabeçalho "CAPITULO I"
+  - {gid: 56737, texto: "Na edade delle acceita-se quanta tolice ha, mas o tempo corrige."}
+  - {gid: 55682, texto: "Mas não ha serenidade moral que corte uma polegada siquer ás abas do tempo, quando a pessoa não tem maneira de o fazer mais curto."}
+  - {gid: 24401, texto: "As ruínas do tempo são tristes mas bellas, as que as revoluções trazem, ficam marcadas com o cunho solemne da historia."}
+  - {gid: 54829, texto: "O minuto que vem é forte, jocundo, suppõe trazer em si a eternidade, e traz a morte, e perece como o outro, mas o tempo subsiste."}
+  - {gid: 33056, texto: "Mas o acaso, que é um deus e um diabo ao mesmo tempo..."}
+  - {gid: 55797, texto: "A vida, mormente nos velhos, é um oficio cançativo."}
+  - {gid: 54829, texto: "Gregos, sub-gregos, anti-gregos, toda a longa serie dos homens tem-se debruçado sobre o poço, para ver sair a verdade, que não está la."}
+  - {gid: 55752, texto: "Ha conceitos que se devem incutir na alma do leitor, á força de repetição."}
+  - {gid: 56737, texto: "A maternidade tem dessas incoherencias, a felicidade tambem, e porfim a esperança, que é a meninice do mundo."}

@@ -1,0 +1,31 @@
+id: parallax
+tipo: conceito
+ordem: 4
+titulo: "Parallax: How We Measure Distances to Stars"
+gancho: How do we know how far away a star is? Hold out your *thumb*.
+equacao: 'd = \frac{1}{p}'
+diagrama: paralaxe
+tags: [parallax, parsec, stars]
+legenda: >
+  Stellar parallax is the apparent shift of a nearby star as Earth goes around the Sun. Measure the
+  angle p in arcseconds and the distance is 1/p parsecs. One parsec is about 3.26 light-years.
+capitulos:
+  - texto: Close one eye, then the other. Your thumb jumps against the background. That shift is *parallax*.
+  - etapa: mostrar
+    texto: Astronomers do the same using Earth's orbit. They observe a star in January, and again in July.
+  - etapa: angulo
+    texto: The nearby star shifts against the distant ones by a tiny angle, p.
+  - texto: Measure p in arcseconds, and the distance in parsecs is simply 1 divided by p.
+    tex: 'd\ [\mathrm{pc}] = \frac{1}{p\ [\mathrm{arcsec}]}'
+  - texto: One parsec is about 3.26 light-years. For Proxima Centauri, p is 0.768 arcseconds.
+    tex: 'd = \frac{1}{0.768} \approx 1.30\ \mathrm{pc}'
+  - ano: 1838
+    texto: Friedrich Bessel measures the first stellar parallax, for the star 61 Cygni. About a third of an arcsecond.
+curiosidade: The Gaia space telescope has measured parallaxes for more than a billion stars.
+fontes:
+  - 'Bessel, F. W. (1838). "Bestimmung der Entfernung des 61sten Sterns des Schwans." Astronomische Nachrichten 16, 65–96.'
+
+# curiosidades conferidas (14/12/2026: "quanto mais curiosidades melhor")
+curiosidades:
+  - "One arcsecond is the size of a *coin* seen from about 4 km away."
+  - "Gaia measures angles like the width of a *human hair* seen from 1,000 km."

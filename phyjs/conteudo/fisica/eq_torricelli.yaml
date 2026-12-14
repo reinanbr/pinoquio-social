@@ -1,0 +1,33 @@
+# Equação do dia — escrito direto em português
+id: eq_torricelli
+tipo: equacao
+idioma: pt
+ordem: 13
+titulo: A Equação de Torricelli
+gancho: Quantos metros um carro precisa para *parar*? Esta equação responde.
+equacao: 'v^2 = v_0^2 + 2\,a\,\Delta s'
+tags: [cinematica, transito, mruv]
+legenda: >
+  Equação de Torricelli: relaciona velocidades, aceleração e deslocamento sem precisar do tempo.
+  Ela mostra que a distância de frenagem cresce com o quadrado da velocidade.
+simbolos:
+  - tex: 'v^2'
+    nome: velocidade final
+    texto: Ao quadrado. Para um carro que para, ela é zero.
+    unidade: '\mathrm{m/s}'
+  - tex: 'v_0^2'
+    nome: velocidade inicial
+    texto: A velocidade no começo do trecho, também ao quadrado.
+    unidade: '\mathrm{m/s}'
+  - tex: a
+    nome: aceleração
+    texto: Numa freada ela é *negativa*.
+    unidade: '\mathrm{m/s^2}'
+  - tex: '\Delta s'
+    nome: deslocamento
+    texto: Quantos metros o corpo anda no trecho.
+    unidade: '\mathrm{m}'
+exemplo:
+  - tex: ['0 = 20^2 - 2 \cdot 8 \cdot \Delta s', '\Delta s = \frac{400}{16} = 25\ \mathrm{m}']
+    nota: A 72 km/h, freando a 8 m/s², o carro anda 25 m até parar. A 144 km/h, 100 m.
+curiosidade: Evangelista Torricelli, aluno de Galileu, também inventou o barômetro de mercúrio, em 1643.

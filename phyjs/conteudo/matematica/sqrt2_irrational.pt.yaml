@@ -1,0 +1,29 @@
+# Tradução pt-BR de sqrt2_irrational.yaml (mesmo id)
+id: sqrt2_irrational
+tipo: prova
+ordem: 8
+titulo: Por Que √2 É Irracional
+gancho: A diagonal de um quadrado esconde um número que *nenhuma fração* consegue escrever.
+equacao: '\sqrt{2} \notin \mathbb{Q}'
+diagrama: quadrado_diagonal
+tags: [numerosirracionais, demonstracao]
+legenda: >
+  Uma prova por absurdo conhecida desde a Grécia antiga: suponha que √2 seja uma fração p/q
+  irredutível e mostre que p e q teriam de ser pares ao mesmo tempo, o que é impossível.
+passos:
+  - etapa: mostrar
+    tex: '\sqrt{2} = \frac{p}{q}'
+    nota: Suponha que √2 seja uma fração p/q irredutível.
+  - tex: '2 = \frac{p^2}{q^2}'
+    nota: Eleve os dois lados ao quadrado.
+  - tex: 'p^2 = 2q^2'
+    nota: Então p² é par, e isso obriga p a ser par também.
+  - tex: 'p = 2k'
+    nota: Se p é par, dá para escrever p = 2k.
+  - tex: '4k^2 = 2q^2'
+    nota: Substitua p = 2k na equação…
+  - tex: 'q^2 = 2k^2'
+    nota: Então q² é par, e *q também é par*!
+  - etapa: destacar
+    tex: '\sqrt{2} \notin \mathbb{Q}'
+    nota: Mas p/q era irredutível, os dois não podem ser pares. Absurdo! √2 é irracional.
