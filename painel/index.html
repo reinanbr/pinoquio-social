@@ -191,7 +191,8 @@ function desenhar(d) {
 
 async function atualizar() {
   try {
-    const r = await fetch("/api/hoje", {cache: "no-store"});
+    const chave = new URLSearchParams(location.search).get("chave") || "";
+    const r = await fetch("/api/hoje?chave=" + encodeURIComponent(chave), {cache: "no-store"});
     const d = await r.json();
     desenhar(d);
     ultimo = Date.now();

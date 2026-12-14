@@ -114,7 +114,9 @@ tail -f phyjs/saida/piloto.log                              # o que o piloto fez
 
 O **painel** mostra a linha do tempo do dia: o que cada marca publicou em cada rede e a que
 horas, o post em andamento passo a passo, a temperatura do celular e o próximo da fila. Ele
-atualiza sozinho a cada 5 s, só lê (não mexe no celular) e só abre no próprio PC.
+atualiza sozinho a cada 5 s e só lê (não mexe no celular). Com `PAINEL_CHAVE` no `.env`, só abre
+com `?chave=<PAINEL_CHAVE>` na URL. Para ver de fora de casa, `painel/tunel.sh` abre um túnel SSH
+grátis (localhost.run) e guarda o endereço atual em `painel/.tunel`.
 
 ## Regras da casa
 

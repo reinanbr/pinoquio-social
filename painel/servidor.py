@@ -6,11 +6,13 @@
 
 Só lê: o histórico de publicações de cada marca, os pacotes gerados, os logs dos pilotos e o
 `piloto --status`. Não mexe no celular nem na trava de publicação. Escuta só no próprio PC
-(127.0.0.1), porque mostra contas e detalhes de erro.
+(127.0.0.1), porque mostra contas e detalhes de erro; para ver de fora, use painel/tunel.sh.
+Com PAINEL_CHAVE no .env, a página e a API só abrem com ?chave=<PAINEL_CHAVE> na URL.
 """
 from __future__ import annotations
 
 import argparse
+import hmac
 import json
 import os
 import re
@@ -21,10 +23,14 @@ import time
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "phyjs"))
-from eqpost.config import carregar  # noqa: E402  (lê o .env e troca os ${NOME})
+from eqpost.config import carregar, carregar_env  # noqa: E402  (lê o .env e troca os ${NOME})
+
+carregar_env()
+CHAVE = os.environ.get("PAINEL_CHAVE", "")
 
 REDES = ("instagram", "tiktok", "x", "kwai", "youtube")
 # (marca, config, como perguntar a fila ao piloto)
@@ -162,9 +168,17 @@ def estado() -> dict:
 
 class Pagina(BaseHTTPRequestHandler):
     def do_GET(self):
-        if self.path.startswith("/api/hoje"):
+        url = urlsplit(self.path)
+        chave = (parse_qs(url.query).get("chave") or [""])[0]
+        if CHAVE and not hmac.compare_digest(chave.encode(), CHAVE.encode()):
+            self.send_response(403)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.end_headers()
+            self.wfile.write("Chave inválida: abra o endereço completo, com ?chave=…\n".encode())
+            return
+        if url.path == "/api/hoje":
             corpo, tipo = json.dumps(estado(), ensure_ascii=False).encode(), "application/json; charset=utf-8"
-        elif self.path in ("/", "/index.html"):
+        elif url.path in ("/", "/index.html"):
             corpo, tipo = (Path(__file__).parent / "index.html").read_bytes(), "text/html; charset=utf-8"
         else:
             self.send_error(404)

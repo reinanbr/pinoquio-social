@@ -18,3 +18,6 @@ __pycache__/
 
 # cada pasta de marca tem o seu .gitignore (vídeos gerados, músicas com direitos autorais,
 # downloads, histórico de publicações…)
+
+# endereço atual do túnel do painel
+painel/.tunel
