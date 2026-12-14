@@ -595,6 +595,17 @@ def contar_posts(cel: Celular, app: dict, pacote: str) -> int | None:
     return None
 
 
+def _miniaturas_visiveis(cel: Celular, conf: dict) -> tuple[list[dict], int]:
+    """(miniaturas de reel do perfil, de cima para baixo, da esquerda para a direita; y onde começa a
+    barra flutuante do app). A miniatura de "Rascunhos" tem outro id e não entra."""
+    nos = cel.nos()
+    reels = [n for n in nos if any(casa(n, s, cel.tela) for s in conf["reel"])]
+    reels.sort(key=lambda n: (n["centro"][1], n["centro"][0]))
+    barras = [n["caixa"][1] for n in nos if re.search(r"(^|/)tab_bar$", n.get("id") or "")
+              and n["caixa"][1] > cel.tela[1] * 0.5]
+    return reels, min(barras) if barras else int(cel.tela[1] * 0.87)
+
+
 def assistir_publicado(cel: Celular, app: dict, pacote: str, video: Path, capturas: Path,
                        rede: str) -> tuple[str, str] | None:
     """Abre o reel recém-publicado no perfil e assiste comparando com o arquivo enviado.
@@ -614,23 +625,37 @@ def assistir_publicado(cel: Celular, app: dict, pacote: str, video: Path, captur
                     raise Falha(f"não achei {chave} para assistir ao reel")
                 cel.tocar(no)
                 pausa(2, 3)
-            reels = [n for n in cel.nos() if any(casa(n, s, cel.tela) for s in conf["reel"])]
-            reels.sort(key=lambda n: (n["centro"][1], n["centro"][0]))
+            reels, topo_barra = _miniaturas_visiveis(cel, conf)
             if len(reels) <= indice:
                 break
             # 14/12/2026: o toque seco (d.click) parou de abrir o reel: a tela ficava no perfil, e a
             # conferência gravava o perfil ("o vídeo na tela não foi reconhecido", gpcvsf 10:43). O
             # toque humano (120–270 ms, desde 6e486b0 nunca vira toque longo) abre. Só na parte de
             # cima da miniatura: a barra flutuante do app cobre o pé dela. Se não abrir, mais uma vez.
+            # 14/12/2026, 15:52 (Rio Doce): nenhum dos 3 toques abriu. A fileira de miniaturas fica no
+            # pé do perfil (y≈1578 numa tela de 2340) e a barra flutuante (tab_bar) começa em y≈2047:
+            # se o topo do perfil cresce (aviso de post compartilhado, nota, banner), a fileira inteira
+            # desce para trás da barra e o toque cai nela. Agora o alvo é só a parte visível acima da
+            # barra; se sobrar pouco, o perfil rola para cima antes de tocar.
             x1, y1, x2, y2 = reels[indice]["caixa"]
-            alvo = {**reels[indice], "caixa": (x1, y1, x2, y1 + int((y2 - y1) * 0.6))}
+            if min(y2, topo_barra) - y1 < 220:
+                cel.deslizar(random.uniform(0.45, 0.55), 0.72, random.uniform(0.45, 0.55), 0.38,
+                             random.uniform(0.35, 0.55))
+                pausa(1.2, 1.8)
+                reels, topo_barra = _miniaturas_visiveis(cel, conf)
+                if len(reels) <= indice:
+                    break
+                x1, y1, x2, y2 = reels[indice]["caixa"]
+            baixo = min(y1 + int((y2 - y1) * 0.6), topo_barra - 30)
+            alvo = {**reels[indice], "caixa": (x1, y1, x2, max(baixo, y1 + 40))}
             for _ in range(2):
                 cel.tocar(alvo)
                 pausa(2, 2.5)
                 if not cel.achar(conf["aba"]):
                     break
             else:
-                motivo = "o toque na miniatura não abriu o reel"
+                motivo = (f"o toque na miniatura não abriu o reel (miniatura y {y1}–{y2}, "
+                          f"barra do app em y {topo_barra})")
                 continue
             res = conferir.assistir(cel, video, log=log)
         except Exception as e:   # o post já saiu: um erro aqui não pode virar "erro" (o piloto postaria de novo)

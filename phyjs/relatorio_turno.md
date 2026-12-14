@@ -143,6 +143,23 @@ Conclusão:
   - gpcvsf: próximo, o post das 15:30.
 - As pastas antigas ficam como backup e não são mais usadas.
 
+### Tarde de 14/12, pela pasta nova (15:45–16:45)
+
+- **Rio Doce (gpcvsf, 15:30)**: 1º post feito pela pasta nova, saiu nas 5 redes entre 15:52 e
+  16:25. O celular chegou ao nível térmico 3 duas vezes e descansou de tela apagada.
+- **Kwai com a correção da legenda**: no Rio Doce (16:11), legenda colada de primeira. No globo
+  (3ª e última tentativa, 16:39) a tela da legenda demorou de novo; o robô percebeu, tocou outra
+  vez e colou a legenda certa. **O globo ficou completo nas 5 redes.**
+- **Conferência do reel no Instagram**: às 15:52 nenhum dos 3 toques abriu o reel. Causa provável:
+  as miniaturas ficam no pé do perfil (y≈1578 numa tela de 2340) e a barra flutuante do app começa
+  em y≈2047; quando o topo do perfil cresce, a fileira desce para trás da barra. Agora o toque vai
+  só na parte visível acima da barra, e o perfil rola para cima se sobrar pouco. Testado às 16:42
+  no reel do Rio Doce: inteiro (14,5 s de 15,8 s).
+- **Pausa depois de recusa no gpcvsf**: ligada (Instagram, 24 h), com o piloto do datapost usando
+  as mesmas regras por rede do publicador.
+- **Painel ao vivo** (`painel/`): linha do tempo do dia por marca e rede, com chave secreta;
+  `painel/tunel.sh` abre um túnel para ver de fora de casa.
+
 ### Pendências e decisões do usuário
 
 1. **Instagram do phyjs.** Resolvido: **religado no piloto em 14/12, ~10h**, a pedido do usuário.
@@ -156,9 +173,8 @@ Conclusão:
 3. **Amazônia (gpcvsf).** Resolvido: nova nas 5 redes, antiga apagada nas 5 (pedido do usuário).
 4. **Domingo.** O boletim do céu é um 4º vídeo do phyjs, às 21:00. Para ficar só em 3, basta
    tirá-lo da agenda.
-5. **Pausa depois de recusa no gpcvsf.** Ainda não ligada: o piloto do datapost tem a própria
-   conta de "pendente" (`datapost/cli.py`) e ainda não conhece as regras por rede. Ligar ali sem
-   ajustar isso faria o piloto acordar o celular à toa durante a pausa.
+5. **Pausa depois de recusa no gpcvsf.** Resolvido em 14/12, 16:40: Instagram com 24 h, e o piloto
+   do datapost usa as regras por rede do publicador.
 
 ---
 
