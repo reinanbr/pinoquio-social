@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinóquio Social · ao vivo</title>
+<style>
+  :root {
+    --papel: #f5f0e6; --papel2: #ebe4d6; --tinta: #1f1c17; --cinza: #7d766a; --linha: #cfc6b4;
+    --ok: #2e6b34; --aviso: #a8670f; --erro: #a3271d; --pulado: #8f887b; --agora: #1d4f91;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papel); color: var(--tinta);
+         font: 15px/1.45 Georgia, "Times New Roman", serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 60px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+           border-bottom: 3px double var(--tinta); padding-bottom: 10px; margin-bottom: 22px; }
+  h1 { font-size: 34px; margin: 0; letter-spacing: .5px; }
+  h1 small { font-size: 15px; font-weight: normal; color: var(--cinza); margin-left: 10px; font-style: italic; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; margin: 30px 0 10px;
+       border-bottom: 1px solid var(--tinta); padding-bottom: 4px; }
+  .mono, td.h, .feed .h, pre { font-family: ui-monospace, "DejaVu Sans Mono", Menlo, monospace; }
+  .relogio { text-align: right; }
+  .relogio b { font: 600 26px ui-monospace, "DejaVu Sans Mono", monospace; }
+  .relogio div { font-size: 12px; color: var(--cinza); }
+  .off { color: var(--erro) !important; }
+
+  /* agora */
+  .agora { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+  .cartao { background: #fffdf8; border: 1px solid var(--linha); padding: 12px 14px; }
+  .cartao .topo { display: flex; justify-content: space-between; gap: 8px; }
+  .cartao .marca { font-weight: bold; font-size: 17px; }
+  .cartao .rede { color: var(--agora); font-weight: bold; }
+  .cartao pre { margin: 8px 0 0; font-size: 12px; white-space: pre-wrap; color: #3d382f;
+                background: var(--papel2); padding: 8px; max-height: 210px; overflow: auto; }
+  .quieto { color: var(--cinza); font-style: italic; }
+  .termico { margin-top: 10px; font-size: 13px; color: var(--cinza); }
+  .termico.quente { color: var(--erro); }
+
+  /* faixa do dia */
+  .faixa { position: relative; background: #fffdf8; border: 1px solid var(--linha); padding: 8px 12px 26px 92px; }
+  .linhamarca { position: relative; height: 34px; border-bottom: 1px dotted var(--linha); }
+  .linhamarca .nome { position: absolute; left: -84px; top: 8px; width: 78px; font-weight: bold; font-size: 13px; }
+  .linhamarca .nome.vazia { color: var(--cinza); font-weight: normal; }
+  .tique { position: absolute; top: 6px; width: 3px; height: 18px; margin-left: -1px; }
+  .barra { position: absolute; top: 25px; height: 3px; background: var(--tinta); opacity: .35; min-width: 3px; }
+  .horario { position: absolute; top: 0; width: 0; height: 100%; border-left: 1px dashed var(--cinza); opacity: .7; }
+  .eixo { position: relative; height: 16px; }
+  .eixo span { position: absolute; transform: translateX(-50%); font-size: 11px; color: var(--cinza); top: 4px; }
+  .agoralinha { position: absolute; top: 4px; bottom: 20px; border-left: 2px solid var(--erro); }
+  .legenda { font-size: 12px; color: var(--cinza); margin-top: 6px; }
+  .legenda i { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 12px; vertical-align: -1px; }
+
+  /* tabelas */
+  table { border-collapse: collapse; width: 100%; background: #fffdf8; border: 1px solid var(--linha); }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--papel2); text-align: left; vertical-align: top; }
+  th { font-size: 12px; font-weight: normal; color: var(--cinza); text-transform: uppercase; letter-spacing: 1px; }
+  td.c { text-align: center; white-space: nowrap; font-size: 13px; }
+  td.titulo small { color: var(--cinza); display: block; font-size: 12px; }
+  .s-publicado { color: var(--ok); } .s-verificar { color: var(--aviso); } .s-erro { color: var(--erro); }
+  .s-pulado { color: var(--pulado); } .s-fila { color: #b9b1a2; } .s-inativa { color: #d3cbbb; }
+  .s-enviando { color: var(--agora); font-weight: bold; }
+  .piscar { animation: piscar 1.2s steps(2, start) infinite; }
+  @keyframes piscar { to { visibility: hidden; } }
+  .fila { font-size: 13px; color: var(--cinza); margin: 6px 2px 0; }
+  .marcabloco { margin-bottom: 22px; }
+  .marcabloco h3 { margin: 0 0 6px; font-size: 18px; }
+  .marcabloco h3 small { font-weight: normal; font-size: 13px; color: var(--cinza); }
+
+  /* linha do tempo */
+  .feed { list-style: none; margin: 0; padding: 0; background: #fffdf8; border: 1px solid var(--linha); }
+  .feed li { display: grid; grid-template-columns: 54px 70px 92px 1fr; gap: 8px; padding: 6px 10px;
+             border-bottom: 1px solid var(--papel2); font-size: 14px; }
+  .feed .det { grid-column: 4; color: var(--cinza); font-size: 12px; }
+  footer { margin-top: 40px; font-size: 12px; color: var(--cinza); border-top: 1px solid var(--linha); padding-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Pinóquio Social <small>a linha do tempo do dia, ao vivo</small></h1>
+    <div class="relogio"><b id="hora">--:--:--</b><div id="atualizado">conectando…</div></div>
+  </header>
+
+  <h2>Agora</h2>
+  <div id="agora" class="agora"></div>
+  <div id="termico" class="termico"></div>
+
+  <h2>O dia, hora a hora</h2>
+  <div id="faixa" class="faixa"></div>
+  <div class="legenda">
+    <i style="background:var(--ok)"></i>publicado <i style="background:var(--aviso)"></i>conferir
+    <i style="background:var(--erro)"></i>erro <i style="background:var(--pulado)"></i>pulado
+    <i style="border-left:1px dashed var(--cinza);width:1px"></i>horário do piloto
+    <i style="background:var(--erro);width:2px"></i>agora
+  </div>
+
+  <h2>Cada marca, rede por rede</h2>
+  <div id="marcas"></div>
+
+  <h2>Linha do tempo</h2>
+  <ul id="feed" class="feed"></ul>
+
+  <footer>Lê o histórico de publicações, os pacotes e os logs dos pilotos a cada 5 s. Não mexe no celular.</footer>
+</main>
+<script>
+const REDES = ["instagram", "tiktok", "x", "kwai", "youtube"];
+const NOME_REDE = {instagram: "Instagram", tiktok: "TikTok", x: "X", kwai: "Kwai", youtube: "YouTube"};
+const SIMBOLO = {publicado: "✔", verificar: "⚠", erro: "✖", pulado: "↷"};
+const COR = {publicado: "var(--ok)", verificar: "var(--aviso)", erro: "var(--erro)", pulado: "var(--pulado)"};
+const NOME_STATUS = {publicado: "publicado", verificar: "conferir", erro: "erro", pulado: "pulado"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const minutos = h => { const [a, b] = h.split(":").map(Number); return a * 60 + b; };
+const pct = h => (minutos(h) / 1440 * 100).toFixed(3) + "%";
+let ultimo = 0;
+
+setInterval(() => { $("hora").textContent = new Date().toLocaleTimeString("pt-BR"); }, 1000);
+
+function emAndamento(m) {
+  const l = m.log;
+  return l && l.ativo && l.atual && !l.atual.resultado ? {video: l.video, rede: l.atual.rede, desde: l.atual.desde} : null;
+}
+
+function desenhar(d) {
+  // agora
+  const ativos = d.marcas.filter(m => m.log && m.log.ativo);
+  $("agora").innerHTML = ativos.length ? ativos.map(m => {
+    const a = m.log.atual, v = m.videos.find(x => x.pasta === m.log.video);
+    // entre uma rede e outra o log diz por que está esperando: "(pausa de 30 s…)", "(celular quente…)"
+    const espera = (m.log.linhas.at(-1) || "").match(/\(((?:celular quente|pausa|intervalo).*)\)\s*$/);
+    const passo = a && !a.resultado ? `<span class="rede">${NOME_REDE[a.rede]}</span> desde ${a.desde.slice(0, 5)}`
+                : a ? `${NOME_REDE[a.rede]} ${a.resultado === "publicado" ? "✔" : "✖"} · ${espera ? esc(espera[1]) : "indo para a próxima rede"}`
+                : "renderizando o vídeo";
+    return `<div class="cartao"><div class="topo"><span class="marca">${esc(m.nome)}</span><span>${passo}</span></div>
+      <div>${esc(v ? v.titulo : (m.log.video || "renderizando o vídeo"))}</div>
+      <pre>${esc(m.log.linhas.slice(-9).join("\n"))}</pre></div>`;
+  }).join("") : `<div class="quieto">Nenhum post em andamento. O celular está livre.</div>`;
+  const quente = /quente|status térmico 3|severo/.test(d.termico);
+  $("termico").className = "termico" + (quente ? " quente" : "");
+  $("termico").textContent = d.termico ? "Temperatura: " + d.termico.slice(11) : "";
+
+  // faixa do dia
+  const agoraHM = d.agora.slice(11, 16);
+  let f = "";
+  for (const m of d.marcas) {
+    const vazia = !m.redes.length && !m.videos.some(v => Object.keys(v.redes).length);
+    f += `<div class="linhamarca"><div class="nome ${vazia ? "vazia" : ""}">${esc(m.nome)}</div>`;
+    for (const h of m.horarios) f += `<div class="horario" style="left:${pct(h)}" title="horário ${h}"></div>`;
+    for (const v of m.videos) {
+      const hs = Object.entries(v.redes).filter(([, r]) => r.hora).map(([, r]) => r.hora).sort();
+      if (hs.length) f += `<div class="barra" style="left:${pct(hs[0])};width:calc(${pct(hs.at(-1))} - ${pct(hs[0])} + 3px)" title="${esc(v.titulo)}"></div>`;
+      for (const [rede, r] of Object.entries(v.redes)) if (r.hora)
+        f += `<div class="tique" style="left:${pct(r.hora)};background:${COR[r.status] || "var(--cinza)"}"
+               title="${r.hora} · ${NOME_REDE[rede]} · ${NOME_STATUS[r.status] || r.status}\n${esc(v.titulo)}"></div>`;
+    }
+    f += `</div>`;
+  }
+  f += `<div class="eixo">` + Array.from({length: 13}, (_, i) => `<span style="left:${(i * 2 / 24 * 100).toFixed(2)}%">${String(i * 2).padStart(2, "0")}h</span>`).join("") + `</div>`;
+  f += `<div class="agoralinha" style="left:calc(92px + (100% - 104px) * ${minutos(agoraHM) / 1440})" title="agora ${agoraHM}"></div>`;
+  $("faixa").innerHTML = f;
+
+  // tabelas por marca
+  $("marcas").innerHTML = d.marcas.map(m => {
+    const and = emAndamento(m);
+    const fila = m.fila ? m.fila.linhas.filter(l => /próximo|nada vencido|último post|na fila|contas ainda|celular/.test(l)).join(" · ") : "consultando o piloto…";
+    if (!m.redes.length && !m.videos.length)
+      return `<div class="marcabloco"><h3>${esc(m.nome)} <small>sem contas no .env: não publica</small></h3></div>`;
+    const linhas = m.videos.map(v => {
+      const hoje = v.pasta.startsWith(d.hoje);
+      const cel = REDES.map(r => {
+        const x = v.redes[r];
+        if (and && and.video === v.pasta && and.rede === r) return `<td class="c s-enviando"><span class="piscar">●</span> enviando</td>`;
+        if (x) return `<td class="c s-${x.status}" title="${esc(x.detalhe)}">${SIMBOLO[x.status] || "?"} ${x.hora || ""}${x.status === "erro" && x.tentativas ? ` (${x.tentativas}/3)` : ""}</td>`;
+        if (!m.redes.includes(r)) return `<td class="c s-inativa">—</td>`;
+        return `<td class="c s-fila">${hoje ? "na fila" : "·"}</td>`;
+      }).join("");
+      return `<tr><td class="titulo">${esc(v.titulo)}<small>${esc(v.pasta)}${hoje ? "" : " · atrasado"}</small></td>${cel}</tr>`;
+    }).join("");
+    return `<div class="marcabloco"><h3>${esc(m.nome)} <small>horários ${m.horarios.join(", ")}</small></h3>
+      <table><tr><th>Vídeo</th>${REDES.map(r => `<th style="text-align:center">${NOME_REDE[r]}</th>`).join("")}</tr>${linhas}</table>
+      <div class="fila">${esc(fila)}</div></div>`;
+  }).join("");
+
+  // linha do tempo
+  $("feed").innerHTML = d.eventos.map(e => `<li><span class="h">${e.hora}</span><b>${esc(e.marca)}</b>
+      <span class="s-${e.status}">${SIMBOLO[e.status] || ""} ${NOME_REDE[e.rede]}</span><span>${esc(e.titulo)}</span>
+      ${e.detalhe ? `<span class="det">${esc(e.detalhe)}</span>` : ""}</li>`).join("")
+    || `<li class="quieto">Nada publicado hoje ainda.</li>`;
+}
+
+async function atualizar() {
+  try {
+    const r = await fetch("/api/hoje", {cache: "no-store"});
+    const d = await r.json();
+    desenhar(d);
+    ultimo = Date.now();
+    $("atualizado").className = "";
+    $("atualizado").textContent = "atualizado às " + d.agora.slice(11);
+  } catch (e) {
+    $("atualizado").className = "off";
+    $("atualizado").textContent = "sem conexão com o painel" + (ultimo ? " desde " + new Date(ultimo).toLocaleTimeString("pt-BR") : "");
+  }
+}
+atualizar();
+setInterval(atualizar, 5000);
+</script>
+</body>
+</html>

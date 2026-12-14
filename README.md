@@ -105,11 +105,16 @@ Os arquivos de configuração (`phyjs/config.yaml`, `*/publicar.yaml`) citam o `
 ## Acompanhar
 
 ```bash
+python3 painel/servidor.py                                  # painel ao vivo: http://127.0.0.1:8765
 ./phyjs/eq piloto --status                                  # phyjs: fila e próximos horários
 (cd gpcvsf && python3 -m datapost piloto --status)          # gpcvsf
 ./phyjs/eq --config invest/publicar.yaml piloto --status    # marcas do modelo eqpost-marca@
 tail -f phyjs/saida/piloto.log                              # o que o piloto fez
 ```
+
+O **painel** mostra a linha do tempo do dia: o que cada marca publicou em cada rede e a que
+horas, o post em andamento passo a passo, a temperatura do celular e o próximo da fila. Ele
+atualiza sozinho a cada 5 s, só lê (não mexe no celular) e só abre no próprio PC.
 
 ## Regras da casa
 
