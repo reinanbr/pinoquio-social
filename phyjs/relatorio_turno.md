@@ -160,6 +160,36 @@ Conclusão:
 - **Painel ao vivo** (`painel/`): linha do tempo do dia por marca e rede, com chave secreta;
   `painel/tunel.sh` abre um túnel para ver de fora de casa.
 
+### 15/12: o 1º dia inteiro pela pasta nova
+
+O relatório de logs automático deste dia (e de cada dia daqui para a frente) fica em
+`relatorios/AAAA-MM-DD.md`, fora do git. Ele é refeito a cada 30 min e está no painel, no link
+"relatório de logs".
+
+- **phyjs**:
+  - Bhaskara (09:00): 5 redes. O Instagram voltou com o reel conferido inteiro (55,5 s de 55,7 s);
+    o Kwai saiu na 2ª tentativa.
+  - Calorimetria (12:30): 4 redes; o Instagram ficou fora pelo limite de 1 por dia.
+  - Hubble (18:30): TikTok, X e YouTube. O **Kwai falhou 3 vezes**.
+- **gpcvsf**: o globo de tempestades (10:30) e a geo (15:30) saíram nas 5 redes. O post das 20:00
+  é o próximo.
+- **Kwai, troca de conta às 09:24**: com o menu ⋮ aberto, o robô "fechou um aviso" (o X de uma
+  propaganda) e o toque fechou o menu. Agora os passos dentro do menu não fecham nada
+  (`sem_avisos`).
+- **Kwai, sessão do PhyJs.org expirada (desde a tarde)**: na lista "Alternar Conta" ela aparece em
+  cinza. Escolhê-la abre "Bem-vindo ao Kwai · Faça login", e por isso o Hubble falhou 3 vezes em "a
+  troca não deu certo". Agora o robô reconhece a tela de login, volta para a conta que estava
+  ativa e avisa no log. **O robô não faz login: é preciso entrar de novo na conta PhyJs.org no
+  Kwai pelo celular.** Até lá, o Kwai do phyjs falha com essa mensagem e o gpcvsf segue normal.
+- **Instagram, conferência do reel**:
+  - às 10:42 a fileira de miniaturas saiu da tela; agora o perfil rola antes de desistir;
+  - às 15:44 o motivo real da 1ª miniatura era apagado pela tentativa numa 3ª que não existia;
+    agora o log guarda o motivo de cada miniatura.
+  - Conferido à mão às 10:59: o globo toca inteiro (20,2 s de 20,2 s).
+- **Memória do PC**: às 15:38 a renderização do gpcvsf (Python 1,4 GB + ffmpeg 0,6 GB, num PC de
+  3,6 GB) deixou só ~220 MB livres. Os pilotos seguiram, mas o Claude Code encerrou uma espera em
+  segundo plano.
+
 ### Pendências e decisões do usuário
 
 1. **Instagram do phyjs.** Resolvido: **religado no piloto em 14/12, ~10h**, a pedido do usuário.
@@ -175,6 +205,9 @@ Conclusão:
    tirá-lo da agenda.
 5. **Pausa depois de recusa no gpcvsf.** Resolvido em 14/12, 16:40: Instagram com 24 h, e o piloto
    do datapost usa as regras por rede do publicador.
+6. **Kwai do phyjs: entrar de novo na conta PhyJs.org** (a sessão expirou em 15/12). Depois disso,
+   o Hubble pode ir para o Kwai à mão:
+   `./eq publicar --data 2026-12-15 --post conceito --redes kwai --refazer-erros`.
 
 ---
 
