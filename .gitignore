@@ -21,3 +21,6 @@ __pycache__/
 
 # endereço atual do túnel do painel
 painel/.tunel
+
+# relatórios de logs gerados (painel/relatorio.py): trazem os @ das contas
+relatorios/

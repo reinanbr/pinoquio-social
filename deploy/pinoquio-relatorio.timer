@@ -1,0 +1,10 @@
+[Unit]
+Description=Pinóquio Social: refaz o relatório de logs de hoje a cada 30 min (e o fecha às 23:58)
+
+[Timer]
+OnCalendar=*-*-* *:05,35:00
+OnCalendar=*-*-* 23:58:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

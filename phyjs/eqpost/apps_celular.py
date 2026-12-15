@@ -219,6 +219,9 @@ APPS = {
             "ver": [{"nome": "aba Perfil", "tocar": [{"id": r"id_home_bottom_tab_me$"}, botao("perfil", "me")]}],
             "ativa": [{"id": r"title_tv$", "texto": r"^{nome}$"}],
             "perfil": [{"id": r"tv_user_id$"}, {"id": r"liked_cnt$"}],
+            # 15/12/2026, 18:46–19:48: a sessão do PhyJs.org expirou no app (cinza na lista "Alternar
+            # Conta"); tocar nela abre "Bem-vindo ao Kwai · Faça login". O robô nunca faz login.
+            "login": [{"texto": r"^(Bem-vindo ao Kwai|Faça login para)"}, {"texto": r"^Continuar com Google$"}],
             "trocar": [
                 {"nome": "menu ⋮", "tocar": [{"id": r"more_btn$"}]},
                 {"nome": "Configurações", "tocar": [botao("configurações", "settings")], "sem_avisos": True},

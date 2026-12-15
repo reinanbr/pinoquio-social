@@ -27,6 +27,7 @@ from urllib.parse import parse_qs, urlsplit
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "phyjs"))
+sys.path.insert(1, str(Path(__file__).resolve().parent))   # painel/relatorio.py
 from eqpost.config import carregar, carregar_env  # noqa: E402  (lê o .env e troca os ${NOME})
 
 carregar_env()
@@ -178,6 +179,13 @@ class Pagina(BaseHTTPRequestHandler):
             return
         if url.path == "/api/hoje":
             corpo, tipo = json.dumps(estado(), ensure_ascii=False).encode(), "application/json; charset=utf-8"
+        elif url.path == "/relatorio":   # relatório de logs do dia (painel/relatorio.py), em texto
+            import relatorio
+            dia = (parse_qs(url.query).get("data") or [datetime.now().strftime("%Y-%m-%d")])[0]
+            if not re.fullmatch(r"\d{4}-\d\d-\d\d", dia):
+                self.send_error(400)
+                return
+            corpo, tipo = relatorio.montar(dia).encode(), "text/plain; charset=utf-8"
         elif url.path in ("/", "/index.html"):
             corpo, tipo = (Path(__file__).parent / "index.html").read_bytes(), "text/html; charset=utf-8"
         else:

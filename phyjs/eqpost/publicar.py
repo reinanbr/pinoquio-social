@@ -522,9 +522,9 @@ def garantir_conta(cel: Celular, app: dict, pacote: str, aquecer: int = 0) -> st
     confirmar a conta configurada."""
     conta = app["conta"]
     avisos = app.get("avisos", []) + apps_celular.AVISOS
-    trocou = False
-    for tentativa in (1, 2, 3, 4):
-        if tentativa == 4 and not trocou:
+    trocas = 0
+    for tentativa in (1, 2, 3, 4, 5):
+        if tentativa >= 4 and not trocas:
             break
         cel.abrir_app(pacote)
         if tentativa == 1 and aquecer > 0:
@@ -553,19 +553,32 @@ def garantir_conta(cel: Celular, app: dict, pacote: str, aquecer: int = 0) -> st
                 pausa(1.5, 2.5)
                 continue
         if cel.esperar(conta["ativa"], 15, avisos):
-            return "trocada" if trocou else "certa"
-        if trocou:
+            return "trocada" if trocas else "certa"
+        # 15/12/2026: uma troca que não pegou já não encerra a tentativa: troca mais uma vez; só depois
+        # da segunda desiste (a sessão expirada, que nenhuma troca resolve, sai antes: ver "login").
+        if trocas >= 2:
             break
         # Só troca de conta se a tela da conta carregou mesmo; senão os passos de "trocar"
         # tocariam em qualquer coisa que estivesse na tela (feed, aviso...).
         if conta.get("perfil") and not cel.achar(conta["perfil"]):
             log("    a tela da conta não carregou: abrindo o app de novo")
             continue
-        log("    outra conta ativa: trocando")
+        log("    outra conta ativa: trocando" if not trocas else
+            "    a troca não pegou (continua a outra conta): trocando de novo")
         rodar(cel, conta["trocar"], {}, avisos)
-        trocou = True
+        trocas += 1
         pausa(3.5, 5.5)
-    raise Falha("não deu para confirmar a conta configurada" + (" (a troca não deu certo)" if trocou else ""))
+        if conta.get("login") and cel.achar(conta["login"]):
+            # a conta pedida saiu do app (sessão expirada): volta para a que estava ativa e avisa.
+            # Trocar de novo não adianta e o robô não faz login (15/12/2026, Kwai do phyjs).
+            for _ in range(3):
+                if not cel.achar(conta["login"]):
+                    break
+                cel.voltar()
+                pausa(1.5, 2.2)
+            raise Falha("a sessão desta conta expirou no app: ao escolhê-la, abriu a tela de login. "
+                        "Entre de novo nela pelo celular (o robô não faz login)")
+    raise Falha("não deu para confirmar a conta configurada" + (f" (a troca não deu certo, {trocas}×)" if trocas else ""))
 
 
 ESPERA_ENVIO_MAX = 360   # s a mais, se o app ainda mostrar o envio em andamento
@@ -639,8 +652,9 @@ def assistir_publicado(cel: Celular, app: dict, pacote: str, video: Path, captur
                 pausa(1.2, 1.8)
                 reels, topo_barra = _miniaturas_visiveis(cel, conf)
             if len(reels) <= indice:
-                c = cel.captura(capturas, f"{rede}_sem_reel")
-                motivo = f"não achei o reel no perfil, nem rolando (tela em {c.with_suffix('.png')})"
+                if indice == 0:   # com indice > 0 o motivo da miniatura anterior é o que vale (15/12, 15:44)
+                    c = cel.captura(capturas, f"{rede}_sem_reel")
+                    motivo = f"não achei o reel no perfil, nem rolando (tela em {c.with_suffix('.png')})"
                 break
             # 14/12/2026: o toque seco (d.click) parou de abrir o reel: a tela ficava no perfil, e a
             # conferência gravava o perfil ("o vídeo na tela não foi reconhecido", gpcvsf 10:43). O
@@ -658,8 +672,9 @@ def assistir_publicado(cel: Celular, app: dict, pacote: str, video: Path, captur
                 pausa(1.2, 1.8)
                 reels, topo_barra = _miniaturas_visiveis(cel, conf)
                 if len(reels) <= indice:
-                    c = cel.captura(capturas, f"{rede}_sem_reel")
-                    motivo = f"o reel sumiu da tela depois de rolar o perfil (tela em {c.with_suffix('.png')})"
+                    if indice == 0:
+                        c = cel.captura(capturas, f"{rede}_sem_reel")
+                        motivo = f"o reel sumiu da tela depois de rolar o perfil (tela em {c.with_suffix('.png')})"
                     break
                 x1, y1, x2, y2 = reels[indice]["caixa"]
             baixo = min(y1 + int((y2 - y1) * 0.6), topo_barra - 30)
@@ -689,6 +704,7 @@ def assistir_publicado(cel: Celular, app: dict, pacote: str, video: Path, captur
             c = cel.captura(capturas, f"{rede}_cortado")
             return "verificar", f"o reel publicado está cortado: {res['motivo']} (tela em {c.with_suffix('.png')})"
         motivo = res.get("motivo", "inconclusivo")
+        log(f"    miniatura {indice + 1}: {motivo} (quadros reconhecidos: {res.get('reconhecidas', 0)})")
         if res.get("reconhecidas", 0) >= 4:
             break       # era o nosso vídeo, só não deu para fechar a conta
     log(f"    ⚠ {rede}: não deu para conferir a duração no app ({motivo})")

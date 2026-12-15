@@ -110,7 +110,13 @@ python3 painel/servidor.py                                  # painel ao vivo: ht
 (cd gpcvsf && python3 -m datapost piloto --status)          # gpcvsf
 ./phyjs/eq --config invest/publicar.yaml piloto --status    # marcas do modelo eqpost-marca@
 tail -f phyjs/saida/piloto.log                              # o que o piloto fez
+python3 painel/relatorio.py [--data AAAA-MM-DD]             # relatório de logs do dia
 ```
+
+O **relatório de logs** (`relatorios/AAAA-MM-DD.md`, fora do git) junta o histórico e o
+`piloto.log` de todas as marcas: um resumo por marca, a tabela vídeo × rede com a hora de cada
+publicação, os pendentes, cada erro e aviso com a tela salva do celular, e a linha do tempo. O
+timer `pinoquio-relatorio` o refaz a cada 30 min; no painel, o link "relatório de logs".
 
 O **painel** mostra a linha do tempo do dia: o que cada marca publicou em cada rede e a que
 horas, o post em andamento passo a passo, a temperatura do celular e o próximo da fila. Ele

@@ -2,6 +2,7 @@
 # Pinóquio Social: liga o piloto automático de todas as marcas (systemd do usuário, sem sudo).
 #   phyjs  → eqpost (gera às 04:00) + eqpost-piloto (publica) + eqpost-termico (temperatura)
 #   gpcvsf → datapost-piloto
+#   todas  → pinoquio-relatorio (relatório de logs do dia em relatorios/, a cada 30 min)
 #   toda pasta da raiz com um publicar.yaml que tenha o bloco "marca:" (invest, ilumitvale, cminme…)
 #            → uma instância do modelo eqpost-marca@<pasta>
 # Os arquivos de deploy/ trazem @RAIZ@ no lugar do caminho: aqui ele vira a pasta onde o projeto está.
@@ -13,12 +14,14 @@ mkdir -p "$DEST"
 [ -f "$RAIZ/.env" ] || echo "⚠ falta o $RAIZ/.env (copie o .env.example e preencha: PIN do celular e contas)"
 
 for u in eqpost.service eqpost.timer eqpost-piloto.service eqpost-piloto.timer eqpost-termico.service \
-         eqpost-marca@.service eqpost-marca@.timer datapost-piloto.service datapost-piloto.timer; do
+         eqpost-marca@.service eqpost-marca@.timer datapost-piloto.service datapost-piloto.timer \
+         pinoquio-relatorio.service pinoquio-relatorio.timer; do
   sed "s|@RAIZ@|$RAIZ|g" "$RAIZ/deploy/$u" > "$DEST/$u"
 done
 mkdir -p "$RAIZ/phyjs/saida" "$RAIZ/gpcvsf/saida"
 systemctl --user daemon-reload
-systemctl --user enable --now eqpost.timer eqpost-piloto.timer datapost-piloto.timer eqpost-termico.service
+systemctl --user enable --now eqpost.timer eqpost-piloto.timer datapost-piloto.timer eqpost-termico.service \
+  pinoquio-relatorio.timer
 
 for cfg in "$RAIZ"/*/publicar.yaml; do
   pasta="$(basename "$(dirname "$cfg")")"

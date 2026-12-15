@@ -38,6 +38,10 @@ def _inicio(s: str) -> str:
     return re.sub(r"[\W_]+", "", (s or "").lower())[:12]
 # Notificação flutuante da barra do sistema (heads-up), que cobre o topo do app aberto.
 NOTIFICACAO = re.compile(r"expandableNotificationRow$")
+# Janelas flutuantes dos apps que ficam por cima do conteúdo e podem roubar o toque. 15/12/2026: à
+# tarde o Kwai mostra a bolinha "ganhe moedas" com contador (floating_container, canto esquerdo,
+# y≈313–626) por cima do perfil, bem onde ficam o nome e o @ da conta. O toque desvia dela.
+FLUTUANTE = re.compile(r"(:id/floating_container|:id/earn_coin_container)$")
 PERMISSAO_MIDIA = re.compile(r"foto|v[íi]deo|m[íi]dia|photo|video|media", re.I)
 PERMISSAO_PROIBIDA = re.compile(r"local|location|contato|contact|c[âa]mera|camera|microfone|microphone"
                                 r"|tire fotos|tirar fotos|grave (v[íi]deos|[áa]udio)|gravar"
@@ -199,8 +203,11 @@ class Celular:
         raiz = ET.fromstring(self.d.dump_hierarchy())
         lista = []
         self.notificacao = None
+        self.flutuantes = []
         for n in raiz.iter("node"):
             numeros = [int(x) for x in re.findall(r"-?\d+", n.get("bounds", ""))]
+            if len(numeros) == 4 and FLUTUANTE.search(n.get("resource-id", "")):
+                self.flutuantes.append(tuple(numeros))
             if (len(numeros) == 4 and NOTIFICACAO.search(n.get("resource-id", ""))
                     and "systemui" in n.get("package", "") and numeros[3] < self.tela[1] * 0.4):
                 self.notificacao = tuple(numeros)  # notificação flutuante (heads-up) por cima do app
@@ -310,13 +317,29 @@ class Celular:
         """Ponto sorteado no miolo do elemento. Desde 14/12/2026 ("deixar mais random ainda") o alvo
         de cada toque também é sorteado (até ±18% do tamanho a partir do centro), como um polegar
         que não mira sempre no meio; em volta dele, o espalhamento normal."""
-        x1, y1, x2, y2 = no["caixa"]
+        x1, y1, x2, y2 = self._fora_dos_flutuantes(no["caixa"])
         cx = (x1 + x2) / 2 + random.uniform(-0.18, 0.18) * (x2 - x1)
         cy = (y1 + y2) / 2 + random.uniform(-0.18, 0.18) * (y2 - y1)
         x = random.gauss(cx, (x2 - x1) / random.uniform(7, 11))
         y = random.gauss(cy, (y2 - y1) / random.uniform(7, 11))
         mx, my = (x2 - x1) * 0.15, (y2 - y1) * 0.15
         return round(min(max(x, x1 + mx), x2 - mx)), round(min(max(y, y1 + my), y2 - my))
+
+    def _fora_dos_flutuantes(self, caixa: tuple) -> tuple:
+        """Parte do elemento que não fica atrás de uma janela flutuante (FLUTUANTE). Se o elemento
+        é a própria janela (ou está dentro dela), ou se não sobra nada, a caixa volta inteira."""
+        x1, y1, x2, y2 = caixa
+        for fx1, fy1, fx2, fy2 in getattr(self, "flutuantes", []):
+            if fx1 <= x1 and fy1 <= y1 and x2 <= fx2 and y2 <= fy2:
+                continue                      # tocar na própria janela flutuante
+            if fx2 <= x1 or x2 <= fx1 or fy2 <= y1 or y2 <= fy1:
+                continue                      # não se cruzam
+            sobras = [(fx2 + 12, y1, x2, y2), (x1, y1, fx1 - 12, y2),   # à direita, à esquerda
+                      (x1, fy2 + 12, x2, y2), (x1, y1, x2, fy1 - 12)]   # abaixo, acima
+            sobras = [c for c in sobras if c[2] - c[0] >= 40 and c[3] - c[1] >= 30]
+            if sobras:
+                x1, y1, x2, y2 = max(sobras, key=lambda c: (c[2] - c[0]) * (c[3] - c[1]))
+        return x1, y1, x2, y2
 
     def _pressionar(self, x: int, y: int, duracao: float) -> None:
         """Dedo encosta, às vezes treme uns pixels, e solta quando o relógio manda.

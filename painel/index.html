@@ -78,7 +78,7 @@
 <body>
 <main>
   <header>
-    <h1>Pinóquio Social <small>a linha do tempo do dia, ao vivo</small></h1>
+    <h1>Pinóquio Social <small>a linha do tempo do dia, ao vivo · <a id="lnk-relatorio" href="/relatorio">relatório de logs</a></small></h1>
     <div class="relogio"><b id="hora">--:--:--</b><div id="atualizado">conectando…</div></div>
   </header>
 
@@ -192,6 +192,7 @@ function desenhar(d) {
 async function atualizar() {
   try {
     const chave = new URLSearchParams(location.search).get("chave") || "";
+    document.getElementById("lnk-relatorio").href = "/relatorio?chave=" + encodeURIComponent(chave);
     const r = await fetch("/api/hoje?chave=" + encodeURIComponent(chave), {cache: "no-store"});
     const d = await r.json();
     desenhar(d);

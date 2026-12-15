@@ -1,0 +1,8 @@
+[Unit]
+Description=Pinóquio Social: relatório de logs do dia (relatorios/AAAA-MM-DD.md)
+
+[Service]
+Type=oneshot
+WorkingDirectory=@RAIZ@
+ExecStart=@RAIZ@/phyjs/.venv/bin/python @RAIZ@/painel/relatorio.py
+Nice=10
