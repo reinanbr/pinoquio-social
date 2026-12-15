@@ -456,13 +456,17 @@ def rodar(cel: Celular, passos: list, textos: dict, avisos: list, app: dict | No
                 log(f"    {p['nome']}: ligado")
             continue
         seletores = p.get("tocar") or p.get("campo") or p.get("publicar")
+        # "sem_avisos": passo dentro de um menu aberto. 15/12/2026, 09:24 (Kwai do phyjs): com o
+        # menu ⋮ aberto, o robô "fechou um aviso" (botão laranja + X de uma propaganda dentro do
+        # menu) e o toque fechou o menu inteiro; "Configurações" nunca apareceu. Aqui nada é fechado.
+        avs = [] if p.get("sem_avisos") else avisos
         if p.get("insistir"):
             # O toque do passo anterior às vezes não pega (editor do Kwai ainda carregando,
             # 13/12/2026): se o botão dele continua na tela e este passo não aparece, toca de novo
             # (no máximo 2 vezes). Só seletores exclusivos da tela anterior: nunca o "Publicar".
             fim, vezes = time.monotonic() + p.get("espera", 20), 0
             while True:
-                no = cel.esperar(seletores, min(12, max(1, fim - time.monotonic())), avisos)
+                no = cel.esperar(seletores, min(12, max(1, fim - time.monotonic())), avs)
                 if (no is not None and no["habilitado"]) or time.monotonic() >= fim or vezes >= 2:
                     break
                 botao_antes = cel.achar(p["insistir"])
@@ -472,9 +476,9 @@ def rodar(cel: Celular, passos: list, textos: dict, avisos: list, app: dict | No
                     cel.tocar(botao_antes)
                     pausa(1.4, 2.4)
             if no is None or not no["habilitado"]:
-                no = cel.esperar(seletores, max(1, fim - time.monotonic()), avisos)
+                no = cel.esperar(seletores, max(1, fim - time.monotonic()), avs)
         else:
-            no = cel.esperar(seletores, p.get("espera", 20), avisos)
+            no = cel.esperar(seletores, p.get("espera", 20), avs)
         if no is None or not no["habilitado"]:
             if p.get("opcional"):
                 continue

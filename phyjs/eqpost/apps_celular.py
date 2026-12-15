@@ -221,8 +221,8 @@ APPS = {
             "perfil": [{"id": r"tv_user_id$"}, {"id": r"liked_cnt$"}],
             "trocar": [
                 {"nome": "menu ⋮", "tocar": [{"id": r"more_btn$"}]},
-                {"nome": "Configurações", "tocar": [botao("configurações", "settings")]},
-                {"nome": "Alternar Conta", "tocar": [botao("alternar conta", "switch account")]},
+                {"nome": "Configurações", "tocar": [botao("configurações", "settings")], "sem_avisos": True},
+                {"nome": "Alternar Conta", "tocar": [botao("alternar conta", "switch account")], "sem_avisos": True},
                 {"nome": "escolher {nome}", "tocar": [{"texto": r"^ID:\s*{conta}$"}, {"texto": r"^{nome}$"}]},
             ],
         },
