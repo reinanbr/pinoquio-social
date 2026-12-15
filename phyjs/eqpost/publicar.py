@@ -630,7 +630,17 @@ def assistir_publicado(cel: Celular, app: dict, pacote: str, video: Path, captur
                 cel.tocar(no)
                 pausa(2, 3)
             reels, topo_barra = _miniaturas_visiveis(cel, conf)
+            # 15/12/2026, 10:42 (globo do gpcvsf): nenhuma miniatura na árvore. Logo depois de postar
+            # o topo do perfil cresce e a fileira de reels pode sair inteira da tela: rola uma vez
+            # antes de desistir; se nem assim, guarda a tela para ver o que havia no lugar.
             if len(reels) <= indice:
+                cel.deslizar(random.uniform(0.45, 0.55), 0.72, random.uniform(0.45, 0.55), 0.38,
+                             random.uniform(0.35, 0.55))
+                pausa(1.2, 1.8)
+                reels, topo_barra = _miniaturas_visiveis(cel, conf)
+            if len(reels) <= indice:
+                c = cel.captura(capturas, f"{rede}_sem_reel")
+                motivo = f"não achei o reel no perfil, nem rolando (tela em {c.with_suffix('.png')})"
                 break
             # 14/12/2026: o toque seco (d.click) parou de abrir o reel: a tela ficava no perfil, e a
             # conferência gravava o perfil ("o vídeo na tela não foi reconhecido", gpcvsf 10:43). O
@@ -648,6 +658,8 @@ def assistir_publicado(cel: Celular, app: dict, pacote: str, video: Path, captur
                 pausa(1.2, 1.8)
                 reels, topo_barra = _miniaturas_visiveis(cel, conf)
                 if len(reels) <= indice:
+                    c = cel.captura(capturas, f"{rede}_sem_reel")
+                    motivo = f"o reel sumiu da tela depois de rolar o perfil (tela em {c.with_suffix('.png')})"
                     break
                 x1, y1, x2, y2 = reels[indice]["caixa"]
             baixo = min(y1 + int((y2 - y1) * 0.6), topo_barra - 30)
