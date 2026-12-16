@@ -49,6 +49,11 @@ Datas no horário de Brasília.
 - **Log do YouTube.** O passo se chamava "descrição (com o crédito da música)" até nos envios
   sem trilha (mais de 60 s), cuja descrição não tem a linha "Música:". Agora se chama só
   "descrição".
+- **Conferência do Short no canal.** Em 16/12, 2 dos 8 envios ao YouTube (phyjs 09:32, gpcvsf
+  16:13) não apareceram na aba Shorts nas 2 olhadas feitas logo depois do envio (~25 s de
+  intervalo). Os outros 6 apareceram. Agora são 3 olhadas, a última cerca de 1 min depois. Se
+  ainda não achar, o log mostra os títulos que estavam no topo da aba, para separar "o YouTube
+  ainda processa" de "o título não bate". As métricas das 23:40 continuam confirmando à noite.
 
 ## 15/12/2026 (noite): aprender com os posts
 

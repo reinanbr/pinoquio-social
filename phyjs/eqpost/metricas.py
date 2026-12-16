@@ -298,18 +298,22 @@ def conferir_youtube_enviado(cel: Celular, app: dict, pacote: str, pasta: Path) 
     tit = titulo_youtube(pasta)
     if not tit:
         return None
-    for tentativa in range(2):
+    # 16/12/2026: 2 de 8 Shorts (09:32 e 16:13) não apareceram em 2 olhadas com ~25 s de intervalo.
+    # Agora são 3 olhadas (a última ~1 min depois); sem achar, o log diz que títulos estavam no topo.
+    esperas = [(20, 30), (45, 60)]
+    for tentativa in range(len(esperas) + 1):
         try:
             mins = ler_rede(cel, app, pacote, "youtube", telas=1)
         except Exception as e:
             log(f"    ⚠ youtube: não deu para conferir no canal ({str(e)[:120]})")
             return None
         t = next((m for m in mins if _norm(m["titulo"]) == _norm(tit)), None)
-        if t is None and tentativa == 0:
-            pausa(20, 30)   # o Short recém-enviado pode demorar a aparecer na aba
+        if t is None and tentativa < len(esperas):
+            pausa(*esperas[tentativa])   # o Short recém-enviado pode demorar a aparecer na aba
             continue
         if t is None:
-            log("    ⚠ youtube: o Short ainda não aparece na aba Shorts do canal")
+            vistos = "; ".join(f"'{m['titulo'][:40]}'" for m in mins[:3]) or "nenhum"
+            log(f"    ⚠ youtube: o Short ainda não aparece na aba Shorts do canal (no topo: {vistos})")
             return None
         if t["estado"] == "limite":
             return "verificar", ("o YouTube não publicou: 'O limite diário de envios foi alcançado' "
