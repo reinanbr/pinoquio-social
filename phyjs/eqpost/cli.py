@@ -607,6 +607,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--contas", action="store_true", help="só confere (e troca, se preciso) a conta de cada app")
     p.add_argument("--inspecionar", action="store_true", help="lista os elementos da tela atual (para ajustar apps_celular.py)")
     p.add_argument("--refazer-erros", action="store_true", help="zera as tentativas das redes com erro deste vídeo")
+    p.add_argument("--reenvio", action="store_true",
+                   help="sobe só as redes com reenvio pedido deste vídeo (versão anterior apagada da rede)")
     p.add_argument("--ignorar-vpn", action="store_true", help="publica mesmo se a checagem da VPN falhar")
     p.add_argument("--trilha-embutida", action="store_true",
                    help="não usa a biblioteca de sons do app: sobe o vídeo com a trilha do arquivo")

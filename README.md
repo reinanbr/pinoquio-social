@@ -121,6 +121,11 @@ visual, template, horário, duração e música. Os pesos aprendidos entram no r
 na escolha do template, sem tirar nenhuma opção. O timer `pinoquio-metricas` faz isso todo dia às
 23:40. O que mudou e por quê fica no [CHANGELOG](CHANGELOG.md).
 
+**Reenvios.** Um post apagado a pedido de uma rede para subir de novo fica com status `reenviar`
+no histórico e entra numa fila separada. O piloto reenvia um por vez, nas folgas entre os posts
+do dia, até `publicacao.redes.<rede>.reenvios_por_dia` por dia. Essa cota não come o
+`max_por_dia` dos vídeos novos. À mão: `./eq publicar --data D --post S --redes youtube --reenvio`.
+
 O **relatório de logs** (`relatorios/AAAA-MM-DD.md`, fora do git) junta o histórico e o
 `piloto.log` de todas as marcas: um resumo por marca, a tabela vídeo × rede com a hora de cada
 publicação, os pendentes, cada erro e aviso com a tela salva do celular, e a linha do tempo. O

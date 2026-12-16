@@ -145,7 +145,9 @@ publicacao:
     kwai:      {conta: "${PHYJS_KWAI}", nome: "${PHYJS_KWAI_NOME}"}        # Kwai Lite: ID e nome do perfil
     # 15/12/2026: 9 Shorts pararam em "O limite diário de envios foi alcançado" (a madrugada de
     # 14/12 mandou 7 seguidos): no máximo 4 por dia e, se o YouTube recusar, 24 h de pausa
-    youtube:   {conta: "${PHYJS_YOUTUBE}", max_por_dia: 4, pausa_apos_recusa_h: 24}  # nome do canal
+    # 16/12/2026: os 12 Shorts que não estavam no ar (9 no limite, 3 bloqueados) foram apagados a
+    # pedido e voltam pela fila de reenvios: até 4 por dia, fora dos 4 normais (piloto.reenviar)
+    youtube:   {conta: "${PHYJS_YOUTUBE}", max_por_dia: 4, reenvios_por_dia: 4, pausa_apos_recusa_h: 24}  # nome do canal
   vpn:
     exigir: true                   # não publica se a VPN estiver desligada ou não cobrir os apps
     paises_bloqueados: []          # nem se a internet sair por um destes países (BR liberado em

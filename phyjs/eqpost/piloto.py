@@ -7,7 +7,9 @@ O timer do systemd (deploy/eqpost-piloto.timer, na raiz do projeto) chama isto a
      os posts do dia; um atrasado só completa as redes que faltaram);
   2. se ele ainda não foi gerado, gera só ele; depois publica (./eq publicar --data D --post S),
      dentro da janela do dia e com automacao.intervalo_min minutos desde o último post da marca;
-  3. sem nada para publicar agora, gera com antecedência os posts de hoje e amanhã que faltam.
+  3. sem post da fila vencido, faz um reenvio (vídeo apagado a pedido e subido de novo; ver
+     reenviar), se houver e couber;
+  4. sem nada para publicar agora, gera com antecedência os posts de hoje e amanhã que faltam.
 
 O celular é um só para todas as marcas: se outra publicação estiver usando o celular, esta
 rodada só espera a próxima. Tudo vai para saida/piloto.log.
@@ -43,6 +45,8 @@ PADRAO = {
     "atraso_max_dias": 3,                              # mais velho que isso não sai mais
     "atraso_novos_dias": 0,                            # vídeo nunca publicado só sai no próprio dia
     "gerar_dias": 2,                                   # hoje + amanhã gerados com antecedência
+    "reenvio_intervalo_min": 120,                      # entre dois reenvios na mesma rede
+    "reenvio_folga_min": 45,                           # reenvio só longe do próximo horário de post
 }
 ARQ_TRAVA = cfgmod.RAIZ / ".piloto.lock"
 SEM_CONTEUDO = 3  # código de saída do "gerar" de uma marca quando não há o que postar
@@ -245,7 +249,11 @@ def rodar(args, cfg: dict) -> int:
                 return 0
             log(f"{'✔' if r == 0 else '✖'} publicar terminou com código {r}")
             return r
-    elif not getattr(args, "sem_gerar", False):
+    else:
+        r = reenviar(cfg, c, agora, cfg_arg)
+        if r is not None:
+            return r
+    if not alvo and not getattr(args, "sem_gerar", False):
         for k in range(int(c["gerar_dias"])):
             d = agora.date() + timedelta(days=k)
             if faltando(cfg, d):
@@ -263,6 +271,70 @@ def rodar(args, cfg: dict) -> int:
     return 0
 
 
+def _proximo_horario(cfg: dict, c: dict, agora: datetime) -> datetime | None:
+    """Próximo horário de post de hoje (pela posição de cada post do dia), ou None."""
+    horarios = [_hora(h) for h in c["horarios"]]
+    hoje = agora.date()
+    vezes = [datetime.combine(hoje, horarios[min(pos, len(horarios) - 1)])
+             for pos, _slot in enumerate(posts_da_marca(cfg, hoje))]
+    return min((t for t in vezes if t > agora), default=None)
+
+
+def reenviar(cfg: dict, c: dict, agora: datetime, cfg_arg: str | None) -> int | None:
+    """Um reenvio (16/12/2026: os 12 Shorts do phyjs apagados do YouTube a pedido e subidos de novo):
+    só sem post da fila vencido, dentro da janela, longe do próximo horário (reenvio_folga_min), com
+    reenvio_intervalo_min desde o último reenvio da rede e dentro de reenvios_por_dia da rede
+    (publicar.fora_da_rede). None = nada a reenviar agora (o piloto segue para gerar)."""
+    pub = cfg["publicacao"]
+    estado = publicar.ler_estado()
+    max_tent = int(pub.get("max_tentativas", 3))
+    fila = publicar.reenvios_pendentes(estado, redes_ativas(cfg), max_tent)
+    if not fila:
+        return None
+    ini, fim = (_hora(h) for h in c["janela"])
+    if not ini <= agora.time() <= fim:
+        return None
+    prox = _proximo_horario(cfg, c, agora)
+    if prox and prox - agora < timedelta(minutes=float(c["reenvio_folga_min"])):
+        log(f"reenvios na fila ({len(fila)}): esperam o post das {prox:%H:%M}")
+        return 0
+    ultimo = ultimo_post(estado)
+    if ultimo and agora.astimezone() < ultimo + timedelta(minutes=float(c["intervalo_min"])):
+        return None
+    escolhido = None
+    for e in fila:
+        rede = e["rede"]
+        vezes = [datetime.fromisoformat(x["publicado_em"]) for x in estado["itens"].values()
+                 if x.get("reenvio") and x.get("rede") == rede and x.get("publicado_em")]
+        if vezes and agora.astimezone() < max(vezes) + timedelta(minutes=float(c["reenvio_intervalo_min"])):
+            continue
+        d = date.fromisoformat(e["data"])
+        slot, pasta = next(((s, p) for s, p in publicar.posts_gerados(d, cfg) if p.name == e["pasta"]),
+                           (None, None))
+        if pasta is None:
+            continue
+        if publicar.fora_da_rede(pasta, rede, pub, estado, reenvio=True):
+            continue
+        escolhido = (d, slot, rede, pasta)
+        break
+    if not escolhido:
+        return None
+    d, slot, rede, pasta = escolhido
+    if not celular_livre():
+        log(f"reenvio de {pasta.name} ({rede}) na fila: o celular está ocupado com outra publicação")
+        return 0
+    if (falta := termico.descanso_restante(cfg)) > 0:
+        log(f"reenvio de {pasta.name} ({rede}) na fila: celular descansando, faltam {falta:.0f} min")
+        return 0
+    log(f"reenvio ({len(fila)} na fila): {pasta.name} → {rede}")
+    r = _eq(["publicar", "--data", d.isoformat(), "--post", slot, "--redes", rede, "--reenvio"], cfg_arg)
+    if r == termico.PAUSA:
+        log("⏸ reenvio em pausa (temperatura/descanso do celular); continua na próxima rodada")
+        return 0
+    log(f"{'✔' if r == 0 else '✖'} reenvio terminou com código {r}")
+    return r
+
+
 def status(cfg: dict) -> int:
     """Resumo do que o piloto vai fazer (sem fazer nada)."""
     c = conf(cfg)
@@ -277,6 +349,11 @@ def status(cfg: dict) -> int:
     alvo = proximo(cfg, agora)
     print(f"próximo na fila: {alvo[0]} post {alvo[2] + 1} ({alvo[1]})" + ("" if alvo[3] else " — ainda não gerado")
           if alvo else "nada vencido na fila agora")
+    fila = publicar.reenvios_pendentes(publicar.ler_estado(), redes_ativas(cfg),
+                                       int(cfg["publicacao"].get("max_tentativas", 3)))
+    if fila:
+        print(f"reenvios na fila: {len(fila)} (" + ", ".join(f"{e['pasta']} → {e['rede']}" for e in fila[:4])
+              + (" …" if len(fila) > 4 else "") + ")")
     print("celular: " + ("livre" if celular_livre() else "ocupado (publicação em andamento)"))
     return 0
 

@@ -37,6 +37,11 @@ JA_FOI = ("publicado", "verificar")  # nunca publica de novo
 # "pulado": a rede tem limite por dia (publicacao.redes.<rede>.max_por_dia) e o vídeo não foi
 # para ela; não conta como publicado, mas também não fica pendente
 RESOLVIDO = (*JA_FOI, "pulado")
+# "reenviar" (16/12/2026): a versão que estava na rede foi apagada a pedido (o YouTube do phyjs tinha 9
+# Shorts parados no limite diário de envios e 3 bloqueados por direitos autorais) e o vídeo sobe de
+# novo. O item leva "reenvio": true e sai da fila normal: o piloto reenvia aos poucos, nas folgas
+# entre os posts do dia, até publicacao.redes.<rede>.reenvios_por_dia por dia (piloto.reenviar).
+ST_REENVIAR = "reenviar"
 
 
 # ───────────────────────────── estado ─────────────────────────────
@@ -128,7 +133,17 @@ def ultima_recusa(estado: dict, rede: str) -> datetime | None:
     return max(recusas)
 
 
-def fora_da_rede(pasta: Path, rede: str, pub: dict, estado: dict) -> tuple[str, bool] | None:
+def publicados_hoje(estado: dict, rede: str, reenvio: bool) -> int:
+    """Quantos saíram hoje nesta rede: só os posts normais, ou só os reenvios."""
+    hoje_iso = date.today().isoformat()
+    return sum(1 for x in estado["itens"].values()
+               if x.get("rede") == rede and x.get("status") == "publicado"
+               and bool(x.get("reenvio")) == reenvio
+               and str(x.get("publicado_em") or "").startswith(hoje_iso))
+
+
+def fora_da_rede(pasta: Path, rede: str, pub: dict, estado: dict,
+                 reenvio: bool = False) -> tuple[str, bool] | None:
     """(motivo, definitivo) para este vídeo não ir para esta rede agora, pelas regras da rede em
     publicacao.redes.<rede>; definitivo = não vai mais (fica "pulado"); senão, só não vai por enquanto.
 
@@ -136,20 +151,24 @@ def fora_da_rede(pasta: Path, rede: str, pub: dict, estado: dict) -> tuple[str, 
       Instagram do phyjs volta só com os vídeos novos, sem a fila dos dias em que ficou fora.
     pausa_apos_recusa_h: H → depois de uma recusa, a rede descansa H horas (o 1º post que sair
       encerra a pausa). 14/12/2026: depois da 1ª recusa da madrugada vieram mais 3 tentativas em 2 h,
-      todas recusadas; o bloqueio só passou de manhã."""
+      todas recusadas; o bloqueio só passou de manhã.
+    reenvios_por_dia: N → reenvios (vídeo apagado a pedido e subido de novo) por dia, fora do
+      max_por_dia dos posts normais; um reenvio que não cabe hoje espera o dia seguinte (nunca "pulado")."""
     conf = (pub.get("redes") or {}).get(rede) or {}
     limite, d = conf.get("atraso_max_dias"), data_do_video(pasta)
-    if limite is not None and d and (date.today() - d).days > int(limite):
+    if not reenvio and limite is not None and d and (date.today() - d).days > int(limite):
         return f"vídeo de {d:%d/%m}: {rede} só recebe vídeos de até {limite} dia(s)", True
+    if reenvio:
+        por_dia = int(conf.get("reenvios_por_dia", 1))
+        ja_hoje = publicados_hoje(estado, rede, reenvio=True)
+        if ja_hoje >= por_dia:
+            return f"reenvios: limite de {por_dia} por dia ({ja_hoje} hoje); continua amanhã", False
     # limite por dia (14/12/2026: Instagram do phyjs com 1 por dia depois do bloqueio de envios): o 1º
     # vídeo do dia vai; os outros não vão para essa rede, nem depois. Só conta o que saiu de verdade:
-    # "verificar" de um envio recusado não ocupa a vaga do dia
-    por_dia = conf.get("max_por_dia")
+    # "verificar" de um envio recusado não ocupa a vaga do dia; reenvios têm a cota deles
+    por_dia = None if reenvio else conf.get("max_por_dia")
     if por_dia:
-        hoje_iso = date.today().isoformat()
-        ja_hoje = sum(1 for x in estado["itens"].values()
-                      if x.get("rede") == rede and x.get("status") == "publicado"
-                      and str(x.get("publicado_em") or "").startswith(hoje_iso))
+        ja_hoje = publicados_hoje(estado, rede, reenvio=False)
         if ja_hoje >= int(por_dia):
             return f"limite de {por_dia} por dia ({ja_hoje} hoje)", True
     horas = conf.get("pausa_apos_recusa_h")
@@ -164,14 +183,26 @@ def fora_da_rede(pasta: Path, rede: str, pub: dict, estado: dict) -> tuple[str, 
 
 def pendente(pasta: Path, redes: list[str], estado: dict, max_tent: int, pub: dict | None = None) -> bool:
     """Ainda falta publicar este vídeo em alguma rede (sem ter esgotado as tentativas)? Com `pub`,
-    uma rede que não recebe este vídeo agora (fora_da_rede) não conta."""
+    uma rede que não recebe este vídeo agora (fora_da_rede) não conta. Reenvio não conta: ele tem
+    a fila dele (reenvios_pendentes)."""
     for rede in redes_do_pacote(pasta, redes):
         e = estado["itens"].get(f"{pasta.name}:{rede}", {})
+        if e.get("reenvio"):
+            continue
         if e.get("status") not in RESOLVIDO and e.get("tentativas", 0) < max_tent:
             if pub and fora_da_rede(pasta, rede, pub, estado):
                 continue
             return True
     return False
+
+
+def reenvios_pendentes(estado: dict, redes: list[str], max_tent: int) -> list[dict]:
+    """Itens com reenvio pedido que ainda não subiram (nem esgotaram as tentativas), do vídeo mais
+    antigo para o mais novo."""
+    itens = [e for k, e in estado["itens"].items()
+             if e.get("reenvio") and "#" not in k and e.get("rede") in redes
+             and e.get("status") in (ST_REENVIAR, "erro") and e.get("tentativas", 0) < max_tent]
+    return sorted(itens, key=lambda e: (e.get("data") or "", e.get("pasta") or ""))
 
 
 def escolher_post(gerados: list[tuple[str, Path]], post: str | None, redes: list[str],
@@ -1162,7 +1193,12 @@ def executar(args, cfg: dict) -> int:
             if not args.ensaio and e.get("status") == "pulado":
                 log(f"{rede}: pulado ({e.get('ultimo_erro')}).")
                 continue
-            fora = None if args.ensaio else fora_da_rede(pasta, rede, pub, estado)
+            reenvio = bool(e.get("reenvio"))
+            if reenvio != bool(getattr(args, "reenvio", False)):
+                log(f"{rede}: " + ("reenvio pedido: sobe pela fila de reenvios (./eq publicar … --reenvio)"
+                                   if reenvio else "não é reenvio; fica para a publicação normal") + "; pulando.")
+                continue
+            fora = None if args.ensaio else fora_da_rede(pasta, rede, pub, estado, reenvio=reenvio)
             if fora:
                 motivo, definitivo = fora
                 if definitivo:

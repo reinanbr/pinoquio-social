@@ -26,7 +26,8 @@ from eqpost.config import carregar, carregar_env  # noqa: E402
 REDES = ("instagram", "tiktok", "x", "kwai", "youtube")
 MARCAS = [("phyjs", RAIZ / "phyjs" / "config.yaml"), ("gpcvsf", RAIZ / "gpcvsf" / "publicar.yaml")] + [
     (m, RAIZ / m / "publicar.yaml") for m in ("invest", "ilumitvale", "cminme")]
-SIMBOLO = {"publicado": "✔", "verificar": "⚠ conferir", "erro": "✖", "pulado": "–"}
+SIMBOLO = {"publicado": "✔", "verificar": "⚠ conferir", "erro": "✖", "pulado": "–", "reenviar": "↻ reenviar",
+           "apagado": "🗑 apagado"}
 
 DATA_HORA = re.compile(r"^(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d) (.*)$")
 SO_HORA = re.compile(r"^(\d\d:\d\d:\d\d) (.*)$")

@@ -4,6 +4,32 @@ O que mudou no Pinóquio Social, do mais novo para o mais velho. Cada entrada di
 aprendeu com os posts, os logs, os bloqueios e os erros, e o que passou a fazer diferente.
 Datas no horário de Brasília.
 
+## 16/12/2026 (madrugada): os 12 Shorts do phyjs que não estavam no ar
+
+### Feito no canal (a pedido)
+- Apagados do canal do phyjs no YouTube os 12 Shorts que não estavam no ar:
+  - 9 parados em "O limite diário de envios foi alcançado" (Método de Euler, Relação de Euler,
+    Paralaxe, Identidade de Euler, Equação da Onda, Céu Azul, Céu da Semana 13–19 dez., Regra dos
+    Trapézios, Juros Compostos);
+  - 3 bloqueados por direitos autorais (Velocidade de Escape, Kepler, Hubble).
+  - Os 10 Shorts que estavam no ar continuam lá. No histórico, as versões apagadas ficam como
+    `<pasta>#antigo:youtube` (status `apagado`).
+
+### Novo
+- **Fila de reenvios** (`publicar.ST_REENVIAR`, `piloto.reenviar`). Um vídeo apagado a pedido
+  para subir de novo fica com status `reenviar` e `reenvio: true`, fora da fila normal:
+  - o piloto reenvia um por vez, nas folgas: sem post do dia vencido, longe do próximo horário
+    (`automacao.reenvio_folga_min`, 45 min) e com `automacao.reenvio_intervalo_min` (120 min)
+    desde o último reenvio da rede;
+  - cada rede tem a sua cota (`publicacao.redes.<rede>.reenvios_por_dia`; o YouTube do phyjs, 4),
+    separada do `max_por_dia` dos posts normais. Assim os vídeos novos não perdem a vaga do dia;
+  - reenvio não respeita `atraso_max_dias` (o vídeo é velho de propósito) e, se não couber hoje,
+    espera o dia seguinte (nunca vira "pulado");
+  - à mão: `./eq publicar --data D --post S --redes youtube --reenvio`;
+  - `./eq piloto --status`, o relatório de logs e o painel mostram os reenvios na fila.
+- Os 12 Shorts voltam em 3 dias. Os 8 com mais de 60 s vão sem a trilha: com ela, o YouTube
+  bloquearia, como bloqueou os 3. Os 4 de até 60 s vão com a trilha.
+
 ## 15/12/2026 (noite): aprender com os posts
 
 ### Novo
