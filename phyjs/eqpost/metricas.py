@@ -28,6 +28,7 @@ from datetime import datetime
 from pathlib import Path
 
 from eqpost.celular import Celular, Falha, log, pausa
+from eqpost.config import RAIZ
 
 REDES_LIDAS = ("youtube", "tiktok", "kwai", "instagram")
 TELAS = 6            # telas de miniaturas lidas por rede (rolando entre elas)
@@ -149,6 +150,16 @@ def ler_rede(cel: Celular, app: dict, pacote: str, rede: str, telas: int = TELAS
         cel.tocar(reels[0])
         # o perfil recarrega logo depois de abrir a aba e volta ao topo (15/12/2026): espera assentar
         pausa(5, 6.5)
+    # 15/12/2026 23:48: o TikTok do gpcvsf, logo depois da troca de conta, ainda não tinha a grade
+    # do perfil e a leitura deu 0 miniaturas. Grade vazia: espera e lê de novo; sem nada, salva a tela
+    for espera in range(3):
+        if _miniaturas(cel, rede):
+            break
+        if espera == 2:
+            log(f"    ⚠ {rede}: o perfil não mostrou nenhuma miniatura "
+                f"(tela salva em {cel.captura(RAIZ / 'saida' / '.celular' / datetime.now().date().isoformat(), f'{rede}_metricas_vazio').with_suffix('.png')})")
+            return []
+        pausa(4, 6)
     lista: list[dict] = []
     for i in range(telas):
         tela = _miniaturas(cel, rede)

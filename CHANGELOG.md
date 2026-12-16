@@ -30,6 +30,12 @@ Datas no horário de Brasília.
 - Os 12 Shorts voltam em 3 dias. Os 8 com mais de 60 s vão sem a trilha: com ela, o YouTube
   bloquearia, como bloqueou os 3. Os 4 de até 60 s vão com a trilha.
 
+### Aprendido e corrigido
+- **Métricas, perfil vazio logo depois da troca de conta.** Na leitura das 23:40 de 15/12, o
+  TikTok do gpcvsf acabou de trocar de conta e ainda não mostrava a grade do perfil: a leitura deu
+  0 vídeos. Agora, com a grade vazia, o robô espera e lê de novo (até 3 vezes). Se continuar
+  vazia, salva a tela. Uma leitura vazia não apaga as leituras anteriores.
+
 ## 15/12/2026 (noite): aprender com os posts
 
 ### Novo
