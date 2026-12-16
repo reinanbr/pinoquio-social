@@ -30,6 +30,10 @@ DIALOGO_PERMISSAO = re.compile(r"permissioncontroller", re.I)
 # Só estas permissões são concedidas automaticamente (o vídeo precisa ser lido da galeria).
 # Todo o resto — principalmente LOCALIZAÇÃO, que entregaria o país real — é negado.
 EDITAVEL = re.compile(r"(EditText|AutoCompleteTextView)$")
+# o app ainda processando o vídeo (16/12/2026 09:13: o Instagram ficou mais de 50 s em "Processando…"
+# depois do "Avançar" e o passo da legenda desistiu): enquanto isso aparece, a espera continua
+PROCESSANDO = re.compile(r"^(Processando|Processing)(…|\.{3})?$", re.I)
+PROCESSANDO_MAX_S = 180
 
 
 def _inicio(s: str) -> str:
@@ -235,12 +239,20 @@ class Celular:
         aparece, fecha avisos. Devolve o elemento, um elemento desabilitado (se só achou assim)
         ou None."""
         fim = time.monotonic() + espera
+        teto, avisou = fim + PROCESSANDO_MAX_S, False
         while True:
             nos = self.nos()
             no = achar(nos, seletores, self.tela)
             if no and no["habilitado"]:
                 return no
             if time.monotonic() > fim:
+                if time.monotonic() < teto and any(PROCESSANDO.search(n["texto"]) for n in nos):
+                    if not avisou:
+                        log("    o app ainda está processando o vídeo: esperando mais")
+                        avisou = True
+                    fim = time.monotonic() + 3
+                    time.sleep(1.5)
+                    continue
                 return no
             if not (no is None and self.fechar_aviso(nos, avisos)):
                 time.sleep(0.8)

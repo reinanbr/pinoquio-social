@@ -142,7 +142,10 @@ publicacao:
     instagram: {conta: "${PHYJS_INSTAGRAM}", ativo: true, max_por_dia: 1, atraso_max_dias: 0, pausa_apos_recusa_h: 24}
     tiktok:    {conta: "${PHYJS_TIKTOK}"}
     x:         {conta: "${PHYJS_X}", nome: "${PHYJS_X_NOME}"}   # nome = como aparece no "Mudar para…"
-    kwai:      {conta: "${PHYJS_KWAI}", nome: "${PHYJS_KWAI_NOME}"}        # Kwai Lite: ID e nome do perfil
+    # 16/12/2026: pausado. A sessão da conta do phyjs no Kwai expirou (15/12 18:46; o app abre a tela
+    # de login ao escolhê-la) e o robô não faz login: cada post gastava 3 tentativas trocando de conta
+    # à toa. Volta com ativo: true depois que o usuário entrar de novo na conta pelo celular
+    kwai:      {conta: "${PHYJS_KWAI}", nome: "${PHYJS_KWAI_NOME}", ativo: false}        # Kwai Lite: ID e nome do perfil
     # 15/12/2026: 9 Shorts pararam em "O limite diário de envios foi alcançado" (a madrugada de
     # 14/12 mandou 7 seguidos): no máximo 4 por dia e, se o YouTube recusar, 24 h de pausa
     # 16/12/2026: os 12 Shorts que não estavam no ar (9 no limite, 3 bloqueados) foram apagados a

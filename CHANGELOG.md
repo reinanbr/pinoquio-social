@@ -31,6 +31,12 @@ Datas no horário de Brasília.
   bloquearia, como bloqueou os 3. Os 4 de até 60 s vão com a trilha.
 
 ### Aprendido e corrigido
+- **Instagram em "Processando…" (16/12, 09:13).** Depois do "Avançar", o Instagram ficou mais de
+  50 s processando o vídeo (0,999… = 1, 29 s). O passo da legenda desistiu e contou erro. Agora,
+  enquanto o app mostra "Processando…", a espera de qualquer passo continua, até 3 min a mais.
+- **Kwai do phyjs pausado** (`ativo: false`). A sessão da conta expirou em 15/12 e o robô não faz
+  login. Cada post gastava 3 tentativas trocando de conta à toa. Volta quando o usuário entrar de
+  novo na conta pelo celular.
 - **Desbloqueio do celular (16/12, 09:01).** O post das 09:00 do phyjs não saiu: "o celular
   continua na tela de bloqueio". O PIN estava certo. O Android registrou a senha às 09:01:31, sem
   nenhuma tentativa errada. Mas o robô conferia uma única vez, 2 s depois de digitar, e o
