@@ -301,7 +301,7 @@ APPS = {
              "opcional": True, "espera": 6},
             {"nome": "abrir descrição", "tocar_icone": "youtube_icone_descricao.png", "area": [0, 0.2, 0.25, 0.9],
              "confere": [CAMPO_TEXTO]},
-            {"nome": "descrição (com o crédito da música)", "escrever": "legenda", "campo": [CAMPO_TEXTO]},
+            {"nome": "descrição", "escrever": "legenda", "campo": [CAMPO_TEXTO]},
             {"nome": "voltar aos detalhes", "voltar": True, "ate": [{"id": r"upload_bottom_button$"}]},
             {"nome": "enviar", "publicar": [{"id": r"upload_bottom_button$"},
                                             botao("enviar shorts", "enviar short", "carregar short",

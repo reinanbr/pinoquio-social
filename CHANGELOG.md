@@ -46,6 +46,9 @@ Datas no horário de Brasília.
   TikTok do gpcvsf acabou de trocar de conta e ainda não mostrava a grade do perfil: a leitura deu
   0 vídeos. Agora, com a grade vazia, o robô espera e lê de novo (até 3 vezes). Se continuar
   vazia, salva a tela. Uma leitura vazia não apaga as leituras anteriores.
+- **Log do YouTube.** O passo se chamava "descrição (com o crédito da música)" até nos envios
+  sem trilha (mais de 60 s), cuja descrição não tem a linha "Música:". Agora se chama só
+  "descrição".
 
 ## 15/12/2026 (noite): aprender com os posts
 
