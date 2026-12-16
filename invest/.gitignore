@@ -9,3 +9,8 @@ publicacoes.json
 *.tmp
 *.lock
 .sem_conteudo.json
+
+# métricas e aprendizado (eqpost)
+metricas.json
+aprendizado.json
+aprendizado.md

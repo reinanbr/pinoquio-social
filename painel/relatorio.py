@@ -171,6 +171,13 @@ def montar(dia: str) -> str:
                 out.append(f"- {h} {TELA.sub('', t).strip()}" + (f" — tela: `{_curto(tela.group(1))}`" if tela else ""))
             out.append("")
 
+        apr = RAIZ / m["nome"] / "aprendizado.md"   # ./eq metricas / ./eq aprender (fora do git)
+        if apr.exists():
+            corpo = apr.read_text(encoding="utf-8").splitlines()
+            out += ["### Aprendizado (" + corpo[0].lstrip("# ").replace("Aprendizado · ", "") + ")", ""]
+            out += [("#" + l) if l.startswith("## ") else l for l in corpo[1:]]
+            out.append("")
+
         marcos = [(h, TELA.sub("", t).strip()) for h, t in m["linhas"] if MARCOS.search(t)]
         if marcos:
             out += ["<details><summary>Linha do tempo</summary>", "", "```"]

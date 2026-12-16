@@ -1,0 +1,85 @@
+# Changelog
+
+O que mudou no Pinóquio Social, do mais novo para o mais velho. Cada entrada diz o que o robô
+aprendeu com os posts, os logs, os bloqueios e os erros, e o que passou a fazer diferente.
+Datas no horário de Brasília.
+
+## 15/12/2026 (noite): aprender com os posts
+
+### Novo
+- **Métricas** (`./eq metricas`, `phyjs/eqpost/metricas.py`). O robô lê no celular as
+  visualizações de cada post no perfil de cada app e grava tudo em `metricas.json`, na pasta da
+  marca:
+  - **YouTube**: aba Shorts do canal. O vídeo é achado pelo título;
+  - **TikTok, Kwai e Instagram** (aba Reels): o vídeo é achado pela ordem dos envios que estão
+    no ar. Rascunhos e fixados são pulados.
+  - O X fica de fora: a lista do perfil não mostra as visualizações.
+- **Aprendizado** (`./eq aprender`, `phyjs/eqpost/aprendizado.py`). Cada leitura vira um índice
+  (visualizações ÷ mediana da rede). A nota de cada característica (horário, tipo, categoria,
+  template, visual, duração, música) é encolhida para 1 quando há poucos vídeos. O resultado vai
+  para `aprendizado.json` (pesos) e `aprendizado.md` (resumo para ler):
+  - os vídeos de maior alcance em cada rede;
+  - o que pesa a favor e contra;
+  - os Shorts que não estão no ar;
+  - os erros mais comuns da semana no `piloto.log`.
+- **Pesos no rodízio**. Com pesos aprendidos, o visual do phyjs e do gpcvsf é sorteado por peso,
+  de 0,5 a 2, sem repetir no mesmo dia. No horário geo do gpcvsf, satélite e bacia deixam de
+  alternar dia sim, dia não. Nenhuma opção sai do rodízio. Sem dados, tudo segue como antes, e
+  `estilos.aprender: false` desliga os pesos no phyjs.
+- **Timer `pinoquio-metricas`** (23:40, depois da janela de publicação): lê as métricas das duas
+  marcas e refaz o aprendizado.
+- **Relatório de logs do dia** (`painel/relatorio.py` → `relatorios/AAAA-MM-DD.md`, timer
+  `pinoquio-relatorio` a cada 30 min, link no painel). Traz um resumo por marca, a tabela
+  vídeo × rede, os pendentes, cada erro com a tela salva e a linha do tempo.
+
+### Aprendido e corrigido
+- **YouTube, bloqueio por direitos autorais.** O YouTube bloqueia ("Bloqueado · Direitos
+  autorais") Short com mais de 60 s que tenha música protegida. Aconteceu com o Hubble (76 s), o
+  Kepler e a Velocidade de Escape, todos com a trilha do Zimmer. Agora, acima de 60 s, o YouTube
+  recebe a versão sem a trilha (`video_sem_trilha.mp4`), e a linha "Música: …" sai da descrição
+  (`sem_trilha_acima_s`).
+- **YouTube, "O limite diário de envios foi alcançado".** Nove Shorts do phyjs marcados
+  "publicado" nunca saíram: a madrugada de 14/12 mandou 7 seguidos, e o limite derrubou os
+  outros dois do dia. Agora:
+  - depois de cada envio, o robô procura o Short no canal; se ele não saiu ou foi bloqueado, o
+    envio vira "verificar" com o motivo;
+  - os antigos foram corrigidos no histórico pela leitura das métricas;
+  - o YouTube das duas marcas passou a ter `max_por_dia: 4` e `pausa_apos_recusa_h: 24`.
+- **Kwai, sessão expirada.** A sessão do PhyJs.org caiu, e escolher a conta abria "Bem-vindo ao
+  Kwai · Faça login". O robô agora reconhece a tela de login, volta para a conta que estava ativa
+  e avisa; ele não faz login. Uma troca que não pega ganha uma segunda tentativa.
+- **Kwai, menu ⋮.** Com o menu aberto, "fechar um aviso" fechava o menu junto. Os passos dentro
+  do menu agora não fecham nada (`sem_avisos`).
+- **Toque e janelas flutuantes.** O toque desvia da bolinha flutuante "ganhe moedas" do Kwai.
+- **Instagram, conferência do reel:**
+  - se a fileira de miniaturas sai da tela, o robô rola o perfil antes de desistir;
+  - o log guarda o motivo de cada miniatura tentada (antes, uma tentativa vazia apagava o
+    motivo real).
+- **Instagram, grade de reels.** O deslize "humano" lento, começando em cima de uma miniatura,
+  não rola a grade. A leitura de métricas usa um deslize curto e rápido e espera o perfil
+  recarregar.
+
+### Na operação (fora do código)
+- Foto e bio do Instagram copiadas para TikTok, X, Kwai e YouTube do phyjs e do gpcvsf, menos o
+  Kwai do phyjs, que tem a sessão expirada.
+- No X, o emoji ♾️ não é aceito na bio; foi trocado por ∞.
+
+## 15/12/2026 (manhã)
+- `16152ed` Kwai: nenhum aviso é fechado com o menu ⋮ aberto na troca de conta.
+- `67c4645` Instagram: sem miniatura de reel na tela, rola o perfil antes de desistir e guarda a
+  tela.
+- `ca691ab` Relatório de logs do dia, sessão expirada no Kwai e conferência do reel com o motivo
+  certo.
+- `c7cc4a8` Relatório de turno de 15/12.
+
+## 14/12/2026
+- `baaa225` **Pinóquio Social**: as cinco marcas (phyjs, gpcvsf, invest, ilumitvale, cminme) num
+  só projeto aberto (GPL-3.0). Dados pessoais só no `.env`.
+- `2e081c5` Imagem de pré-visualização do link (og:image).
+- `bf9b946` Legenda do Kwai à prova de tela atrasada; a barra de progresso decide se o reel está
+  "cortado"; pilotos rodando pela pasta nova.
+- `8175632` Painel ao vivo: a linha do tempo do dia, marca por marca e rede por rede.
+- `33e4d04` Painel com chave secreta e túnel para ver de fora de casa.
+- `afd8fc5` gpcvsf: o piloto respeita as regras por rede do publicador; o Instagram pausa 24 h
+  depois de uma recusa.
+- `123399b` Instagram: o toque no reel vai só na parte visível acima da barra do app.

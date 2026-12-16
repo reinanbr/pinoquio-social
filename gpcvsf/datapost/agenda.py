@@ -57,9 +57,34 @@ GW = ["heaviest", "nearest", "loudest", "farthest", "energetic", "latest"]
 ROTACAO = ["jornal", "lousa", "caderno", "planta", "cafe"]
 
 
+def _pesos(campo: str) -> dict:
+    """Pesos aprendidos (aprendizado.json do gpcvsf, feito por ./eq metricas / ./eq aprender);
+    {} se ainda não há ou se o eqpost não está ao lado (../phyjs)."""
+    try:
+        import sys
+        phyjs = Path(__file__).resolve().parents[2] / "phyjs"
+        if str(phyjs) not in sys.path:
+            sys.path.insert(0, str(phyjs))
+        from eqpost import aprendizado
+        return aprendizado.pesos(Path(__file__).resolve().parents[1], campo)
+    except Exception:
+        return {}
+
+
+def _sortear(opcoes: list, pesos: dict, semente: str, evitar=frozenset()):
+    from eqpost import aprendizado
+    return aprendizado.sortear(opcoes, pesos, semente, set(evitar))
+
+
 def tema_do_post(d: date, ordem: int, padrao: str = "midnight") -> str:
     if not ROTACAO:
         return padrao
+    # 15/12/2026 (aprendizado): com pesos aprendidos, o visual é sorteado por peso (0,5 a 2), sem
+    # repetir no mesmo dia; sem eles, o rodízio fixo de antes
+    pesos = _pesos("visual")
+    if pesos:
+        usados = {tema_do_post(d, o, padrao) for o in range(1, ordem)}
+        return _sortear(ROTACAO, pesos, f"visual-{d.isoformat()}-{ordem}", usados)
     return ROTACAO[(d.toordinal() * 3 + ordem - 1) % len(ROTACAO)]
 
 
@@ -109,7 +134,16 @@ def _clima(n: int) -> list[tuple[str, dict]]:
 
 def _geo(n: int) -> list[tuple[str, dict]]:
     j = n // 2
-    if n % 2 == 0:
+    # 15/12/2026 (aprendizado): satélite e bacia deixam de alternar dia sim, dia não quando há pesos
+    # aprendidos para os dois: o template do dia é sorteado por peso (nenhum dos dois some)
+    pesos = _pesos("template")
+    if "satellite-view" in pesos and "river-basin" in pesos:
+        sat = _sortear(["satellite-view", "river-basin"], pesos, f"geo-{n}") == "satellite-view"
+        if sat and n % 2:
+            j = n // 2 + len(GEO_SAT) // 2   # outro lugar que o de ontem
+    else:
+        sat = n % 2 == 0
+    if sat:
         return [("satellite-view", {"spot": s, "mode": m}) for s, m in _ciclo(GEO_SAT, j)]
     return [("river-basin", {"river": r}) for r in _ciclo(RIOS, j)] + \
            [("satellite-view", {"spot": s, "mode": m}) for s, m in _ciclo(GEO_SAT, j, 1)]

@@ -515,6 +515,24 @@ def cmd_vpn(args, cfg) -> int:
     return 0
 
 
+def cmd_metricas(args, cfg) -> int:
+    from eqpost.metricas import executar
+
+    return executar(args, cfg)
+
+
+def cmd_aprender(args, cfg) -> int:
+    from eqpost import aprendizado
+    from eqpost.config import resolver
+    from eqpost import publicar
+
+    pub = cfg["publicacao"]
+    arq_estado = resolver(pub["estado"]) if pub.get("estado") else publicar.ARQ_ESTADO
+    pacotes = resolver(pub.get("pacotes") or pub.get("pasta") or cfg["saida"]["pasta"])
+    print(aprendizado.atualizar(cfg, arq_estado, pacotes, mostrar=True))
+    return 0
+
+
 def cmd_publicar(args, cfg) -> int:
     from eqpost.publicar import executar
 
@@ -598,6 +616,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--sem-verificar", action="store_true",
                    help="não passa o vídeo pelo verificador (incompleto / conteúdo cortado) antes de subir")
     p.set_defaults(func=cmd_publicar)
+
+    p = sub.add_parser("metricas", help="lê no celular as visualizações de cada post (YouTube, TikTok, Kwai, Instagram)")
+    p.add_argument("--redes", nargs="+", choices=["youtube", "tiktok", "kwai", "instagram"])
+    p.set_defaults(func=cmd_metricas)
+
+    sub.add_parser("aprender", help="refaz o aprendizado (o que mais rendeu) a partir das métricas já lidas"
+                   ).set_defaults(func=cmd_aprender)
 
     p = sub.add_parser("verificar", help="confere vídeos: incompletos ou com conteúdo onde o celular corta")
     p.add_argument("pastas", nargs="*", help="pastas de pacotes (padrão: os posts gerados de --data)")

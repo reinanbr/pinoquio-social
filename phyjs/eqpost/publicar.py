@@ -205,12 +205,17 @@ def caber(legenda: str, limite: int) -> str:
     return _montar(blocos, tags, limite - 2)
 
 
-def textos_da_rede(pasta: Path, rede: str) -> dict:
+def textos_da_rede(pasta: Path, rede: str, sem_musica: bool = False) -> dict:
     legendas = json.loads((pasta / "legendas.json").read_text(encoding="utf-8"))
     valor = legendas[rede]
     if isinstance(valor, dict):  # YouTube: título + descrição
-        return {"legenda": valor["descricao"], "titulo": valor["titulo"]}
-    return {"legenda": valor, "titulo": valor.strip().splitlines()[0][:100]}
+        textos = {"legenda": valor["descricao"], "titulo": valor["titulo"]}
+    else:
+        textos = {"legenda": valor, "titulo": valor.strip().splitlines()[0][:100]}
+    if sem_musica:   # vídeo silencioso: sem o crédito "Música: …" (o parágrafo some inteiro)
+        blocos = [b for b in textos["legenda"].split("\n\n") if not re.match(r"\s*(Música|Trilha)\s*:", b)]
+        textos["legenda"] = "\n\n".join(blocos)
+    return textos
 
 
 # ───────────────────────────── passos ─────────────────────────────
@@ -740,6 +745,17 @@ def publicar_rede(cel: Celular, rede: str, app: dict, pacote: str, tela, pasta: 
         local, nome = pasta / "video.mp4", pasta.name
         if trilha and app.get("som") and (pasta / "video_sem_trilha.mp4").exists():
             local, nome = pasta / "video_sem_trilha.mp4", f"{pasta.name}_sem_trilha"
+        # 15/12/2026: o YouTube bloqueou ("Bloqueado · Direitos autorais: não é permitido usar conteúdo
+        # protegido por direitos autorais em Shorts com mais de 60 segundos") o Hubble (76 s), o Kepler e
+        # a Velocidade de Escape, todos com a trilha do Zimmer. Acima do limite da rede, sobe a versão
+        # silenciosa (video_sem_trilha.mp4) e a legenda perde a linha "Música: …".
+        limite_trilha = (pub.get("redes", {}).get(rede) or {}).get("sem_trilha_acima_s", app.get("sem_trilha_acima_s"))
+        sem_musica = False
+        if (limite_trilha and local.name == "video.mp4" and (pasta / "video_sem_trilha.mp4").exists()
+                and _duracao(local) > float(limite_trilha)):
+            local, nome, sem_musica = pasta / "video_sem_trilha.mp4", f"{pasta.name}_sem_trilha", True
+            log(f"    vídeo de {_duracao(local):.0f} s, acima de {float(limite_trilha):.0f} s com música protegida "
+                f"nesta rede: vai a versão sem a trilha")
         # nome único por render (13/12/2026: o Wien refeito foi por cima do arquivo antigo de mesmo
         # nome e saiu no Instagram com ~16 s de 57): nada no celular reaproveita dados da versão velha
         st = local.stat()
@@ -771,7 +787,7 @@ def publicar_rede(cel: Celular, rede: str, app: dict, pacote: str, tela, pasta: 
         random.Random(f"reserva-{pasta.name}").shuffle(conhecidas)
         if trilha:
             conhecidas.sort(key=lambda t: _norm(t["autor"]) != _norm(trilha["autor"]))
-        textos = {**textos_da_rede(pasta, rede), "trilha": trilha, "rede": rede, "trilhas_reserva": conhecidas,
+        textos = {**textos_da_rede(pasta, rede, sem_musica), "trilha": trilha, "rede": rede, "trilhas_reserva": conhecidas,
                   "trilha_obrigatoria": pub.get("trilha_obrigatoria", True)}
         if app.get("max_legenda") and len(textos["legenda"]) > app["max_legenda"] - 2:
             textos["legenda"] = caber(textos["legenda"], app["max_legenda"])
@@ -851,6 +867,19 @@ def publicar_rede(cel: Celular, rede: str, app: dict, pacote: str, tela, pasta: 
         if not ensaio:
             etapa = "assistir ao post publicado"
             ruim = assistir_publicado(cel, app, pacote, local, capturas, rede)
+            if ruim:
+                return ruim
+        # 15/12/2026: 9 Shorts do phyjs marcados "publicado" nunca saíram ("O limite diário de envios
+        # foi alcançado") e 3 foram bloqueados por direitos autorais. Agora o robô procura o Short na
+        # aba Shorts do canal logo depois de enviar. O post já saiu do celular: erro aqui não vira "erro".
+        if not ensaio and rede == "youtube" and app.get("conferir_canal", True):
+            etapa = "conferir o Short no canal"
+            try:
+                from eqpost import metricas
+                ruim = metricas.conferir_youtube_enviado(cel, app, pacote, pasta)
+            except Exception as e:
+                log(f"    ⚠ youtube: não deu para conferir no canal ({str(e)[:120]})")
+                ruim = None
             if ruim:
                 return ruim
         return "publicado", ""

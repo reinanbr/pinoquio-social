@@ -269,6 +269,9 @@ APPS = {
         # Defina antes o público padrão do canal ("não é conteúdo para crianças") no YouTube
         # Studio → Configurações → Padrões de upload; sem isso o app pergunta a cada envio.
         "pacotes": ["com.google.android.youtube"],
+        # Short acima disto com música protegida é bloqueado por direitos autorais (15/12/2026):
+        # sobe a versão sem a trilha. Mude em config.yaml → publicacao.redes.youtube.sem_trilha_acima_s
+        "sem_trilha_acima_s": 60,
         "aquecimento": [0, 0],  # rolar o feed esconde as barras (menu lateral / aba Você)
         "compartilhar": {"preferir": ["UploadActivity"], "evitar": []},
         "conta": {

@@ -15,3 +15,8 @@ saida/
 # lista de quem autorizou a divulgação (dado pessoal: fica só na máquina)
 contas_autorizadas.txt
 contas_maiores.txt
+
+# métricas e aprendizado (eqpost)
+metricas.json
+aprendizado.json
+aprendizado.md

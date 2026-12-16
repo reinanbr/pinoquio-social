@@ -16,3 +16,8 @@ publicacoes.json
 # áudio com direitos autorais (fica só na máquina)
 music/*
 !music/rodizio.json
+
+# o que o robô lê e aprende das visualizações (eqpost/metricas.py, eqpost/aprendizado.py)
+metricas.json
+aprendizado.json
+aprendizado.md

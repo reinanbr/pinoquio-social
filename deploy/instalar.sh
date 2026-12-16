@@ -3,6 +3,7 @@
 #   phyjs  → eqpost (gera às 04:00) + eqpost-piloto (publica) + eqpost-termico (temperatura)
 #   gpcvsf → datapost-piloto
 #   todas  → pinoquio-relatorio (relatório de logs do dia em relatorios/, a cada 30 min)
+#            pinoquio-metricas (23:40: visualizações lidas no celular → aprendizado)
 #   toda pasta da raiz com um publicar.yaml que tenha o bloco "marca:" (invest, ilumitvale, cminme…)
 #            → uma instância do modelo eqpost-marca@<pasta>
 # Os arquivos de deploy/ trazem @RAIZ@ no lugar do caminho: aqui ele vira a pasta onde o projeto está.
@@ -15,13 +16,14 @@ mkdir -p "$DEST"
 
 for u in eqpost.service eqpost.timer eqpost-piloto.service eqpost-piloto.timer eqpost-termico.service \
          eqpost-marca@.service eqpost-marca@.timer datapost-piloto.service datapost-piloto.timer \
-         pinoquio-relatorio.service pinoquio-relatorio.timer; do
+         pinoquio-relatorio.service pinoquio-relatorio.timer \
+         pinoquio-metricas.service pinoquio-metricas.timer; do
   sed "s|@RAIZ@|$RAIZ|g" "$RAIZ/deploy/$u" > "$DEST/$u"
 done
 mkdir -p "$RAIZ/phyjs/saida" "$RAIZ/gpcvsf/saida"
 systemctl --user daemon-reload
 systemctl --user enable --now eqpost.timer eqpost-piloto.timer datapost-piloto.timer eqpost-termico.service \
-  pinoquio-relatorio.timer
+  pinoquio-relatorio.timer pinoquio-metricas.timer
 
 for cfg in "$RAIZ"/*/publicar.yaml; do
   pasta="$(basename "$(dirname "$cfg")")"

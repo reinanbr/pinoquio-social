@@ -143,7 +143,9 @@ publicacao:
     tiktok:    {conta: "${PHYJS_TIKTOK}"}
     x:         {conta: "${PHYJS_X}", nome: "${PHYJS_X_NOME}"}   # nome = como aparece no "Mudar para…"
     kwai:      {conta: "${PHYJS_KWAI}", nome: "${PHYJS_KWAI_NOME}"}        # Kwai Lite: ID e nome do perfil
-    youtube:   {conta: "${PHYJS_YOUTUBE}"}                           # nome do canal
+    # 15/12/2026: 9 Shorts pararam em "O limite diário de envios foi alcançado" (a madrugada de
+    # 14/12 mandou 7 seguidos): no máximo 4 por dia e, se o YouTube recusar, 24 h de pausa
+    youtube:   {conta: "${PHYJS_YOUTUBE}", max_por_dia: 4, pausa_apos_recusa_h: 24}  # nome do canal
   vpn:
     exigir: true                   # não publica se a VPN estiver desligada ou não cobrir os apps
     paises_bloqueados: []          # nem se a internet sair por um destes países (BR liberado em

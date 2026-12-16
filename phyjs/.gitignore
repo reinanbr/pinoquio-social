@@ -28,3 +28,8 @@ assets/musica/*
 .termico.json
 .termico.lock
 .termico.tmp
+
+# o que o robô lê e aprende das visualizações (eqpost/metricas.py, eqpost/aprendizado.py)
+metricas.json
+aprendizado.json
+aprendizado.md

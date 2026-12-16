@@ -111,7 +111,15 @@ python3 painel/servidor.py                                  # painel ao vivo: ht
 ./phyjs/eq --config invest/publicar.yaml piloto --status    # marcas do modelo eqpost-marca@
 tail -f phyjs/saida/piloto.log                              # o que o piloto fez
 python3 painel/relatorio.py [--data AAAA-MM-DD]             # relatório de logs do dia
+./phyjs/eq metricas                                         # visualizações lidas no celular → aprendizado
+./phyjs/eq aprender                                         # refaz o aprendizado com o que já foi lido
 ```
+
+**Aprender com os posts.** `./eq metricas` lê no celular as visualizações de cada post
+(YouTube, TikTok, Kwai e Instagram) e o `aprendizado` mostra o que rende mais em cada conta:
+visual, template, horário, duração e música. Os pesos aprendidos entram no rodízio de visuais e
+na escolha do template, sem tirar nenhuma opção. O timer `pinoquio-metricas` faz isso todo dia às
+23:40. O que mudou e por quê fica no [CHANGELOG](CHANGELOG.md).
 
 O **relatório de logs** (`relatorios/AAAA-MM-DD.md`, fora do git) junta o histórico e o
 `piloto.log` de todas as marcas: um resumo por marca, a tabela vídeo × rede com a hora de cada

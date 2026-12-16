@@ -1,0 +1,9 @@
+[Unit]
+Description=Pinóquio Social: métricas e aprendizado uma vez por dia, às 23:40
+
+[Timer]
+OnCalendar=*-*-* 23:40:00
+Persistent=false
+
+[Install]
+WantedBy=timers.target

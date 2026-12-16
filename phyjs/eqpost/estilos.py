@@ -97,6 +97,17 @@ def escolher(cfg: dict, data: date, posicao: int, item=None) -> str | None:
         return None
     nomes = ativos(cfg)
     i = data.toordinal() * POSTS_POR_DIA_MAX + posicao
+    # 15/12/2026 (aprendizado): com visualizações lidas (./eq metricas), o visual é sorteado com o
+    # peso aprendido (0,5 a 2; visual sem dados vale 1), sem repetir um visual já usado no dia.
+    # Sem aprendizado.json, segue o rodízio fixo de antes.
+    pesos = _pesos_visuais(cfg)
+    if pesos:
+        from eqpost import aprendizado
+        cand = nomes
+        if item is not None and so_escuro(item):
+            cand = [n for n in nomes if not definicao(cfg, n).get("claro")] or ["noturno"]
+        usados = {escolher(cfg, data, p) for p in range(posicao)}
+        return aprendizado.sortear(cand, pesos, f"visual-{data.isoformat()}-{posicao}", usados)
     if item is not None and so_escuro(item):  # o próximo escuro da sequência (não repete o vizinho)
         for k in range(len(nomes)):
             nome = nomes[(i + k) % len(nomes)]
@@ -104,6 +115,16 @@ def escolher(cfg: dict, data: date, posicao: int, item=None) -> str | None:
                 return nome
         return "noturno"
     return nomes[i % len(nomes)]
+
+
+def _pesos_visuais(cfg: dict) -> dict:
+    if (cfg.get("estilos") or {}).get("aprender") is False:   # estilos.aprender: false desliga
+        return {}
+    from eqpost import aprendizado
+    from eqpost.config import RAIZ, resolver
+    estado = (cfg.get("publicacao") or {}).get("estado")
+    pasta = resolver(estado).parent if estado else RAIZ
+    return aprendizado.pesos(pasta, "visual")
 
 
 def aplicar(cfg: dict, nome: str | None) -> dict:

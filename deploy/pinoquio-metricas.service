@@ -1,0 +1,12 @@
+[Unit]
+Description=Pinóquio Social: lê as visualizações no celular e refaz o aprendizado (phyjs e gpcvsf)
+
+[Service]
+Type=oneshot
+WorkingDirectory=@RAIZ@/phyjs
+# depois da janela de publicação (07:30–23:30): o celular está livre. Se uma publicação estiver
+# rodando, o ./eq metricas desiste ("celular ocupado") e tenta no dia seguinte.
+ExecStart=@RAIZ@/phyjs/eq metricas
+ExecStart=@RAIZ@/phyjs/eq --config @RAIZ@/gpcvsf/publicar.yaml metricas
+TimeoutStartSec=45min
+Nice=10
