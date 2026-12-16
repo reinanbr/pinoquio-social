@@ -699,7 +699,13 @@ class Celular:
             self.shell(["input", "text", pin])
             time.sleep(0.4)
             self.shell(["input", "keyevent", "KEYCODE_ENTER"])
-            time.sleep(2.0)
+            # 16/12/2026 09:01: o PIN certo desbloqueou (o Android registrou a senha às 09:01:31, sem
+            # nenhuma tentativa errada), mas a checagem única 2 s depois ainda viu a tela de bloqueio
+            # e o post não saiu. Espera o desbloqueio terminar, até 10 s
+            fim = time.time() + 10
+            time.sleep(1.5)
+            while self.bloqueado() and time.time() < fim:
+                time.sleep(0.8)
             self._pin_ok = not self.bloqueado()
         if self.bloqueado():
             raise SemCelular("o celular continua na tela de bloqueio. Desbloqueie e rode de novo "

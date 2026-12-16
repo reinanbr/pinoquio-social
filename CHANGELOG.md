@@ -31,6 +31,11 @@ Datas no horário de Brasília.
   bloquearia, como bloqueou os 3. Os 4 de até 60 s vão com a trilha.
 
 ### Aprendido e corrigido
+- **Desbloqueio do celular (16/12, 09:01).** O post das 09:00 do phyjs não saiu: "o celular
+  continua na tela de bloqueio". O PIN estava certo. O Android registrou a senha às 09:01:31, sem
+  nenhuma tentativa errada. Mas o robô conferia uma única vez, 2 s depois de digitar, e o
+  desbloqueio ainda não tinha terminado (no teste, levou ~3 s). Agora ele espera até 10 s. O PIN
+  continua sendo digitado só uma vez por rodada.
 - **Métricas, perfil vazio logo depois da troca de conta.** Na leitura das 23:40 de 15/12, o
   TikTok do gpcvsf acabou de trocar de conta e ainda não mostrava a grade do perfil: a leitura deu
   0 vídeos. Agora, com a grade vazia, o robô espera e lê de novo (até 3 vezes). Se continuar
