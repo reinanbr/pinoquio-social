@@ -155,6 +155,8 @@ publicacao:
     exigir: true                   # não publica se a VPN estiver desligada ou não cobrir os apps
     paises_bloqueados: []          # nem se a internet sair por um destes países (BR liberado em
                                    # 08/12/2026: conteúdo em pt-BR; antes era [BR])
+    pais_local: BR                 # país do próprio celular: sair por ele com a VPN "ligada" = sem
+                                   # túnel (16/12/2026); o robô reconecta pelo app, no mesmo servidor
   # Trilha escolhida DENTRO do app, na biblioteca de sons licenciada dele (TikTok por enquanto):
   # a MESMA faixa embutida no vídeo (legendas.json → trilha); a lista abaixo só serve para vídeos
   # sem trilha embutida (sorteio pelo nome da pasta) e para dar uma "busca" especial a uma faixa.

@@ -4,7 +4,8 @@ Cada chamada publica UM post: o de --post, ou o próximo post do dia (na ordem d
 que ainda não saiu em todas as redes. Com 3 posts por dia, rode 3 vezes (manhã, tarde, noite).
 
 Antes de tudo confere a rede do celular: VPN ligada, cobrindo os apps, e internet saindo por um
-país fora de publicacao.vpn.paises_bloqueados. Depois, para cada rede de publicacao.redes:
+país fora de publicacao.vpn.paises_bloqueados e diferente de publicacao.vpn.pais_local (saída pelo
+país do celular = VPN sem túnel: reconecta pelo app). Depois, para cada rede de publicacao.redes:
   1. abre o app, confere a conta ativa e troca para a conta configurada se precisar
      (nunca publica sem confirmar a conta);
   2. copia o vídeo para a galeria do celular e abre-o no app pelo "Compartilhar";
@@ -960,7 +961,18 @@ def checar_rede(cel: Celular, pub: dict, pacotes: dict) -> tuple[list[str], dict
     elif pais["codigo"].upper() in bloqueados:
         problemas.append(f"a internet do celular está saindo por {pais['pais']} ({pais['ip']}), "
                          "país bloqueado em publicacao.vpn.paises_bloqueados")
+    if sem_tunel(pub, vpn, pais):
+        problemas.append(f"a VPN aparece ligada, mas a internet sai por {pais['pais']}, o país do próprio "
+                         "celular (publicacao.vpn.pais_local): o túnel não está passando o tráfego")
     return problemas, vpn, pais
+
+
+def sem_tunel(pub: dict, vpn: dict, pais: dict | None) -> bool:
+    """O Android diz "VPN ativa", mas a internet sai pelo país do próprio celular
+    (publicacao.vpn.pais_local). Foi assim em 14/12/2026 (o app mostrava "Tap to Connect") e em
+    16/12/2026 18:31, quando 3 posts saíram pelo Brasil com a saída escolhida nos EUA."""
+    local = str(pub["vpn"].get("pais_local") or "").upper()
+    return bool(local and pais and vpn.get("ativa") and str(pais.get("codigo", "")).upper() == local)
 
 
 def _ler_pin() -> str | None:
@@ -1132,12 +1144,18 @@ def executar(args, cfg: dict) -> int:
                 log(f"{rede}: {e}; pulando.")
         exigir = pub["vpn"].get("exigir", True) and not args.ignorar_vpn
         problemas, vpn, pais = checar_rede(cel, pub, {r: a[1] for r, a in apps.items()})
-        # VPN desligada: liga pelo app (eEagle VPN, caminho gravado com o usuário em 14/12/2026)
-        if not vpn["ativa"] and pub["vpn"].get("religar", True) and not args.ignorar_vpn:
+        # VPN desligada: liga pelo app (eEagle VPN, caminho gravado com o usuário em 14/12/2026).
+        # "Ligada" sem túnel (saída pelo país do celular): reconecta no mesmo servidor do app.
+        religar = pub["vpn"].get("religar", True) and not args.ignorar_vpn
+        if religar and (not vpn["ativa"] or sem_tunel(pub, vpn, pais)):
             from eqpost import vpn_app
-            log("a VPN está desligada: ligando pelo app")
+            if vpn["ativa"]:
+                log(f"a VPN aparece ligada, mas a internet sai por {pais['pais']} (sem túnel): "
+                    "reconectando pelo app, no mesmo servidor")
+            else:
+                log("a VPN está desligada: ligando pelo app")
             try:
-                vpn_app.ligar(cel)
+                vpn_app.reconectar(cel) if vpn["ativa"] else vpn_app.ligar(cel)
             except Falha as e:
                 log(f"✖ não deu para ligar a VPN: {e}")
             problemas, vpn, pais = checar_rede(cel, pub, {r: a[1] for r, a in apps.items()})

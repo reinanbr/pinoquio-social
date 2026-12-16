@@ -44,6 +44,8 @@ publicacao:
   vpn:
     exigir: true                   # mesmo regime do phyjs
     paises_bloqueados: []          # conteúdo em pt-BR: saída pelo Brasil liberada
+    pais_local: BR                 # país do próprio celular: sair por ele com a VPN "ligada" = sem
+                                   # túnel (16/12/2026); o robô reconecta pelo app, no mesmo servidor
   trilhas: []                      # TikTok recebe o vídeo com a trilha embutida (music/)
   pausa_entre_apps: [20, 60]
   aquecimento: [3, 11]            # deslizes no feed antes de publicar, com a rolagem gravada do usuário (como no phyjs, 14/12/2026)

@@ -4,6 +4,33 @@ O que mudou no Pinóquio Social, do mais novo para o mais velho. Cada entrada di
 aprendeu com os posts, os logs, os bloqueios e os erros, e o que passou a fazer diferente.
 Datas no horário de Brasília.
 
+## 16/12/2026 (noite): VPN "ligada" sem túnel
+
+### O que aconteceu
+- Entre 16:13 e 18:31 a VPN caiu. O app eEagle VPN voltou a "Tap to Connect", mas o Android
+  continuou dizendo "VPN ativa". A checagem do robô só olhava o Android e o país de saída, e o
+  Brasil está liberado desde 08/12. Por isso 3 posts saíram pela internet de casa, não pela saída
+  escolhida (Estados Unidos, Seattle): phyjs às 18:31 e às 19:10, gpcvsf às 20:07. O log do
+  Android só guarda as últimas horas e não mostra por que o app caiu.
+- Ao investigar, achei dois defeitos do próprio robô:
+  - **Ler o app derrubava a VPN.** O robô abre qualquer app com "force-stop" antes, para não cair
+    numa tela pela metade. No app da VPN, isso mata o serviço do túnel: até o `./eq vpn status`
+    desconectava.
+  - **"Ligada" cedo demais.** Ao conectar, qualquer texto diferente de "Tap to Connect" contava
+    como ligada, até o "Securing your connection…". O robô saía do app antes do fim, e a
+    conexão não ficava.
+
+### Corrigido
+- O app da VPN é aberto sem "force-stop" (`abrir_app(..., parar=False)`). "Ligada" só vale com
+  "Tap to Disconnect" na tela, e o país de saída é consultado 3 s depois.
+- Novo `publicacao.vpn.pais_local` (BR no phyjs e no gpcvsf). Se a VPN aparece ligada mas a
+  internet sai pelo país do próprio celular, o robô sabe que não há túnel. Antes de publicar, ele
+  reconecta pelo app, sempre no servidor escolhido nele (`vpn_app.reconectar`). Se continuar sem
+  túnel, não publica (`exigir: true`) e tenta de novo na próxima rodada.
+- Testado no celular. O robô derrubou a VPN de propósito (o mesmo estado das 18:31), percebeu,
+  reconectou em Seattle em 18 s, e a saída continuou pelos EUA 30 s depois. Dois
+  `./eq vpn status` seguidos não derrubam mais a conexão.
+
 ## 16/12/2026 (madrugada): os 12 Shorts do phyjs que não estavam no ar
 
 ### Feito no canal (a pedido)

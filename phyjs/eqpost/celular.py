@@ -837,17 +837,19 @@ class Celular:
         linhas = [l.strip() for l in saida.splitlines() if l.strip().startswith(f"{pacote}/")]
         return linhas[-1] if linhas else None
 
-    def abrir_app(self, pacote: str) -> None:
+    def abrir_app(self, pacote: str, parar: bool = True) -> None:
         """Abre o app do zero (fecha antes, para não cair em tela ou rascunho pela metade), como o
-        ícone da tela inicial: a partida padrão do uiautomator2 levava o Kwai à câmera."""
-        self.shell(["am", "force-stop", pacote])
-        time.sleep(0.5)
+        ícone da tela inicial: a partida padrão do uiautomator2 levava o Kwai à câmera.
+        parar=False só traz o app para a frente: o "force-stop" no app da VPN derruba a conexão."""
+        if parar:
+            self.shell(["am", "force-stop", pacote])
+            time.sleep(0.5)
         atividade = self.atividade_inicial(pacote)
         if atividade:
             self.shell(["am", "start", "-W", "-a", "android.intent.action.MAIN",
                         "-c", "android.intent.category.LAUNCHER", "-n", atividade])
         else:
-            self.d.app_start(pacote, stop=True)
+            self.d.app_start(pacote, stop=parar)
         self._esperar_app(pacote, 25)
         time.sleep(3)
 

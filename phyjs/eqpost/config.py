@@ -75,7 +75,7 @@ PADRAO: dict = {
     "plataformas": {},
     "publicacao": {
         "serial": None, "redes": {},
-        "vpn": {"exigir": True, "paises_bloqueados": ["BR"]},
+        "vpn": {"exigir": True, "paises_bloqueados": ["BR"], "pais_local": None},
         "pausa_entre_apps": [20, 60], "aquecimento": [2, 4], "espera_envio": 60, "max_tentativas": 3,
         "pasta_no_celular": "/storage/emulated/0/Movies/phyjs",
     },

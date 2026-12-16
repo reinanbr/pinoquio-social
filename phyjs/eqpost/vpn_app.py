@@ -10,6 +10,10 @@ O primeiro uso do app pede a permissão de VPN do Android (com.android.vpndialog
 Atenção: o "Transports: VPN" do Android pode continuar aparecendo com o app desconectado (na
 gravação, o app mostrava "Tap to Connect" e a internet saía pelo Brasil, sem túnel). Por isso o
 estado vem da tela do próprio app e a confirmação final é o país de saída.
+
+16/12/2026: o app é aberto SEM "force-stop" (o force-stop mata o serviço do túnel WireGuard e o
+app volta a "Tap to Connect"), e "ligada" só vale com "Tap to Disconnect" na tela: durante o
+"Securing your connection…" a conexão ainda não terminou, e sair do app nessa hora a deixava cair.
 """
 from __future__ import annotations
 
@@ -24,6 +28,7 @@ TEXTO = r"tvConnect$"
 SERVIDOR = r"txtCountryName$"
 CONTINUAR = {"id": r"btnContinue$"}
 DESLIGADA = re.compile(r"tap to connect|toque para conectar", re.I)
+LIGADA = re.compile(r"tap to disconnect|toque para desconectar", re.I)
 # confirmação de desconectar (não gravada; textos comuns em apps de VPN)
 CONFIRMAR_SAIR = re.compile(r"^(disconnect|yes|ok|sim|desconectar|confirmar)$", re.I)
 PERMITIR = re.compile(r"^(ok|permitir|allow)$", re.I)
@@ -33,17 +38,22 @@ def _no(nos: list, padrao: str) -> dict | None:
     return next((n for n in nos if re.search(padrao, n["id"])), None)
 
 
+def _ligada(texto: str) -> bool | None:
+    """True com "Tap to Disconnect", False com "Tap to Connect", None no meio do caminho."""
+    return True if LIGADA.search(texto) else False if DESLIGADA.search(texto) else None
+
+
 def estado(cel: Celular, abrir: bool = True) -> dict:
     """{'ligada': bool | None, 'texto': ..., 'servidor': ...} lido da tela do app."""
     if abrir:
-        cel.abrir_app(PACOTE)
+        cel.abrir_app(PACOTE, parar=False)   # sem force-stop: ele derruba o túnel
     fim = time.monotonic() + 25
     while time.monotonic() < fim:
         nos = cel.nos()
         txt = _no(nos, TEXTO)
-        if txt and txt["texto"]:
+        if txt and txt["texto"] and _ligada(txt["texto"]) is not None:
             srv = _no(nos, SERVIDOR)
-            return {"ligada": not DESLIGADA.search(txt["texto"]), "texto": txt["texto"],
+            return {"ligada": _ligada(txt["texto"]), "texto": txt["texto"],
                     "servidor": srv["texto"] if srv else ""}
         cont = cel.achar([CONTINUAR], nos)
         if cont:  # tela "Connect & Secure" de uma conexão recente
@@ -73,8 +83,8 @@ def _passos_ate(cel: Celular, quer_ligada: bool, espera: float) -> dict:
                 cel.tocar(conf)
                 continue
         txt = _no(nos, TEXTO)
-        if txt and txt["texto"]:
-            est = {"ligada": not DESLIGADA.search(txt["texto"]), "texto": txt["texto"]}
+        if txt and txt["texto"] and _ligada(txt["texto"]) is not None:
+            est = {"ligada": _ligada(txt["texto"]), "texto": txt["texto"]}
             if est["ligada"] == quer_ligada:
                 return est
         time.sleep(2)
@@ -95,6 +105,7 @@ def ligar(cel: Celular, espera: float = 60) -> dict:
         est = _passos_ate(cel, True, espera)
         if not est.get("ligada"):
             raise Falha("a VPN não conectou")
+        time.sleep(3)   # o túnel acabou de subir: dá um instante antes de perguntar o país
     pais = cel.pais_de_saida()
     log(f"    vpn: ligada · saída por {pais['pais']} ({pais['cidade']})" if pais else "    vpn: ligada")
     cel.d.press("home")
@@ -116,3 +127,14 @@ def desligar(cel: Celular, espera: float = 40) -> dict:
     log(f"    vpn: desligada · saída por {pais['pais']} ({pais['cidade']})" if pais else "    vpn: desligada")
     cel.d.press("home")
     return pais or {}
+
+
+def reconectar(cel: Celular) -> dict:
+    """VPN "ligada" para o Android, mas sem túnel (16/12/2026: a internet saía pelo Brasil). Se o app
+    mostra desconectada, só conecta; se mostra conectada, desconecta e conecta de novo. Sempre no
+    servidor já escolhido no app (a escolha é do usuário)."""
+    est = estado(cel)
+    log(f"    vpn: o app mostra '{est['texto'] or '?'}' ({est['servidor'] or 'servidor do app'})")
+    if est["ligada"]:
+        desligar(cel)
+    return ligar(cel)
