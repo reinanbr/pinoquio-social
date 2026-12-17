@@ -1,0 +1,19 @@
+[Unit]
+Description=Pinóquio Social: agente do site (manda o estado e, com alguém no /memame, a tela do celular)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=@RAIZ@
+ExecStart=@RAIZ@/phyjs/.venv/bin/python @RAIZ@/painel/enviar.py
+Restart=always
+RestartSec=30
+# leve: o notebook tem pouca memória e a renderização dos vídeos vem primeiro
+Nice=15
+IOSchedulingClass=idle
+MemoryMax=300M
+StandardOutput=append:@RAIZ@/phyjs/saida/site_agente.log
+StandardError=append:@RAIZ@/phyjs/saida/site_agente.log
+
+[Install]
+WantedBy=default.target

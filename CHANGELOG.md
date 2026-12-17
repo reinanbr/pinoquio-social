@@ -4,6 +4,32 @@ O que mudou no Pinóquio Social, do mais novo para o mais velho. Cada entrada di
 aprendeu com os posts, os logs, os bloqueios e os erros, e o que passou a fazer diferente.
 Datas no horário de Brasília.
 
+## 17/12/2026 (manhã): site pinoquio.reinanbr.com
+
+### Novo
+- **Site:** [pinoquio.reinanbr.com](https://pinoquio.reinanbr.com), em Rust, num repositório
+  privado à parte (deploy na VPS com `deploy_site` e `autopull`, como os outros sites).
+  - **Página pública:** o que o robô faz agora, os vídeos do dia rede a rede, a linha do tempo,
+    a VPN e as temperaturas, e as estatísticas de cada marca: visualizações por rede e por dia,
+    os mais vistos e os pesos do aprendizado.
+  - **`/memame`:** com login, a tela do celular ao vivo, o log de cada marca e os erros da semana.
+- **`painel/enviar.py`, serviço `pinoquio-site-agente`:** manda o estado ao site a cada 30 s.
+  Antes de sair do notebook, tira as contas e nomes do `.env`, os caminhos de arquivo e a cidade
+  da VPN. O nome da marca fica, porque é público. No público, o log só mostra as linhas do robô,
+  sem o ruído do render.
+  - A tela do celular (`adb screencap`, 480 px) só vai enquanto alguém olha o admin. Ela não
+    toca em nada e não usa a trava de publicação.
+  - Precisa de `PINOQUIO_SITE_URL` e `PINOQUIO_SITE_TOKEN` no `.env`. O `deploy/instalar.sh`
+    só liga o serviço se o token estiver lá.
+
+### Aprendido
+- **O notebook tem 3,6 GB de RAM.** Às 10:30 o post do gpcvsf não saiu: a renderização (~2 GB) foi
+  morta 4 vezes por falta de memória (`oom-kill`) enquanto eu compilava o site em Rust (com LTO)
+  e abria um navegador headless no mesmo notebook.
+  - Agora nada pesado roda nele: o site é montado na VPS.
+  - O agente é leve: consulta a fila só das marcas ativas, a cada 5 min e com `nice`, e roda com
+    `Nice=15` e `MemoryMax=300M`.
+
 ## 17/12/2026: trilha Creative Commons no YouTube
 
 ### Por quê

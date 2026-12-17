@@ -137,6 +137,12 @@ atualiza sozinho a cada 5 s e só lê (não mexe no celular). Com `PAINEL_CHAVE`
 com `?chave=<PAINEL_CHAVE>` na URL. Para ver de fora de casa, `painel/tunel.sh` abre um túnel SSH
 grátis (localhost.run) e guarda o endereço atual em `painel/.tunel`.
 
+O **site** [pinoquio.reinanbr.com](https://pinoquio.reinanbr.com) mostra o mesmo dia pela internet,
+mais as estatísticas de cada marca. O código dele fica num repositório privado; daqui sai só o
+agente `painel/enviar.py` (serviço `pinoquio-site-agente`), que manda o estado a cada 30 s já sem
+as contas, os caminhos e a cidade da VPN. A tela do celular só vai, a cada ~2 s, enquanto alguém
+olha o admin do site. Precisa de `PINOQUIO_SITE_URL` e `PINOQUIO_SITE_TOKEN` no `.env`.
+
 ## Regras da casa
 
 - **Nada inventado.** Número sem fonte não entra; a fonte vai na legenda.
