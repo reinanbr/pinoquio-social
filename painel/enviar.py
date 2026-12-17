@@ -334,8 +334,10 @@ def linha_do_tempo(nome: str, hoje: str, pacotes: Path, ativo: bool = False) -> 
                         else "reenvio" if (reenvio or "--reenvio" in resto) else "publicar")
                 if atual and tipo == "publicar" and atual["tipo"] == "reenvio" and atual["inicio"] == hora:
                     continue   # a linha "→ ./eq publicar … --reenvio" logo depois de "reenvio (…)"
+                if atual and tipo == "gerar" and atual["tipo"] == "gerar" and not atual.get("fim"):
+                    continue   # "gerando com antecedência" e o "→ ./eq hoje" dela são a mesma rodada
                 if atual and not atual.get("fim"):
-                    atual["fim"], atual["resultado"] = atual.get("ultima", hora), "interrompida"
+                    _fechar(atual, hoje)
                 atual = {"inicio": hora, "fim": None, "tipo": tipo, "redes": [], "ultima": hora,
                          "descricao": resto[2:][:140] if resto.startswith("→ ") else resto[:140], "segundos": 0}
                 reenvio = False
@@ -390,17 +392,25 @@ def linha_do_tempo(nome: str, hoje: str, pacotes: Path, ativo: bool = False) -> 
                 rede["fim"], rede["resultado"], rede["detalhe"] = hora, "erro", r[:200]
             elif r.startswith("⚠"):
                 rede["aviso"] = r[:200]
-    for e in execs:   # a geração não escreve "terminou": o fim é o início mais os renders
-        if e["tipo"] == "gerar" and not e.get("fim") and e["segundos"]:
-            ini = datetime.strptime(f"{hoje} {e['inicio']}", "%Y-%m-%d %H:%M:%S")
-            e["fim"], e["resultado"] = (ini + timedelta(seconds=e["segundos"])).strftime("%H:%M:%S"), "ok"
-        if not e.get("fim") and (e is not atual or not ativo):
-            e["fim"], e["resultado"] = e.get("ultima", e["inicio"]), "interrompida"
-            for r in e["redes"]:
-                if not r.get("fim"):
-                    r["fim"], r["resultado"] = e["fim"], "interrompida"
+    for e in execs:
+        if not e.get("fim") and (e is not atual or not ativo or (e["tipo"] == "gerar" and e["segundos"])):
+            _fechar(e, hoje)
         e.pop("ultima", None)
     return {"execucoes": execs, "pausas": pausas}
+
+
+def _fechar(e: dict, hoje: str) -> None:
+    """Fecha uma rodada sem "terminou": a geração termina no início mais a soma dos renders ("pronto
+    em Ns"); as outras foram mortas de fora (o systemd encerra o piloto inteiro na falta de memória)
+    e fecham na última linha com hora, como interrompidas."""
+    if e["tipo"] == "gerar" and e["segundos"]:
+        ini = datetime.strptime(f"{hoje} {e['inicio']}", "%Y-%m-%d %H:%M:%S")
+        e["fim"], e["resultado"] = (ini + timedelta(seconds=e["segundos"])).strftime("%H:%M:%S"), "ok"
+        return
+    e["fim"], e["resultado"] = e.get("ultima", e["inicio"]), "interrompida"
+    for r in e["redes"]:
+        if not r.get("fim"):
+            r["fim"], r["resultado"] = e["fim"], "interrompida"
 
 
 def eventos_termico(hoje: str) -> tuple[list[dict], list[str]]:
