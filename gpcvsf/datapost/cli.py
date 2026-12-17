@@ -309,6 +309,47 @@ def _pendente(pasta, pub: dict) -> tuple[bool, bool]:
     return falta, saiu
 
 
+def _render_falhas(pasta, novo: int | None = None) -> int:
+    """Renders começados e não terminados de cada pacote (saida/.render_falhas.json, fora do git).
+    Com `novo`, grava esse valor (0 apaga a entrada)."""
+    import json
+    from pathlib import Path
+    arq = Path(pasta).parent / ".render_falhas.json"
+    try:
+        dados = json.loads(arq.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        dados = {}
+    atual = int(dados.get(Path(pasta).name, 0))
+    if novo is not None:
+        if novo:
+            dados[Path(pasta).name] = novo
+        else:
+            dados.pop(Path(pasta).name, None)
+        arq.write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
+        return novo
+    return atual
+
+
+def _pular_post(pasta, pub: dict, motivo: str) -> None:
+    """Marca o pacote como pulado nas redes ativas que ainda não o receberam (o piloto segue para o
+    próximo post)."""
+    import sys
+    from pathlib import Path
+    phyjs = str(Path(__file__).resolve().parents[2] / "phyjs")
+    if phyjs not in sys.path:
+        sys.path.insert(0, phyjs)
+    from eqpost import publicar
+    publicar.ARQ_ESTADO = Path(pub["estado"])
+    est = publicar.ler_estado()
+    nome = Path(pasta).name
+    for r, c in (pub.get("redes") or {}).items():
+        if not (c or {}).get("ativo", True):
+            continue
+        if est["itens"].get(f"{nome}:{r}", {}).get("status") in ("publicado", "verificar"):
+            continue
+        publicar.anotar(est, f"{nome}:{r}", data=nome[:10], pasta=nome, rede=r, status="pulado", obs=motivo)
+
+
 def cmd_publicar(a) -> int:
     """Renderiza (se faltar ou estiver velho) o próximo post do dia e chama o publicador do eqpost."""
     import subprocess
@@ -342,11 +383,24 @@ def cmd_publicar(a) -> int:
         velho = quando is None or (datetime.now(timezone.utc) - quando).total_seconds() > \
             3600 * float(extra.get("max_idade_h", 3))
         if not (p.pasta / "video.mp4").exists() or (velho and not saiu):
+            # 17/12/2026: o render de satélite foi morto por falta de memória 9 vezes seguidas, e o
+            # piloto repetia o mesmo post a cada 10 min (render que falha não conta tentativa). A
+            # conta é feita ANTES de renderizar, porque o systemd mata o piloto junto com o render
+            # (oom-kill): render começado e não terminado é falha. Na max_falhas_render-ésima, pula.
+            limite = int(extra.get("max_falhas_render", 3))
+            falhas = _render_falhas(p.pasta)
+            if falhas >= limite:
+                _pular_post(p.pasta, pub, f"a renderização não terminou {falhas} vezes (falta de memória ou "
+                                          f"dados indisponíveis); pulado sozinho para não repetir a cada 10 min")
+                print(f"✖ {p.slot}: a renderização não terminou {falhas} vezes; post pulado")
+                return 0
+            _render_falhas(p.pasta, falhas + 1)
             print(f"── renderizando {p.slot} ({p.descricao()}) com dados de agora…")
             try:
                 gerar(p, load_config(a.config))
             finally:   # descanso do PC entre renders (eqpost/termico.py)
                 subprocess.call([extra.get("eq", str(_EQ)), "termico", "marcar", "render"])
+            _render_falhas(p.pasta, 0)   # terminou: zera a conta
         cmd += ["--post", p.slot]
     return subprocess.call(cmd + repasse)
 

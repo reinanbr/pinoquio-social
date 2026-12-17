@@ -4,6 +4,41 @@ O que mudou no Pinóquio Social, do mais novo para o mais velho. Cada entrada di
 aprendeu com os posts, os logs, os bloqueios e os erros, e o que passou a fazer diferente.
 Datas no horário de Brasília.
 
+## 17/12/2026 (meio-dia): gpcvsf sem memória para o satélite; site com máquinas ao vivo
+
+### O que aconteceu
+- O post das 10:30 do gpcvsf (satélite da Chapada dos Veadeiros em falsa cor, com a Serra dos
+  Órgãos como reserva) foi morto por falta de memória 9 vezes, das 10:35 às 11:55. O render de
+  satélite chega a ~2,2 GB de RAM mais ~700 MB de swap, e o notebook tem 3,6 GB. As quatro
+  primeiras falhas foram durante a minha compilação do site. As outras vieram com o swap ainda
+  ocupado e com arquivos temporários antigos no `/tmp`, que é tmpfs.
+- Seis renders de satélite tinham dado certo entre 08/12 e 15/12: o que faltou foi folga.
+- Pulado às 12h a pedido do usuário (`status: pulado` nas cinco redes).
+
+### Corrigido
+- **Render que não termina não repete para sempre.** Uma falha de render não contava como
+  tentativa, e o piloto do gpcvsf repetia o mesmo post a cada 10 min.
+  - Agora `datapost publicar` conta cada render começado em `saida/.render_falhas.json`, antes de
+    começar, porque o systemd mata o piloto junto com o render. A conta zera quando o render
+    termina.
+  - Na 4ª vez (`datapost.max_falhas_render`, padrão 3), o post é marcado como pulado nas redes
+    que ainda não o receberam, e o piloto segue para o próximo.
+
+### Novo (agente do site, `painel/enviar.py`)
+- **Máquinas ao vivo.** O agente lê o celular por `adb shell` (só leitura: `/proc`, `dumpsys`,
+  `df`): CPU, RAM, tempo ligado, bateria, temperaturas, nível térmico, tela, bloqueio, app na
+  frente e armazenamento. O tempo de tela do dia é somado pelo próprio agente.
+  - Do notebook: CPU (%), carga, temperatura, RAM, swap, disco, tempo ligado e os pilotos rodando
+    ou congelados.
+  - Com alguém olhando o site, lê o notebook a cada 10 s e o celular a cada 30 s; sem ninguém,
+    60 s e 120 s.
+- **Linha do tempo do dia** tirada do `piloto.log`: as rodadas, rede a rede, com início, fim e
+  resultado, e as pausas por calor. Uma rodada morta de fora fecha como "interrompida".
+- **Vídeos e planejados.** Os vídeos feitos dos últimos 14 dias levam tipo, assunto, visual,
+  trilhas, duração e visualizações por rede. Os planejados vêm do `agenda` de cada marca, com
+  `nice`, a cada 30 min. Os projetos, com descrição e totais.
+- **Capas:** miniaturas de 270 px, enviadas uma vez cada.
+
 ## 17/12/2026 (manhã): site pinoquio.reinanbr.com
 
 ### Novo
