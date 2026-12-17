@@ -4,6 +4,34 @@ O que mudou no Pinóquio Social, do mais novo para o mais velho. Cada entrada di
 aprendeu com os posts, os logs, os bloqueios e os erros, e o que passou a fazer diferente.
 Datas no horário de Brasília.
 
+## 17/12/2026: trilha Creative Commons no YouTube
+
+### Por quê
+- O YouTube bloqueou Shorts com a trilha do Zimmer acima de 60 s (Hubble, Kepler e Velocidade de
+  Escape, 15/12). Desde então, os vídeos longos subiam mudos. A pedido do usuário, o YouTube das
+  duas marcas passa a usar faixas Creative Commons.
+
+### Novo
+- **Faixas:** as 20 faixas CC BY 3.0 da playlist "Space Music (Royalty Free)" do
+  BreakingCopyright, em MP3, em `phyjs/music/cc` e `gpcvsf/music/cc`. Foram baixadas com o
+  downvid 0.5.0, que passou a baixar playlists em MP3. As outras 7 faixas da playlist ficaram de
+  fora: 4 com "YouTube Free" (não é CC), 1 BY-SA (obrigaria o vídeo a ter a mesma licença), 1
+  BY-NC (sem uso comercial) e 1 BY-ND (sem obra derivada; pôr música em vídeo conta como
+  derivada). Os arquivos ficam fora do git, como as outras músicas.
+- **Créditos:** `creditos.json` em cada pasta, com título, autor, licença, link da licença,
+  vídeo de origem e o bloco de crédito que o canal pede para copiar na descrição.
+- **`eqpost/trilha_cc.py`:** nas redes com `publicacao.redes.<rede>.trilha_cc` (hoje só o
+  YouTube), o robô monta `video_cc.mp4`: a imagem do pacote sem recodificar, com um trecho da
+  faixa (mesmo corte e fade da trilha normal). O vídeo sobe em qualquer duração, então os de mais
+  de 60 s voltam a ter música. A descrição troca o parágrafo "Música: …" pelo crédito da faixa CC.
+  - A faixa é a menos usada entre os pacotes da marca e fica anotada em `trilha_cc.json` do
+    pacote. Novas tentativas e reenvios usam a mesma.
+  - Se faltar a faixa ou o crédito, ou se o vídeo sair com duração errada ou mudo, vale a regra de
+    antes (acima de 60 s, sem trilha).
+  - TikTok, Instagram, X e Kwai seguem com a trilha de antes.
+- O modo "sem trilha" agora também tira o crédito "🎵 Música: …" do gpcvsf. Antes, só
+  reconhecia "Música: …" sem o símbolo na frente.
+
 ## 16/12/2026 (noite): VPN "ligada" sem túnel
 
 ### O que aconteceu

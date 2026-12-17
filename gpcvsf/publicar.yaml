@@ -33,7 +33,9 @@ publicacao:
     x:         {conta: "${GPCVSF_X}", nome: "${GPCVSF_X_NOME}"}  # nome = como aparece no "Mudar para…"
     # Kwai: o app completo (com.kwai.video), como no phyjs; ID e nome do perfil vêm do .env
     kwai:      {conta: "${GPCVSF_KWAI}", nome: "${GPCVSF_KWAI_NOME}"}   # Kwai completo (pedido do usuário em 13/12/2026)
-    youtube:   {conta: "${GPCVSF_YOUTUBE}", max_por_dia: 4, pausa_apos_recusa_h: 24}  # limite de envios do YouTube (15/12)
+    # 17/12/2026: trilha Creative Commons no YouTube (phyjs/eqpost/trilha_cc.py), faixas de music/cc
+    youtube:   {conta: "${GPCVSF_YOUTUBE}", max_por_dia: 4, pausa_apos_recusa_h: 24,  # limite de envios do YouTube (15/12)
+                trilha_cc: "${PINOQUIO}/gpcvsf/music/cc"}
   # Verificador antes de subir (eqpost/verificar.py, 13/12/2026): vídeo incompleto ou com conteúdo
   # nas faixas cortadas / embaixo dos botões reprova e o pacote é refeito. Layout 9x16 com conteúdo
   # em x 84..870 (datapost/render/story.py), testado em um vídeo de cada modelo.

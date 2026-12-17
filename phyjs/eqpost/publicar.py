@@ -237,15 +237,19 @@ def caber(legenda: str, limite: int) -> str:
     return _montar(blocos, tags, limite - 2)
 
 
-def textos_da_rede(pasta: Path, rede: str, sem_musica: bool = False) -> dict:
+def textos_da_rede(pasta: Path, rede: str, sem_musica: bool = False, credito_cc: str | None = None) -> dict:
+    from eqpost.trilha_cc import BLOCO_MUSICA, trocar_credito
     legendas = json.loads((pasta / "legendas.json").read_text(encoding="utf-8"))
     valor = legendas[rede]
     if isinstance(valor, dict):  # YouTube: título + descrição
         textos = {"legenda": valor["descricao"], "titulo": valor["titulo"]}
     else:
         textos = {"legenda": valor, "titulo": valor.strip().splitlines()[0][:100]}
-    if sem_musica:   # vídeo silencioso: sem o crédito "Música: …" (o parágrafo some inteiro)
-        blocos = [b for b in textos["legenda"].split("\n\n") if not re.match(r"\s*(Música|Trilha)\s*:", b)]
+    if credito_cc:   # trilha Creative Commons (trilha_cc.py): o crédito dela no lugar do da trilha do arquivo
+        textos["legenda"] = trocar_credito(textos["legenda"], credito_cc)
+    elif sem_musica:   # vídeo silencioso: sem o crédito "Música: …" (o parágrafo some inteiro; o
+        # gpcvsf escreve "🎵 Música: …", por isso o BLOCO_MUSICA aceita um símbolo na frente)
+        blocos = [b for b in textos["legenda"].split("\n\n") if not BLOCO_MUSICA.match(b.strip())]
         textos["legenda"] = "\n\n".join(blocos)
     return textos
 
@@ -777,6 +781,18 @@ def publicar_rede(cel: Celular, rede: str, app: dict, pacote: str, tela, pasta: 
         local, nome = pasta / "video.mp4", pasta.name
         if trilha and app.get("som") and (pasta / "video_sem_trilha.mp4").exists():
             local, nome = pasta / "video_sem_trilha.mp4", f"{pasta.name}_sem_trilha"
+        # 17/12/2026: nas redes com trilha_cc (YouTube), uma faixa Creative Commons no lugar da trilha
+        # do arquivo, em qualquer duração, com o crédito que a licença pede (eqpost/trilha_cc.py)
+        credito_cc = None
+        dir_cc = (pub.get("redes", {}).get(rede) or {}).get("trilha_cc")
+        if dir_cc and local.name == "video.mp4":
+            from eqpost import trilha_cc
+            try:
+                local, dados_cc = trilha_cc.preparar(pasta, resolver(dir_cc))
+                nome, credito_cc = f"{pasta.name}_cc", trilha_cc.bloco_credito(dados_cc)
+                log(f'    trilha Creative Commons: "{dados_cc["titulo"]}", de {dados_cc["autor"]} ({dados_cc["licenca"]})')
+            except Exception as e:  # sem a faixa CC, vale a regra de antes (acima de 60 s, sem trilha)
+                log(f"    ⚠ trilha Creative Commons: {str(e)[:160]}; segue a regra de antes")
         # 15/12/2026: o YouTube bloqueou ("Bloqueado · Direitos autorais: não é permitido usar conteúdo
         # protegido por direitos autorais em Shorts com mais de 60 segundos") o Hubble (76 s), o Kepler e
         # a Velocidade de Escape, todos com a trilha do Zimmer. Acima do limite da rede, sobe a versão
@@ -819,7 +835,7 @@ def publicar_rede(cel: Celular, rede: str, app: dict, pacote: str, tela, pasta: 
         random.Random(f"reserva-{pasta.name}").shuffle(conhecidas)
         if trilha:
             conhecidas.sort(key=lambda t: _norm(t["autor"]) != _norm(trilha["autor"]))
-        textos = {**textos_da_rede(pasta, rede, sem_musica), "trilha": trilha, "rede": rede, "trilhas_reserva": conhecidas,
+        textos = {**textos_da_rede(pasta, rede, sem_musica, credito_cc), "trilha": trilha, "rede": rede, "trilhas_reserva": conhecidas,
                   "trilha_obrigatoria": pub.get("trilha_obrigatoria", True)}
         if app.get("max_legenda") and len(textos["legenda"]) > app["max_legenda"] - 2:
             textos["legenda"] = caber(textos["legenda"], app["max_legenda"])

@@ -94,7 +94,7 @@ pip install -r gpcvsf/requirements.txt      # e o das outras marcas que for usar
 | O quê | Onde |
 |---|---|
 | PIN do celular, contas de cada rede, número de série | `.env` (modelo: [`.env.example`](.env.example)) |
-| Músicas | `*/music/`. Use só faixas que você pode usar: o crédito vai na legenda. |
+| Músicas | `*/music/`. Use só faixas que você pode usar: o crédito vai na legenda. `*/music/cc/`: faixas Creative Commons para o YouTube, com `creditos.json` (o crédito que a licença pede). |
 | Recortes da sua tela (nome da conta no YouTube) | `phyjs/assets/celular/youtube_conta_<conta>.png` |
 | Seus gestos gravados (rolagem "humana") | `phyjs/assets/celular/rolagens.json`. Sem ele, os gestos são sintéticos. |
 | Vídeos gerados, capturas do celular, histórico de posts | `*/saida/`, `*/publicacoes.json` |
