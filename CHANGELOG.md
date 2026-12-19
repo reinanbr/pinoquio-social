@@ -4,6 +4,34 @@ O que mudou no Pinóquio Social, do mais novo para o mais velho. Cada entrada di
 aprendeu com os posts, os logs, os bloqueios e os erros, e o que passou a fazer diferente.
 Datas no horário de Brasília.
 
+## 19/12/2026: VPN que cai com a tela apagada; trilha do TikTok lida cedo demais
+
+### O que aconteceu
+- Em 18/12, quatro rodadas (três do phyjs e uma do gpcvsf) acharam a internet do celular saindo
+  pelo Brasil com a VPN "ligada". O robô tentou desconectar e conectar de novo, mas não achou o
+  botão do app e registrou "não deu para ligar a VPN: o botão da VPN não apareceu".
+- Em seguida a conferência já mostrava saída pelos EUA (Seattle), e os posts saíram por lá.
+  Nenhum post saiu pelo Brasil.
+- Conferido no celular em 19/12, só lendo a tela: com a tela apagada por muito tempo o túnel cai,
+  embora o app continue mostrando "Tap to Disconnect". Ao abrir o app, ele religa sozinho: o
+  cronômetro do app voltou a 00:00:04 e a saída passou de Brasil para EUA.
+- Com a VPN conectada, o botão redondo do app se chama `btnDisConnectAnimation`, e não
+  `btnConnectAnimation`. Por isso o robô não o achava para desconectar.
+- No TikTok, a faixa às vezes era dada como ausente da biblioteca porque o nome do som escolhido
+  era lido logo depois do toque, ainda vazio ou com o som anterior. Em 18/12 apareceu "resultado 1
+  era 'Happy Birthday'", que era o som da busca anterior. Isso aconteceu com o celular quente
+  (nível térmico 4). As novas tentativas publicaram, mas com 40 min de atraso.
+
+### Corrigido
+- **VPN:** quando o app mostra a VPN conectada, `vpn_app.reconectar` primeiro confere o país de
+  saída de novo, até 3 vezes em 12 s. Se o túnel voltou ao abrir o app, segue sem desconectar.
+  Só desconecta e conecta de novo se a saída continua pelo país do celular
+  (`publicacao.vpn.pais_local`).
+- **VPN:** para desconectar, o robô procura o botão `btnDisConnectAnimation` e, se não achar, o
+  antigo.
+- **TikTok:** depois de tocar num resultado da busca de sons, o robô espera até 8 s o som escolhido
+  mudar antes de comparar título e autor.
+
 ## 17/12/2026 (meio-dia): gpcvsf sem memória para o satélite; site com máquinas ao vivo
 
 ### O que aconteceu

@@ -346,9 +346,18 @@ def escolher_som(cel: Celular, som: dict, trilha: dict, avisos: list) -> None:
                 break
         if indice >= len(botoes):
             raise Falha(f"a busca '{busca}' não trouxe o som")
+        antes = escolhido()
         cel.tocar(botoes[indice])
         pausa(2.5, 3.5)
+        # 19/12/2026: com o celular quente a folha demora a trocar o som escolhido, e a leitura logo
+        # depois do toque vinha vazia ou com o som anterior (18/12: "resultado 1 era 'Happy
+        # Birthday'", o som da busca anterior). Espera até 8 s a linha mudar antes de comparar.
         tit, aut = escolhido()
+        fim_leitura = time.monotonic() + 8
+        while (not (_norm(tit) == titulo and _norm(aut).startswith(autor))
+               and (not tit or (tit, aut) == antes) and time.monotonic() < fim_leitura):
+            time.sleep(1)
+            tit, aut = escolhido()
         if _norm(tit) == titulo and _norm(aut).startswith(autor):
             break
         log(f"    resultado {indice + 1} era '{tit}' ({aut.split('·')[0].strip()}): tentando o próximo")
@@ -1171,7 +1180,7 @@ def executar(args, cfg: dict) -> int:
             else:
                 log("a VPN está desligada: ligando pelo app")
             try:
-                vpn_app.reconectar(cel) if vpn["ativa"] else vpn_app.ligar(cel)
+                vpn_app.reconectar(cel, pub["vpn"].get("pais_local")) if vpn["ativa"] else vpn_app.ligar(cel)
             except Falha as e:
                 log(f"✖ não deu para ligar a VPN: {e}")
             problemas, vpn, pais = checar_rede(cel, pub, {r: a[1] for r, a in apps.items()})
