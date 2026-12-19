@@ -321,11 +321,12 @@ def escolher_som(cel: Celular, som: dict, trilha: dict, avisos: list) -> None:
         # desceu por cima do campo de busca. Só esse aviso é tratado aqui: os comuns ("fechar"…)
         # fechariam a própria folha de sons.
         rascunho = [a for a in avisos if "Continuar editando" in str(a.get("seletor", {}).get("texto", ""))]
-        campo = cel.esperar(som["campo"], 10, rascunho)
+        # 19/12/2026 13:13: o campo apareceu logo depois dos 10 s de espera; agora são 20 s
+        campo = cel.esperar(som["campo"], 20, rascunho)
         if not campo and rascunho and cel.fechar_aviso(cel.nos(), rascunho):
             # 19/12/2026: o aviso desceu no fim da espera e cobriu o campo (que some da tela);
             # fechado o aviso, espera o campo mais uma vez
-            campo = cel.esperar(som["campo"], 10, rascunho)
+            campo = cel.esperar(som["campo"], 20, rascunho)
         if not campo:
             raise Falha("o campo de busca de sons não apareceu")
         cel.digitar(campo, busca)
@@ -364,7 +365,12 @@ def escolher_som(cel: Celular, som: dict, trilha: dict, avisos: list) -> None:
             tit, aut = escolhido()
         if _norm(tit) == titulo and _norm(aut).startswith(autor):
             break
-        log(f"    resultado {indice + 1} era '{tit}' ({aut.split('·')[0].strip()}): tentando o próximo")
+        x1, y1, x2, y2 = botoes[indice]["caixa"]
+        x, y = (x1 + x2) // 2, (y1 + y2) // 2
+        log(f"    resultado {indice + 1} era '{tit}' ({aut.split('·')[0].strip()}): tentando o próximo "
+            f"({len(botoes)} botões; toque em {x},{y})")
+        if cel.pasta_capturas:   # 19/12/2026: para entender leituras repetidas do som da manhã
+            cel.captura(cel.pasta_capturas, f"tiktok_som_resultado{indice + 1}")
     else:
         raise Falha(f"nenhum dos primeiros resultados era '{trilha['titulo']}' de {trilha['autor']}")
     cel.voltar()  # fecha a folha de sons
@@ -1150,6 +1156,7 @@ def executar(args, cfg: dict) -> int:
     tela_antes = None
     try:
         cel = conectar(args.serial or pub.get("serial"))
+        cel.pasta_capturas = capturas
         if args.inspecionar:
             return inspecionar(cel, capturas)
         if args.diagnostico:

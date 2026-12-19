@@ -36,6 +36,15 @@ Datas no horário de Brasília.
   outras vezes o aviso veio antes e o robô tocou em "Salvar rascunho" e seguiu. Agora, se o campo
   não aparece e o aviso está na tela, o robô fecha o aviso e espera o campo mais uma vez. Testado
   com a tela salva do erro.
+- **TikTok (13:13):** na 2ª tentativa do mesmo post, os resultados 1 e 2 da busca por "Tick-Tock"
+  foram lidos como 'Cornfield Chase' (Dorian Marko), o som escolhido de manhã, mesmo depois da
+  espera de 8 s. Em seguida, o campo de busca apareceu logo depois dos 10 s de espera.
+  - A espera pelo campo passou para 20 s.
+  - Quando um resultado não é a faixa, o log mostra quantos botões vermelhos foram achados e onde
+    foi o toque, e a tela é guardada em `saida/.celular/<data>/..._tiktok_som_resultadoN.png`
+    para entender a leitura repetida.
+  - Descartado: o texto vermelho "Procurar" não é confundido com um botão de resultado (conferido
+    nas telas salvas).
 - **VPN, na prática (12:31):** a saída estava pelo Brasil, o robô abriu o app, o túnel voltou
   sozinho e o post seguiu sem desconectar.
 

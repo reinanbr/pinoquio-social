@@ -193,6 +193,7 @@ class Celular:
         self.serial = d.serial
         self.tela = tuple(d.window_size())
         self.notificacao: tuple | None = None  # caixa da notificação flutuante vista no último nos()
+        self.pasta_capturas: Path | None = None  # onde captura() guarda telas de diagnóstico
 
     def shell(self, cmd) -> str:
         return self.d.shell(cmd, timeout=60).output
