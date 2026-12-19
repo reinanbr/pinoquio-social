@@ -380,6 +380,39 @@ def escolher_som(cel: Celular, som: dict, trilha: dict, avisos: list) -> None:
         raise Falha(f"o editor não mostra a trilha escolhida ({topo and topo['texto']!r})")
 
 
+ARQ_TRILHAS_APP = "trilhas_no_app.json"   # em saida/.celular/: quantas vezes cada faixa foi achada
+
+
+def _trilhas_app(cel: Celular) -> tuple[Path | None, dict]:
+    """Quantas vezes cada faixa foi achada ou faltou na biblioteca de sons de cada app
+    (19/12/2026: no TikTok, S.T.A.Y. foi achada 7 vezes em 8 e No Time for Caution 3 em 9)."""
+    if not cel.pasta_capturas:
+        return None, {}
+    arq = cel.pasta_capturas.parent / ARQ_TRILHAS_APP
+    try:
+        return arq, json.loads(arq.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return arq, {}
+
+
+def _anotar_trilha_app(cel: Celular, rede: str, tr: dict, achou: bool) -> None:
+    arq, dados = _trilhas_app(cel)
+    if arq is None:
+        return
+    c = dados.setdefault(rede, {}).setdefault(f"{tr['titulo']} — {tr['autor']}", {"achada": 0, "faltou": 0})
+    c["achada" if achou else "faltou"] += 1
+    try:
+        arq.write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
+    except OSError:
+        pass
+
+
+def _taxa_trilha(dados: dict, rede: str, tr: dict) -> float:
+    """Chance de achar a faixa no app, com 1 acerto e 1 falta de partida (faixa nova = 0,5)."""
+    c = dados.get(rede, {}).get(f"{tr['titulo']} — {tr['autor']}", {})
+    return (c.get("achada", 0) + 1) / (c.get("achada", 0) + c.get("faltou", 0) + 2)
+
+
 def voltar_ao_editor(cel: Celular, editor: list, som: dict) -> bool:
     """Depois de uma falha na trilha: volta ao editor e diz se ele ficou SEM som (aí dá para
     publicar sem trilha). Se ficou algum outro som (o TikTok aplica um sozinho ao abrir o
@@ -453,8 +486,14 @@ def rodar(cel: Celular, passos: list, textos: dict, avisos: list, app: dict | No
             # a faixa do vídeo pode não estar na biblioteca do app: tenta até 3 das conhecidas
             # (publicacao.trilhas), primeiro as do mesmo compositor. A legenda do TikTok não traz
             # crédito de música (o app mostra o som), então nada no texto fica errado.
-            reservas = [t for t in textos.get("trilhas_reserva") or []
-                        if _norm(t["titulo"]) != _norm(trilha["titulo"])][:3]
+            # 19/12/2026: entre as reservas, primeiro as do mesmo compositor e, dentro delas, as que o
+            # app mais achou até hoje (saida/.celular/trilhas_no_app.json)
+            rede = textos.get("rede", "")
+            _, achadas = _trilhas_app(cel)
+            reservas = sorted((t for t in textos.get("trilhas_reserva") or []
+                               if _norm(t["titulo"]) != _norm(trilha["titulo"])),
+                              key=lambda t: (_norm(t["autor"]) != _norm(trilha["autor"]),
+                                             -_taxa_trilha(achadas, rede, t)))[:3]
             e = None
             for k, tr in enumerate([trilha, *reservas]):
                 if k:
@@ -464,12 +503,14 @@ def rodar(cel: Celular, passos: list, textos: dict, avisos: list, app: dict | No
                 try:
                     escolher_som(cel, app["som"], tr, avisos)
                     log(f"    trilha: {tr['titulo']} — {tr['autor']}")
+                    _anotar_trilha_app(cel, rede, tr, True)
                     e = None
                     break
                 except Falha as erro:
                     e = erro
                     if not re.search(r"resultados|não trouxe", str(erro)):
                         break  # falha de tela, não de faixa: outra faixa não resolveria
+                    _anotar_trilha_app(cel, rede, tr, False)
             if e is not None:
                 if textos.get("trilha_obrigatoria"):  # o vídeo enviado é o mudo: não publica sem som
                     raise Falha(f"trilha '{rotulo}' não encontrada na biblioteca do app ({e}); nada foi "

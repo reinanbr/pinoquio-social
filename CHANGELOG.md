@@ -4,7 +4,7 @@ O que mudou no Pinóquio Social, do mais novo para o mais velho. Cada entrada di
 aprendeu com os posts, os logs, os bloqueios e os erros, e o que passou a fazer diferente.
 Datas no horário de Brasília.
 
-## 19/12/2026: VPN que cai com a tela apagada; trilha do TikTok lida cedo demais
+## 19/12/2026: VPN que cai com a tela apagada; faixas que faltam na biblioteca do TikTok
 
 ### O que aconteceu
 - Em 18/12, quatro rodadas (três do phyjs e uma do gpcvsf) acharam a internet do celular saindo
@@ -17,10 +17,14 @@ Datas no horário de Brasília.
   cronômetro do app voltou a 00:00:04 e a saída passou de Brasil para EUA.
 - Com a VPN conectada, o botão redondo do app se chama `btnDisConnectAnimation`, e não
   `btnConnectAnimation`. Por isso o robô não o achava para desconectar.
-- No TikTok, a faixa às vezes era dada como ausente da biblioteca porque o nome do som escolhido
-  era lido logo depois do toque, ainda vazio ou com o som anterior. Em 18/12 apareceu "resultado 1
-  era 'Happy Birthday'", que era o som da busca anterior. Isso aconteceu com o celular quente
-  (nível térmico 4). As novas tentativas publicaram, mas com 40 min de atraso.
+- No TikTok, várias faixas foram dadas como ausentes da biblioteca, e os posts saíram só na 2ª ou
+  3ª tentativa, até 40 min depois. A primeira suspeita foi o nome do som ser lido cedo demais,
+  ainda com o som anterior. As telas guardadas às 13:33 desmentiram: a busca por "Tick-Tock Hans
+  Zimmer" traz mesmo um cover de "Cornfield Chase", o "Cornfield Chase" original e um som qualquer.
+  A leitura estava certa; quem falha é a busca do app.
+- Pelo log, contando a faixa que faltou de verdade (e não a principal, que é a que aparece na linha
+  "não está na biblioteca"): S.T.A.Y. foi achada 7 vezes em 8; Cornfield Chase 5 em 11; Tick-Tock
+  e Detach 2 em 5; Mountains 2 em 6; No Time for Caution 3 em 9; Dust 1 em 4.
 
 ### Corrigido
 - **VPN:** quando o app mostra a VPN conectada, `vpn_app.reconectar` primeiro confere o país de
@@ -30,19 +34,25 @@ Datas no horário de Brasília.
 - **VPN:** para desconectar, o robô procura o botão `btnDisConnectAnimation` e, se não achar, o
   antigo.
 - **TikTok:** depois de tocar num resultado da busca de sons, o robô espera até 8 s o som escolhido
-  mudar antes de comparar título e autor.
+  mudar antes de comparar título e autor. Não era a causa (ver acima), mas fica como proteção para
+  o celular quente.
+- **TikTok, faixas reservas:** o robô anota em `saida/.celular/trilhas_no_app.json` cada faixa
+  achada ou que faltou, por app, já com o histórico do log. Quando a faixa do vídeo falta, as
+  reservas vêm primeiro do mesmo compositor e, entre elas, das que o app mais achou (com 1 acerto e
+  1 falta de partida, uma faixa nova vale 0,5). Hoje a primeira reserva para Zimmer é S.T.A.Y.
 - **TikTok (12:33):** o aviso "Continuar editando esta publicação?" desceu no fim dos 10 s de
   espera e cobriu o campo de busca de sons, e o post da Lei de Ohm falhou na 1ª tentativa. Nas
   outras vezes o aviso veio antes e o robô tocou em "Salvar rascunho" e seguiu. Agora, se o campo
   não aparece e o aviso está na tela, o robô fecha o aviso e espera o campo mais uma vez. Testado
   com a tela salva do erro.
 - **TikTok (13:13):** na 2ª tentativa do mesmo post, os resultados 1 e 2 da busca por "Tick-Tock"
-  foram lidos como 'Cornfield Chase' (Dorian Marko), o som escolhido de manhã, mesmo depois da
-  espera de 8 s. Em seguida, o campo de busca apareceu logo depois dos 10 s de espera.
+  foram lidos como 'Cornfield Chase' (Dorian Marko), e o campo de busca apareceu logo depois dos
+  10 s de espera.
   - A espera pelo campo passou para 20 s.
   - Quando um resultado não é a faixa, o log mostra quantos botões vermelhos foram achados e onde
-    foi o toque, e a tela é guardada em `saida/.celular/<data>/..._tiktok_som_resultadoN.png`
-    para entender a leitura repetida.
+    foi o toque, e a tela é guardada em `saida/.celular/<data>/..._tiktok_som_resultadoN.png`.
+    Foram essas telas que mostraram, às 13:33, que a busca do app é que trazia outros sons.
+  - Na 3ª tentativa (13:31) o post saiu com a reserva Cornfield Chase.
   - Descartado: o texto vermelho "Procurar" não é confundido com um botão de resultado (conferido
     nas telas salvas).
 - **VPN, na prática (12:31):** a saída estava pelo Brasil, o robô abriu o app, o túnel voltou
