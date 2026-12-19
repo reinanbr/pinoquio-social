@@ -31,6 +31,13 @@ Datas no horário de Brasília.
   antigo.
 - **TikTok:** depois de tocar num resultado da busca de sons, o robô espera até 8 s o som escolhido
   mudar antes de comparar título e autor.
+- **TikTok (12:33):** o aviso "Continuar editando esta publicação?" desceu no fim dos 10 s de
+  espera e cobriu o campo de busca de sons, e o post da Lei de Ohm falhou na 1ª tentativa. Nas
+  outras vezes o aviso veio antes e o robô tocou em "Salvar rascunho" e seguiu. Agora, se o campo
+  não aparece e o aviso está na tela, o robô fecha o aviso e espera o campo mais uma vez. Testado
+  com a tela salva do erro.
+- **VPN, na prática (12:31):** a saída estava pelo Brasil, o robô abriu o app, o túnel voltou
+  sozinho e o post seguiu sem desconectar.
 
 ## 17/12/2026 (meio-dia): gpcvsf sem memória para o satélite; site com máquinas ao vivo
 

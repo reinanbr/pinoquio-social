@@ -322,6 +322,10 @@ def escolher_som(cel: Celular, som: dict, trilha: dict, avisos: list) -> None:
         # fechariam a própria folha de sons.
         rascunho = [a for a in avisos if "Continuar editando" in str(a.get("seletor", {}).get("texto", ""))]
         campo = cel.esperar(som["campo"], 10, rascunho)
+        if not campo and rascunho and cel.fechar_aviso(cel.nos(), rascunho):
+            # 19/12/2026: o aviso desceu no fim da espera e cobriu o campo (que some da tela);
+            # fechado o aviso, espera o campo mais uma vez
+            campo = cel.esperar(som["campo"], 10, rascunho)
         if not campo:
             raise Falha("o campo de busca de sons não apareceu")
         cel.digitar(campo, busca)
