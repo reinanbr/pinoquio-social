@@ -4,6 +4,20 @@ O que mudou no Pinóquio Social, do mais novo para o mais velho. Cada entrada di
 aprendeu com os posts, os logs, os bloqueios e os erros, e o que passou a fazer diferente.
 Datas no horário de Brasília.
 
+## 20/12/2026: campo de busca de sons que a leitura da tela não vê
+
+### O que aconteceu
+- Às 09:10 o TikTok do post da soma dos ímpares falhou com "o campo de busca de sons não
+  apareceu", mesmo com a espera de 20 s. O mesmo tinha acontecido em 19/12 às 13:13.
+- Nas duas vezes, a tela guardada logo depois do erro mostra o campo "Pesquisar" focado e com o
+  teclado aberto. Lendo o arquivo salvo, o robô acha o campo. A leitura ao vivo da tela é que não
+  o via durante a espera.
+
+### Corrigido
+- **TikTok:** se o campo não aparece e o teclado está aberto, o robô guarda a tela
+  (`..._tiktok_som_sem_campo.png`), esconde o teclado com "voltar" e procura o campo mais 10 s.
+  Achando, ele toca no campo (o teclado volta) e escreve a busca como sempre.
+
 ## 19/12/2026: VPN que cai com a tela apagada; faixas que faltam na biblioteca do TikTok
 
 ### O que aconteceu

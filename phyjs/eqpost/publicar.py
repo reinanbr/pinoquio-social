@@ -327,6 +327,17 @@ def escolher_som(cel: Celular, som: dict, trilha: dict, avisos: list) -> None:
             # 19/12/2026: o aviso desceu no fim da espera e cobriu o campo (que some da tela);
             # fechado o aviso, espera o campo mais uma vez
             campo = cel.esperar(som["campo"], 20, rascunho)
+        if not campo and cel.teclado_aberto():
+            # 20/12/2026 09:10 (e 19/12 13:13): o campo não apareceu na leitura da tela durante a
+            # espera, mas estava lá, focado e com o teclado aberto, na captura logo depois. Esconder
+            # o teclado (voltar) deixa o campo na tela; aí ele é procurado mais uma vez.
+            if cel.pasta_capturas:
+                cel.captura(cel.pasta_capturas, "tiktok_som_sem_campo")
+            log("    o campo de busca não apareceu na leitura da tela, mas o teclado está aberto: "
+                "escondendo o teclado e procurando de novo")
+            cel.d.press("back")
+            pausa(1, 1.6)
+            campo = cel.esperar(som["campo"], 10, rascunho)
         if not campo:
             raise Falha("o campo de busca de sons não apareceu")
         cel.digitar(campo, busca)
