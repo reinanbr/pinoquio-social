@@ -326,9 +326,10 @@ def escolher_som(cel: Celular, som: dict, trilha: dict, avisos: list) -> None:
         # desceu por cima do campo de busca. Só esse aviso é tratado aqui: os comuns ("fechar"…)
         # fechariam a própria folha de sons.
         rascunho = [a for a in avisos if "Continuar editando" in str(a.get("seletor", {}).get("texto", ""))]
-        # 19/12/2026 13:13: o campo apareceu logo depois dos 10 s de espera; agora são 20 s
+        # 19/12/2026 13:13: o campo apareceu logo depois dos 10 s de espera. Medido em 20/12: 9, 13 e
+        # 19 s (a página de busca carrega pela VPN). Agora são 35 s.
         t0 = time.monotonic()
-        campo = cel.esperar(som["campo"], 20, rascunho)
+        campo = cel.esperar(som["campo"], 35, rascunho)
         if campo and time.monotonic() - t0 > 8:
             log(f"    o campo de busca de sons demorou {time.monotonic() - t0:.0f} s para aparecer")
         if not campo and rascunho and cel.fechar_aviso(cel.nos(), rascunho):

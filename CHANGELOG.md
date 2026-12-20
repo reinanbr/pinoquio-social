@@ -4,7 +4,7 @@ O que mudou no Pinóquio Social, do mais novo para o mais velho. Cada entrada di
 aprendeu com os posts, os logs, os bloqueios e os erros, e o que passou a fazer diferente.
 Datas no horário de Brasília.
 
-## 20/12/2026: campo de busca de sons que a leitura da tela não vê
+## 20/12/2026: busca de sons lenta no TikTok; rio repetido no gpcvsf
 
 ### O que aconteceu
 - Às 09:10 o TikTok do post da soma dos ímpares falhou com "o campo de busca de sons não
@@ -22,6 +22,12 @@ Datas no horário de Brasília.
   tela salva logo depois dos 10 s de espera. Depois de trocar de faixa, a folha de sons demora a
   carregar. A espera pela lupa passou para 25 s, e o log mostra quando a lupa ou o campo demoram
   mais de 8 s, para medir.
+- **TikTok (medido):** o campo de busca de sons levou 9, 13, 13 e 19 s para aparecer ao longo do dia.
+  A espera passou de 20 para 35 s.
+- **gpcvsf, rio repetido:** a bacia do Rio Xingu saiu em 19 e 20/12. Desde 15/12 o template do
+  slot "geo" é sorteado por peso, e os dois dias de cada par usavam o mesmo índice de rio. O
+  satélite já mudava de lugar no dia ímpar, mas a bacia não. Agora a bacia também muda: no dia
+  ímpar, o índice anda meia lista. Conferido no plano de 21 a 29/12: nenhum rio nem lugar repete.
 
 ## 19/12/2026: VPN que cai com a tela apagada; faixas que faltam na biblioteca do TikTok
 

@@ -145,7 +145,10 @@ def _geo(n: int) -> list[tuple[str, dict]]:
         sat = n % 2 == 0
     if sat:
         return [("satellite-view", {"spot": s, "mode": m}) for s, m in _ciclo(GEO_SAT, j)]
-    return [("river-basin", {"river": r}) for r in _ciclo(RIOS, j)] + \
+    # 20/12/2026: o Rio Xingu saiu em 19 e 20/12. Os dois dias de cada par (n // 2) davam o mesmo
+    # rio quando o sorteio caía em bacia nos dois; no dia ímpar, como no satélite, vai outro rio
+    jr = j + (len(RIOS) // 2 if n % 2 else 0)
+    return [("river-basin", {"river": r}) for r in _ciclo(RIOS, jr)] + \
            [("satellite-view", {"spot": s, "mode": m}) for s, m in _ciclo(GEO_SAT, j, 1)]
 
 
