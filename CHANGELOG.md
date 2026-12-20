@@ -17,6 +17,11 @@ Datas no horário de Brasília.
 - **TikTok:** se o campo não aparece e o teclado está aberto, o robô guarda a tela
   (`..._tiktok_som_sem_campo.png`), esconde o teclado com "voltar" e procura o campo mais 10 s.
   Achando, ele toca no campo (o teclado volta) e escreve a busca como sempre.
+- **TikTok (09:45):** na 2ª tentativa a busca funcionou, mas "Detach" não estava na biblioteca. Ao
+  passar para a reserva S.T.A.Y., o robô deu "a busca de sons não apareceu": a lupa estava na
+  tela salva logo depois dos 10 s de espera. Depois de trocar de faixa, a folha de sons demora a
+  carregar. A espera pela lupa passou para 25 s, e o log mostra quando a lupa ou o campo demoram
+  mais de 8 s, para medir.
 
 ## 19/12/2026: VPN que cai com a tela apagada; faixas que faltam na biblioteca do TikTok
 

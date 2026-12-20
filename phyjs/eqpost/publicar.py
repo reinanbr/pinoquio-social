@@ -312,9 +312,14 @@ def escolher_som(cel: Celular, som: dict, trilha: dict, avisos: list) -> None:
     cel.tocar(no)
     pausa(2.5, 4)
     for indice in range(som.get("tentativas", 3)):
-        lupa = cel.esperar(som["pesquisar"], 10, avisos)
+        # 20/12/2026 09:45: depois de trocar de faixa a folha de sons demorou a carregar, e a lupa
+        # estava na tela logo depois dos 10 s de espera; agora são 25 s, e a demora vai para o log
+        t0 = time.monotonic()
+        lupa = cel.esperar(som["pesquisar"], 25, avisos)
         if not lupa:
             raise Falha("a busca de sons não apareceu")
+        if time.monotonic() - t0 > 8:
+            log(f"    a lupa da busca de sons demorou {time.monotonic() - t0:.0f} s para aparecer")
         cel.tocar(lupa)
         pausa(1.5, 2.5)
         # 14/12/2026: o banner "Continuar editando esta publicação?" (de uma edição interrompida)
@@ -322,7 +327,10 @@ def escolher_som(cel: Celular, som: dict, trilha: dict, avisos: list) -> None:
         # fechariam a própria folha de sons.
         rascunho = [a for a in avisos if "Continuar editando" in str(a.get("seletor", {}).get("texto", ""))]
         # 19/12/2026 13:13: o campo apareceu logo depois dos 10 s de espera; agora são 20 s
+        t0 = time.monotonic()
         campo = cel.esperar(som["campo"], 20, rascunho)
+        if campo and time.monotonic() - t0 > 8:
+            log(f"    o campo de busca de sons demorou {time.monotonic() - t0:.0f} s para aparecer")
         if not campo and rascunho and cel.fechar_aviso(cel.nos(), rascunho):
             # 19/12/2026: o aviso desceu no fim da espera e cobriu o campo (que some da tela);
             # fechado o aviso, espera o campo mais uma vez
