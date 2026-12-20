@@ -1,0 +1,20 @@
+# Conceito — escrito direto em português
+id: infinitos_diferentes
+tipo: conceito
+idioma: pt
+ordem: 21
+titulo: Existem Infinitos Maiores
+gancho: Existem *mais* números reais do que números naturais, mesmo os dois sendo infinitos.
+equacao: '\aleph_0 < 2^{\aleph_0}'
+tags: [infinito, cantor, conjuntos]
+legenda: >
+  Pelo argumento da diagonal de Georg Cantor, de 1891, nenhuma lista contém todos os números reais.
+  O infinito dos reais é maior que o infinito dos naturais.
+capitulos:
+  - texto: Dois conjuntos têm o mesmo tamanho quando dá para *parear* seus elementos um a um, sem sobrar nenhum.
+  - texto: Os naturais e os pares têm o mesmo tamanho. 1 com 2, 2 com 4, 3 com 6, e ninguém fica sem par.
+    tex: 'n \leftrightarrow 2n'
+  - texto: Em 1891, Georg Cantor mostrou que com os números reais isso é *impossível*.
+  - texto: Imagine uma lista com todos os reais entre 0 e 1. Monte um número que difere do 1º na 1ª casa, do 2º na 2ª, e assim por diante.
+  - texto: Esse número não está na lista. Toda lista deixa algum de fora. Os reais são um infinito *maior*.
+curiosidade: As frações parecem mais numerosas que os naturais, mas não são. Cantor mostrou que dá para pôr todas numa lista.

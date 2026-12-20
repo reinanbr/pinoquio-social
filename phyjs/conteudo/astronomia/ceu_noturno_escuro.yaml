@@ -1,0 +1,18 @@
+# Conceito — escrito direto em português
+id: ceu_noturno_escuro
+tipo: conceito
+idioma: pt
+ordem: 25
+titulo: Por Que a Noite É Escura?
+gancho: Se o universo tem bilhões de estrelas, o céu à noite deveria *brilhar inteiro*. Por que não brilha?
+tags: [cosmologia, olbers, universo]
+legenda: >
+  É o paradoxo de Olbers. Num universo infinito, eterno e sem mudanças, toda direção do céu terminaria
+  numa estrela. A noite é escura porque o universo tem idade finita e está em expansão.
+capitulos:
+  - texto: Num universo infinito e cheio de estrelas, qualquer direção do céu acabaria batendo numa estrela.
+  - texto: A noite inteira deveria brilhar como a superfície do Sol. É o *paradoxo de Olbers*, discutido por Heinrich Olbers no século XIX.
+  - texto: A resposta é que o universo tem *idade*, cerca de 13,8 bilhões de anos. A luz das estrelas muito distantes ainda não chegou aqui.
+  - texto: E as estrelas não brilham para sempre. Não há estrelas suficientes, por tempo suficiente, para cobrir o céu.
+  - texto: A expansão do universo ainda estica a luz que vem de longe e a enfraquece.
+curiosidade: Uma das primeiras pessoas a sugerir essa resposta foi o escritor Edgar Allan Poe, em 1848, no ensaio Eureka.

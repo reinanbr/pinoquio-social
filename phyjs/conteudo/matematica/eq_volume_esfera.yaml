@@ -1,0 +1,28 @@
+# Equação — escrito direto em português
+id: eq_volume_esfera
+tipo: equacao
+idioma: pt
+ordem: 25
+titulo: O Volume da Esfera
+gancho: Quanto cabe numa bola de raio r? A fórmula tem um *4/3* curioso.
+equacao: 'V = \frac{4}{3}\pi r^3'
+tags: [geometria, esfera, volume]
+legenda: >
+  O volume da esfera é 4/3·π·r³. Ele cresce com o cubo do raio: uma bola com o dobro do raio tem
+  oito vezes o volume.
+simbolos:
+  - tex: V
+    nome: volume
+    texto: O espaço dentro da esfera.
+    unidade: '\mathrm{m^3}'
+  - tex: '\pi'
+    nome: pi
+    texto: A razão entre a volta e o diâmetro de qualquer círculo, 3,14159…
+  - tex: 'r^3'
+    nome: raio, ao cubo
+    texto: Dobre o raio e o volume fica *8 vezes* maior.
+    unidade: '\mathrm{m}'
+exemplo:
+  - tex: ['V = \frac{4}{3}\pi \cdot 6371^3\ \mathrm{km^3}', 'V \approx 1{,}08 \cdot 10^{12}\ \mathrm{km^3}']
+    nota: Com raio de 6.371 km, a Terra tem cerca de um trilhão de quilômetros cúbicos.
+curiosidade: Arquimedes descobriu que a esfera ocupa 2/3 do cilindro que a envolve e pediu esse desenho no seu túmulo. Cícero o encontrou em 75 a.C.

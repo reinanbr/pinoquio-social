@@ -6,6 +6,23 @@ Datas no horário de Brasília.
 
 ## 20/12/2026: busca de sons lenta no TikTok; rio repetido no gpcvsf
 
+### Novo: 30 roteiros do phyjs
+- A geração da madrugada avisou que só restavam 2 roteiros inéditos por post, e `reciclar` está
+  desligado: a partir de 24/12 o phyjs ficaria sem vídeo. Pedido do usuário: escrever mais.
+- 10 provas (ordem 16 a 25): série harmônica, bisseção para √2, apertos de mão, derivada de x²,
+  Arquimedes e o π, ângulos de um polígono, soma dos quadrados, série de Leibniz, subconjuntos e
+  soma dos cubos.
+- 10 equações: densidade, potência elétrica, Snell, Hooke, queda livre, energia potencial, fator
+  de Lorentz, Coulomb, pêndulo e volume da esfera.
+- 10 conceitos: Monty Hall, trovão depois do raio, o que é π, estações do ano, água fervendo na
+  altitude, infinitos maiores, buraco negro, efeito Doppler, número de ouro e noite escura (Olbers).
+- Seguem o aprendizado: mais matemática e vídeos de 35 a 57 s pelo `./eq validar` (acima de 60 s
+  rendem menos). Só fatos conhecidos e conferidos, sem números duvidosos.
+- Fórmulas largas: a prévia da série harmônica mostrou que uma fórmula de largura 177 (mathtext,
+  10 pt) fica pequena demais no vídeo. A maior já publicada tem 165. As três novas acima disso
+  viraram duas linhas ou ficaram mais curtas.
+- Agora há 44 roteiros inéditos.
+
 ### O que aconteceu
 - Às 09:10 o TikTok do post da soma dos ímpares falhou com "o campo de busca de sons não
   apareceu", mesmo com a espera de 20 s. O mesmo tinha acontecido em 19/12 às 13:13.

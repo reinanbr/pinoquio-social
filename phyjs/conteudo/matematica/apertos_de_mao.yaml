@@ -1,0 +1,23 @@
+# Prova — escrito direto em português
+id: apertos_de_mao
+tipo: prova
+idioma: pt
+ordem: 18
+titulo: Quantos Apertos de Mão?
+gancho: Numa festa com *n* pessoas, todo mundo cumprimenta todo mundo uma vez. Quantos apertos de mão?
+equacao: 'A = \frac{n(n-1)}{2}'
+tags: [combinatoria, contagem, demonstracao]
+legenda: >
+  Com n pessoas há n(n − 1)/2 apertos de mão: cada uma das n cumprimenta n − 1 pessoas, e cada
+  aperto é contado duas vezes. É o número de pares que dá para formar com n pessoas.
+passos:
+  - tex: 'n - 1'
+    nota: Cada pessoa aperta a mão de todas as outras, n − 1 pessoas.
+  - tex: 'n \cdot (n - 1)'
+    nota: Somando o que cada uma das n pessoas fez…
+  - tex: 'A = \frac{n(n-1)}{2}'
+    nota: …cada aperto foi contado duas vezes, uma por pessoa. Divida por 2.
+  - tex: 'n = 4:\ A = \frac{4 \cdot 3}{2} = 6'
+    nota: Com 4 pessoas, 6 apertos. Dá para conferir desenhando.
+  - tex: 'n = 23:\ A = 253'
+    nota: Com 23 pessoas, 253. São os 253 pares do *paradoxo do aniversário*.

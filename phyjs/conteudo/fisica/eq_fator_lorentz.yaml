@@ -1,0 +1,28 @@
+# Equação — escrito direto em português
+id: eq_fator_lorentz
+tipo: equacao
+idioma: pt
+ordem: 22
+titulo: O Fator de Lorentz
+gancho: Quanto mais rápido um relógio anda, mais devagar ele marca o tempo para quem ficou. *Quanto mais devagar?*
+equacao: '\gamma = \frac{1}{\sqrt{1 - v^2/c^2}}'
+tags: [relatividade, tempo, einstein]
+legenda: >
+  O fator de Lorentz mede a dilatação do tempo na relatividade especial. Ele só fica grande perto da
+  velocidade da luz: a 10% dela, os relógios diferem só 0,5%; a 80%, 67%.
+simbolos:
+  - tex: '\gamma'
+    nome: fator de Lorentz
+    texto: Quantas vezes o tempo de quem viaja passa mais devagar, visto por quem ficou.
+  - tex: 'v^2'
+    nome: velocidade, ao quadrado
+    texto: A velocidade de quem viaja.
+    unidade: '\mathrm{m/s}'
+  - tex: 'c^2'
+    nome: velocidade da luz, ao quadrado
+    texto: Quase 300 mil km por segundo, o limite de velocidade do universo.
+    unidade: '\mathrm{m/s}'
+exemplo:
+  - tex: ['v = 0{,}8\,c \Rightarrow \gamma = \frac{1}{\sqrt{1 - 0{,}64}}', '\gamma = \frac{1}{0{,}6} \approx 1{,}67']
+    nota: A 80% da velocidade da luz, 1 hora a bordo vale 1 hora e 40 minutos para quem ficou.
+curiosidade: Os satélites de GPS precisam corrigir os relógios. Somando os efeitos da relatividade, eles adiantam cerca de 38 microssegundos por dia.

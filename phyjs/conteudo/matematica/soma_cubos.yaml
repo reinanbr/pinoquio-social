@@ -1,0 +1,25 @@
+# Prova — escrito direto em português
+id: soma_cubos
+tipo: prova
+idioma: pt
+ordem: 25
+titulo: A Soma dos Cubos
+gancho: 1³ + 2³ + 3³ é igual a (1 + 2 + 3)². E isso vale *sempre*.
+equacao: '\sum_{k=1}^{n} k^3 = (\sum_{k=1}^{n} k)^2'
+tags: [somatorio, inducao, demonstracao]
+legenda: >
+  A soma dos n primeiros cubos é o quadrado da soma 1 + 2 + … + n, identidade conhecida como teorema
+  de Nicômaco. A prova é por indução: vale para n = 1 e, se vale para n, vale para n + 1.
+passos:
+  - tex: ['1^3 = 1 = 1^2', '1^3 + 2^3 = 9 = 3^2', '1^3 + 2^3 + 3^3 = 36 = 6^2']
+    nota: E 1, 3 e 6 são as somas 1, 1 + 2 e 1 + 2 + 3.
+  - tex: '\sum_{k=1}^{n} k^3 = \frac{n^2(n+1)^2}{4}'
+    nota: O lado direito é a soma de Gauss ao quadrado. Prove por indução.
+  - tex: '\frac{n^2(n+1)^2}{4} + (n+1)^3'
+    nota: Suponha que vale até n e some o próximo cubo.
+  - tex: '\frac{(n+1)^2 (n^2 + 4n + 4)}{4}'
+    nota: Ponha (n + 1)² em evidência.
+  - tex: '\frac{(n+1)^2 (n+2)^2}{4}'
+    nota: Dentro dos parênteses está (n + 2)². É a mesma fórmula, agora para n + 1.
+  - tex: '1^3 + \cdots + n^3 = (1 + \cdots + n)^2'
+    nota: Vale para 1 e passa de cada n para o seguinte. Logo, vale *para todo n*.

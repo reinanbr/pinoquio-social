@@ -1,0 +1,21 @@
+# Conceito — escrito direto em português
+id: monty_hall
+tipo: conceito
+idioma: pt
+ordem: 16
+titulo: O Problema de Monty Hall
+gancho: Três portas, um carro. Você escolhe uma, o apresentador abre outra, vazia. Vale a pena *trocar*?
+equacao: 'P(\mathrm{trocar}) = \frac{2}{3}'
+tags: [probabilidade, paradoxo, logica]
+legenda: >
+  No problema de Monty Hall, trocar de porta dobra a chance de ganhar, de 1/3 para 2/3. Isso porque o
+  apresentador sabe onde está o carro e sempre abre uma porta vazia.
+capitulos:
+  - texto: Num programa de TV há três portas. Atrás de uma, um carro. Atrás das outras, nada. Você escolhe uma.
+  - texto: O apresentador, que sabe onde está o carro, abre uma das outras duas, sempre uma vazia.
+  - texto: Então ele oferece a troca. Parece meio a meio, mas *não é*.
+  - texto: Sua primeira escolha acerta 1 vez em 3. Nas outras 2, o carro está numa das portas que você não pegou.
+    tex: 'P(\mathrm{ficar}) = \frac{1}{3}'
+  - texto: O apresentador tira a porta vazia, e esses 2/3 ficam todos na porta que sobrou. Trocar ganha *2 vezes em 3*.
+    tex: 'P(\mathrm{trocar}) = \frac{2}{3}'
+curiosidade: Em 1990, Marilyn vos Savant deu essa resposta numa revista e recebeu milhares de cartas dizendo que ela estava errada, inclusive de matemáticos.

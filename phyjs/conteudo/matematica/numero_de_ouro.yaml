@@ -1,0 +1,23 @@
+# Conceito — escrito direto em português
+id: numero_de_ouro
+tipo: conceito
+idioma: pt
+ordem: 24
+titulo: O Número de Ouro
+gancho: Divida cada número de Fibonacci pelo anterior. O resultado se aproxima de *1,618…*
+equacao: '\varphi = \frac{1 + \sqrt{5}}{2}'
+tags: [fibonacci, numerodeouro, sequencias]
+legenda: >
+  As razões entre termos seguidos da sequência de Fibonacci se aproximam do número de ouro,
+  φ = (1 + √5)/2 ≈ 1,618, a solução positiva de x² = x + 1.
+capitulos:
+  - texto: A sequência de Fibonacci começa com 1 e 1. Cada termo seguinte é a soma dos dois anteriores.
+    tex: '1,\ 1,\ 2,\ 3,\ 5,\ 8,\ 13,\ 21,\ 34\ldots'
+  - texto: Divida cada termo pelo anterior. As razões oscilam e vão se fechando num número.
+    tex: ['\frac{13}{8} = 1{,}625', '\frac{21}{13} \approx 1{,}615', '\frac{34}{21} \approx 1{,}619']
+  - texto: Esse número é o *número de ouro*, φ. Ele é a solução positiva de x² = x + 1.
+    tex: '\varphi^2 = \varphi + 1'
+  - texto: Resolvendo, φ = (1 + √5)/2 = 1,6180339… Um número irracional.
+    tex: '\varphi = \frac{1 + \sqrt{5}}{2}'
+  - texto: E tem uma propriedade rara. O inverso de φ é φ − 1, ou seja, 0,618…
+curiosidade: Muito do que se diz sobre φ na arte e na natureza é exagero. Mas na geometria ele aparece de verdade, a diagonal do pentágono regular dividida pelo lado dá φ.

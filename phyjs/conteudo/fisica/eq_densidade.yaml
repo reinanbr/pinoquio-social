@@ -1,0 +1,29 @@
+# Equação — escrito direto em português
+id: eq_densidade
+tipo: equacao
+idioma: pt
+ordem: 16
+titulo: Densidade
+gancho: Por que um quilo de chumbo cabe na mão e um quilo de isopor não? *Densidade*.
+equacao: '\rho = \frac{m}{V}'
+tags: [densidade, materia, hidrostatica]
+legenda: >
+  Densidade é massa dividida por volume. Um litro de água tem 1 kg; um litro de ouro, 19,3 kg. Quem
+  é menos denso que a água boia nela, como o gelo e a maioria das madeiras.
+simbolos:
+  - tex: '\rho'
+    nome: densidade
+    texto: Quanta massa cabe em cada pedaço de volume. É a letra grega *rô*.
+    unidade: '\mathrm{kg/m^3}'
+  - tex: m
+    nome: massa
+    texto: Quanto de matéria o corpo tem.
+    unidade: '\mathrm{kg}'
+  - tex: V
+    nome: volume
+    texto: O espaço que o corpo ocupa.
+    unidade: '\mathrm{m^3}'
+exemplo:
+  - tex: ['\rho = \frac{19{,}3\ \mathrm{kg}}{0{,}001\ \mathrm{m^3}}', '\rho = 19\,300\ \mathrm{kg/m^3}']
+    nota: Um litro de ouro tem 19,3 kg. Um litro de água, só 1 kg.
+curiosidade: O ósmio e o irídio disputam o posto de elemento mais denso, com cerca de 22,6 g/cm³, quase o dobro do chumbo.

@@ -1,0 +1,20 @@
+# Conceito — escrito direto em português
+id: relampago_trovao
+tipo: conceito
+idioma: pt
+ordem: 17
+titulo: Por Que o Trovão Vem Depois?
+gancho: O raio e o trovão acontecem *juntos*. Por que o barulho chega só depois?
+equacao: 'd \approx \frac{t}{3}\ \mathrm{km}'
+tags: [som, luz, tempestade]
+legenda: >
+  Luz e som saem juntos do raio, mas o som anda a uns 343 m/s, quase um milhão de vezes mais devagar
+  que a luz. Cada 3 segundos de espera são cerca de 1 km de distância.
+capitulos:
+  - texto: O raio e o trovão nascem no mesmo instante. O trovão é o ar que se expande de repente, aquecido pela descarga.
+  - texto: A luz viaja a 300 mil km por segundo e chega até você praticamente na hora.
+  - texto: O som é bem mais lento, cerca de 343 metros por segundo no ar a 20 °C.
+  - texto: Ele leva uns 3 segundos para andar 1 km. Conte os segundos entre o clarão e o trovão e *divida por 3*.
+    tex: 'd \approx \frac{t}{3}\ \mathrm{km}'
+  - texto: Contou 9 segundos? O raio caiu a uns 3 km. Se o intervalo é curto, procure abrigo.
+curiosidade: O ar no canal de um raio chega perto de 30 mil °C, umas cinco vezes a temperatura da superfície do Sol.

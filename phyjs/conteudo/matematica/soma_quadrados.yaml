@@ -1,0 +1,25 @@
+# Prova — escrito direto em português
+id: soma_quadrados
+tipo: prova
+idioma: pt
+ordem: 22
+titulo: A Soma dos Quadrados
+gancho: 1 + 4 + 9 + 16 + … Existe uma fórmula *exata* para essa soma, e a prova é um truque de cancelamento.
+equacao: '1^2 + 2^2 + \cdots + n^2 = \frac{n(n+1)(2n+1)}{6}'
+tags: [somatorio, algebra, demonstracao]
+legenda: >
+  A soma dos n primeiros quadrados é n(n + 1)(2n + 1)/6. A prova usa uma soma telescópica: as
+  diferenças entre cubos seguidos se cancelam quase todas.
+passos:
+  - tex: '(k+1)^3 - k^3 = 3k^2 + 3k + 1'
+    nota: Comece com uma identidade que vale para todo k.
+  - tex: '\sum_{k=1}^{n} [(k+1)^3 - k^3] = (n+1)^3 - 1'
+    nota: Somando de 1 até n, quase tudo se cancela. Sobra o último cubo menos o primeiro.
+  - tex: '(n+1)^3 - 1 = 3S + 3\frac{n(n+1)}{2} + n'
+    nota: Do outro lado aparecem S, a soma dos quadrados, e a soma de Gauss.
+  - tex: '3S = (n+1)^3 - (n+1) - \frac{3n(n+1)}{2}'
+    nota: Isole 3S.
+  - tex: '3S = \frac{n(n+1)(2n+1)}{2}'
+    nota: Ponha (n + 1) em evidência e simplifique.
+  - tex: 'S = \frac{n(n+1)(2n+1)}{6}'
+    nota: Divida por 3. Para n = 10, a soma dá *385*.

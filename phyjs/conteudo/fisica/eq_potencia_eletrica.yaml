@@ -1,0 +1,29 @@
+# Equação — escrito direto em português
+id: eq_potencia_eletrica
+tipo: equacao
+idioma: pt
+ordem: 17
+titulo: Potência Elétrica
+gancho: Por que o chuveiro elétrico pede um fio tão *grosso*? A conta está aqui.
+equacao: 'P = U \cdot i'
+tags: [eletricidade, energia, potencia]
+legenda: >
+  Potência elétrica é tensão vezes corrente. Para a mesma potência, quanto menor a tensão, maior a
+  corrente, e mais grosso precisa ser o fio.
+simbolos:
+  - tex: P
+    nome: potência
+    texto: Quanta energia o aparelho usa a cada segundo.
+    unidade: '\mathrm{W}'
+  - tex: U
+    nome: tensão
+    texto: A "força" da tomada. No Brasil, 127 V ou 220 V.
+    unidade: '\mathrm{V}'
+  - tex: i
+    nome: corrente
+    texto: Quanta carga elétrica passa pelo fio a cada segundo.
+    unidade: '\mathrm{A}'
+exemplo:
+  - tex: ['i = \frac{P}{U} = \frac{5500\ \mathrm{W}}{220\ \mathrm{V}}', 'i = 25\ \mathrm{A}']
+    nota: Um chuveiro de 5.500 W em 220 V puxa 25 A. Em 127 V, seriam mais de 43 A.
+curiosidade: A conta de luz cobra em kWh. 1 kWh é a energia de um aparelho de 1.000 W ligado por uma hora.

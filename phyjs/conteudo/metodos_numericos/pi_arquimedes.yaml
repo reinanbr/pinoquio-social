@@ -1,0 +1,23 @@
+# Prova — escrito direto em português
+id: pi_arquimedes
+tipo: prova
+idioma: pt
+ordem: 20
+titulo: Como Arquimedes Cercou o π
+gancho: Sem calculadora, há mais de 2.200 anos, Arquimedes mostrou que π fica entre *3,1408 e 3,1429*.
+equacao: '\frac{223}{71} < \pi < \frac{22}{7}'
+tags: [pi, arquimedes, aproximacao]
+legenda: >
+  Arquimedes calculou perímetros de polígonos de 96 lados por dentro e por fora do círculo e
+  concluiu que 223/71 < π < 22/7. Aqui aparecem os polígonos de dentro, que dão o limite de baixo.
+passos:
+  - tex: '6r < 2\pi r \;\Rightarrow\; \pi > 3'
+    nota: Um hexágono dentro do círculo tem perímetro 6r, menor que a volta, 2πr.
+  - tex: 'n \cdot \sin\frac{180^\circ}{n} < \pi'
+    nota: Com n lados, metade do perímetro (num círculo de raio 1) fica abaixo de π.
+  - tex: ['n = 12:\ 3{,}1058', 'n = 24:\ 3{,}1326', 'n = 48:\ 3{,}1394']
+    nota: Dobrando os lados, o polígono abraça o círculo cada vez mais.
+  - tex: 'n = 96:\ 3{,}1410 < \pi'
+    nota: Arquimedes parou nos 96 lados.
+  - tex: '\frac{223}{71} < \pi < \frac{22}{7}'
+    nota: Com polígonos por fora fez o limite de cima. Arredondando com frações, π ficou entre 3,1408 e 3,1429.

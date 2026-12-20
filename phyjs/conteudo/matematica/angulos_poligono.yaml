@@ -1,0 +1,23 @@
+# Prova — escrito direto em português
+id: angulos_poligono
+tipo: prova
+idioma: pt
+ordem: 21
+titulo: Os Ângulos de um Polígono
+gancho: Por que os ângulos de um triângulo somam *180°*? E os de um hexágono, quanto somam?
+equacao: 'S = (n - 2) \cdot 180^\circ'
+tags: [geometria, angulos, poligonos]
+legenda: >
+  A soma dos ângulos internos de um polígono convexo de n lados é (n − 2)·180°. As diagonais que
+  saem de um vértice dividem o polígono em n − 2 triângulos, e cada triângulo soma 180°.
+passos:
+  - tex: '\alpha + \beta + \gamma = 180^\circ'
+    nota: Trace pelo vértice de cima uma paralela à base. Os três ângulos formam um ângulo raso.
+  - tex: 'n - 2'
+    nota: Num polígono convexo de n lados, as diagonais de um vértice o cortam em n − 2 triângulos.
+  - tex: 'S = (n - 2) \cdot 180^\circ'
+    nota: Os ângulos desses triângulos somam exatamente os ângulos do polígono.
+  - tex: ['n = 4:\ S = 360^\circ', 'n = 6:\ S = 720^\circ']
+    nota: Quadriláteros somam 360°. Hexágonos, 720°.
+  - tex: '\frac{720^\circ}{6} = 120^\circ'
+    nota: Por isso cada ângulo do hexágono regular, o formato dos favos de mel, tem *120°*.

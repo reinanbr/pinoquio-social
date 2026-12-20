@@ -1,0 +1,26 @@
+# Prova — escrito direto em português
+id: serie_harmonica
+tipo: prova
+idioma: pt
+ordem: 16
+titulo: A Soma Que Nunca Para
+gancho: 1 + 1/2 + 1/3 + 1/4 + … As parcelas encolhem, mas a soma *cresce sem limite*.
+equacao: '1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \cdots = \infty'
+tags: [series, infinito, demonstracao]
+legenda: >
+  A série harmônica diverge: a soma passa de qualquer número, só que muito devagar. A prova, do
+  século XIV, é de Nicole Oresme: agrupar as parcelas em blocos que valem mais de 1/2 cada.
+passos:
+  - tex: 'H = 1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \frac{1}{5} + \cdots'
+    nota: Some os inversos de todos os números naturais.
+  - tex: ['H = 1 + \frac{1}{2} + (\frac{1}{3} + \frac{1}{4})', '+ (\frac{1}{5} + \cdots + \frac{1}{8}) + \cdots']
+    nota: Agrupe as parcelas em blocos de 2, 4, 8, 16…
+    transicao: reescrever
+  - tex: '\frac{1}{3} + \frac{1}{4} > \frac{1}{4} + \frac{1}{4} = \frac{1}{2}'
+    nota: Cada parcela de um bloco é maior ou igual à última dele. O bloco passa de 1/2.
+  - tex: '\frac{1}{5} + \cdots + \frac{1}{8} > 4 \cdot \frac{1}{8} = \frac{1}{2}'
+    nota: O mesmo vale para o bloco seguinte, e para todos os outros.
+  - tex: 'H > 1 + \frac{1}{2} + \frac{1}{2} + \frac{1}{2} + \cdots'
+    nota: São infinitos blocos de mais de 1/2 cada.
+  - tex: 'H = \infty'
+    nota: A soma passa de *qualquer número*. Mas devagar, são 12.367 parcelas só para passar de 10.

@@ -1,0 +1,19 @@
+# Conceito — escrito direto em português
+id: estacoes_do_ano
+tipo: conceito
+idioma: pt
+ordem: 19
+titulo: Por Que Existem Estações?
+gancho: Não é porque a Terra *chega mais perto* do Sol. Ela passa mais perto no começo de janeiro.
+tags: [estacoes, terra, sol]
+legenda: >
+  As estações vêm da inclinação de 23,4° do eixo da Terra, não da distância ao Sol. A Terra passa
+  mais perto do Sol no começo de janeiro, no verão do hemisfério Sul e no inverno do Norte.
+capitulos:
+  - texto: A Terra passa mais perto do Sol no começo de *janeiro*. Mas janeiro é verão no Brasil e inverno na Europa.
+  - texto: Se a distância mandasse, o planeta inteiro teria a mesma estação ao mesmo tempo.
+  - texto: A causa é a *inclinação* do eixo da Terra, de cerca de 23,4 graus.
+    tex: '23{,}4^\circ'
+  - texto: Durante o ano, cada hemisfério passa meses mais virado para o Sol. Lá, o Sol sobe mais alto e os dias ficam mais longos.
+  - texto: Com o Sol alto, a mesma luz cai numa área menor do chão e esquenta mais. É o verão.
+curiosidade: Perto do equador o Sol fica alto o ano todo, e as estações quase não aparecem na temperatura.

@@ -1,0 +1,29 @@
+# Equação — escrito direto em português
+id: eq_pendulo
+tipo: equacao
+idioma: pt
+ordem: 24
+titulo: O Período do Pêndulo
+gancho: Um pêndulo de *1 metro* leva cerca de 1 segundo para ir de um lado ao outro. Por quê?
+equacao: 'T = 2\pi\sqrt{L/g}'
+tags: [pendulo, oscilacao, tempo]
+legenda: >
+  O período do pêndulo simples depende só do comprimento e da gravidade, T = 2π√(L/g). Não depende da
+  massa e, para oscilações pequenas, quase não depende da amplitude.
+simbolos:
+  - tex: T
+    nome: período
+    texto: O tempo de uma oscilação completa, ida e volta.
+    unidade: '\mathrm{s}'
+  - tex: L
+    nome: comprimento
+    texto: Do ponto de apoio até o centro da massa pendurada.
+    unidade: '\mathrm{m}'
+  - tex: g
+    nome: aceleração da gravidade
+    texto: Com gravidade menor, como na Lua, o pêndulo fica *mais lento*.
+    unidade: '\mathrm{m/s^2}'
+exemplo:
+  - tex: ['T = 2\pi\sqrt{1/9{,}8}', 'T \approx 2{,}0\ \mathrm{s}']
+    nota: Com 1 m, a ida e volta leva 2 s, cerca de 1 s para cada lado.
+curiosidade: Como o período não depende da massa e quase não depende da amplitude, o pêndulo marcou o tempo dos relógios mais precisos por quase três séculos.

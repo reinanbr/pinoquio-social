@@ -1,0 +1,18 @@
+# Conceito — escrito direto em português
+id: agua_ferve_altitude
+tipo: conceito
+idioma: pt
+ordem: 20
+titulo: A Água Sempre Ferve a 100 °C?
+gancho: Só no nível do mar. No alto do Everest, a água ferve a uns *70 °C*.
+tags: [pressao, agua, temperatura]
+legenda: >
+  A água ferve quando a pressão do seu vapor iguala a pressão do ar. Subindo, a pressão cai e a
+  fervura vem antes. A panela de pressão faz o contrário e passa dos 100 °C.
+capitulos:
+  - texto: A água ferve quando a pressão do vapor que ela solta *iguala* a pressão do ar. No nível do mar, isso acontece a 100 °C.
+  - texto: Subindo, há menos ar acima de você. A pressão cai, e a água ferve antes.
+  - texto: Em La Paz, a uns 3.600 m de altitude, ela ferve perto de 88 °C. No topo do Everest, perto de 70 °C.
+  - texto: Por isso o feijão demora mais no alto. A água ferve, mas está *menos quente*.
+  - texto: A panela de pressão faz o contrário. Ela aumenta a pressão, e a água chega a uns 120 °C sem ferver.
+curiosidade: Numa câmara de vácuo, a água ferve em temperatura ambiente. Com pouca pressão, nem precisa esquentar.

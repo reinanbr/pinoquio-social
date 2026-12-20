@@ -1,0 +1,26 @@
+# Prova — escrito direto em português
+id: derivada_x2
+tipo: prova
+idioma: pt
+ordem: 19
+titulo: A Derivada de x²
+gancho: Por que a derivada de x² é *2x*? Dá para provar com álgebra e um limite.
+equacao: '\frac{d}{dx}\, x^2 = 2x'
+tags: [calculo, derivada, demonstracao]
+legenda: >
+  A derivada mede a inclinação de uma curva em cada ponto. Pela definição, com um limite, a
+  inclinação de y = x² no ponto x é exatamente 2x.
+passos:
+  - tex: 'f''(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}'
+    nota: A derivada é a inclinação entre dois pontos da curva, com a distância h indo a zero.
+  - tex: 'f''(x) = \lim_{h \to 0} \frac{(x+h)^2 - x^2}{h}'
+    nota: Use f(x) = x².
+    transicao: substituir
+  - tex: 'f''(x) = \lim_{h \to 0} \frac{x^2 + 2xh + h^2 - x^2}{h}'
+    nota: Expanda o quadrado da soma.
+  - tex: 'f''(x) = \lim_{h \to 0} \frac{2xh + h^2}{h}'
+    nota: O x² se cancela.
+  - tex: 'f''(x) = \lim_{h \to 0} (2x + h)'
+    nota: Divida por h, que ainda não é zero antes do limite.
+  - tex: 'f''(x) = 2x'
+    nota: Com h indo a zero, sobra *2x*. Em x = 3, a inclinação da curva é 6.

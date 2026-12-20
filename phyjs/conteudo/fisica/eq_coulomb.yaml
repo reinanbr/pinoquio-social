@@ -1,0 +1,37 @@
+# Equação — escrito direto em português
+id: eq_coulomb
+tipo: equacao
+idioma: pt
+ordem: 23
+titulo: A Lei de Coulomb
+gancho: Cargas iguais se repelem e opostas se atraem. Mas com *quanta força*?
+equacao: 'F = k\,\frac{q_1\,q_2}{d^2}'
+tags: [eletricidade, cargas, forca]
+legenda: >
+  Lei de Coulomb: a força entre duas cargas é proporcional ao produto delas e cai com o quadrado da
+  distância, do mesmo jeito que a gravitação de Newton.
+simbolos:
+  - tex: F
+    nome: força elétrica
+    texto: Atração, se as cargas têm sinais opostos. Repulsão, se têm sinais iguais.
+    unidade: '\mathrm{N}'
+  - tex: k
+    nome: constante eletrostática
+    texto: No vácuo, cerca de 9 bilhões.
+    unidade: '\mathrm{N\,m^2/C^2}'
+  - tex: 'q_1'
+    nome: carga 1
+    texto: A quantidade de carga elétrica do primeiro corpo.
+    unidade: '\mathrm{C}'
+  - tex: 'q_2'
+    nome: carga 2
+    texto: A do segundo corpo.
+    unidade: '\mathrm{C}'
+  - tex: d
+    nome: distância
+    texto: Entra ao quadrado. Dobre a distância e a força cai para *um quarto*.
+    unidade: '\mathrm{m}'
+exemplo:
+  - tex: ['F = 9 \cdot 10^9 \cdot \frac{10^{-6} \cdot 10^{-6}}{1^2}', 'F = 9 \cdot 10^{-3}\ \mathrm{N}']
+    nota: Duas cargas de 1 microcoulomb, a 1 m de distância, se empurram com 0,009 N.
+curiosidade: Charles-Augustin de Coulomb mediu essa força em 1785 com uma balança de torção, um fio fino que torce com forças minúsculas.

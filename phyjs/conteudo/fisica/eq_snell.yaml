@@ -1,0 +1,29 @@
+# Equação — escrito direto em português
+id: eq_snell
+tipo: equacao
+idioma: pt
+ordem: 18
+titulo: A Lei de Snell
+gancho: Por que um canudo parece *quebrado* dentro do copo d'água?
+equacao: 'n_1 \sin\theta_1 = n_2 \sin\theta_2'
+tags: [optica, luz, refracao]
+legenda: >
+  A Lei de Snell diz quanto a luz se desvia ao passar de um meio para outro. O índice de refração
+  mede quanto a luz fica mais lenta: na água ele vale 1,33.
+simbolos:
+  - tex: 'n_1'
+    nome: índice de refração do 1º meio
+    texto: Quanto a luz é mais lenta nele do que no vácuo. No ar, quase 1.
+  - tex: '\theta_1'
+    nome: ângulo de incidência
+    texto: O ângulo da luz que chega, medido a partir da reta perpendicular à superfície.
+  - tex: 'n_2'
+    nome: índice de refração do 2º meio
+    texto: Na água, 1,33. A luz anda ali cerca de *25% mais devagar*.
+  - tex: '\theta_2'
+    nome: ângulo de refração
+    texto: O novo ângulo, depois de atravessar a superfície.
+exemplo:
+  - tex: ['1 \cdot \sin 30^\circ = 1{,}33 \cdot \sin\theta_2', '\sin\theta_2 \approx 0{,}376 \Rightarrow \theta_2 \approx 22^\circ']
+    nota: A luz que chega a 30° entra na água a 22°. É esse desvio que "quebra" o canudo.
+curiosidade: O persa Ibn Sahl descreveu essa lei no ano 984, mais de seis séculos antes de Willebrord Snell.

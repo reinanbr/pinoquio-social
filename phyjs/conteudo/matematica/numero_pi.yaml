@@ -1,0 +1,20 @@
+# Conceito — escrito direto em português
+id: numero_pi
+tipo: conceito
+idioma: pt
+ordem: 18
+titulo: O Que É o π?
+gancho: π não é só "3,14". É uma razão que vale para *todo* círculo.
+equacao: '\pi = \frac{C}{d}'
+tags: [pi, geometria, numeros]
+legenda: >
+  π é a razão entre o comprimento e o diâmetro de qualquer círculo. É irracional (Lambert, 1761) e
+  transcendente (Lindemann, 1882), e por isso a quadratura do círculo é impossível.
+capitulos:
+  - texto: Pegue qualquer círculo. Divida o comprimento da volta pelo diâmetro. O resultado é sempre o mesmo.
+    tex: '\pi = \frac{C}{d} = 3{,}14159\ldots'
+  - texto: Do pires à roda-gigante, a razão é sempre π. Ela depende só da *forma*, não do tamanho.
+  - texto: π é irracional. Não é uma fração de inteiros, e as casas decimais nunca se repetem. Lambert provou isso em 1761.
+  - texto: Em 1882, Lindemann foi além. π não é raiz de nenhuma equação polinomial com coeficientes inteiros.
+  - texto: Por isso a *quadratura do círculo*, desafio de mais de 2.000 anos, é impossível com régua e compasso.
+curiosidade: Para navegar sondas pelo Sistema Solar, a NASA usa π com só 15 casas decimais.

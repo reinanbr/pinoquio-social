@@ -1,0 +1,29 @@
+# Equação — escrito direto em português
+id: eq_queda_livre
+tipo: equacao
+idioma: pt
+ordem: 20
+titulo: A Queda Livre
+gancho: Solte uma pedra de uma ponte e conte os segundos até a água. Dá para saber a *altura*.
+equacao: 'h = \frac{g\,t^2}{2}'
+tags: [gravidade, cinematica, quedalivre]
+legenda: >
+  Na queda livre a partir do repouso, a altura é g·t²/2: ela cresce com o quadrado do tempo. Sem ar,
+  todos os corpos caem juntos, como Galileu propôs e a Apollo 15 mostrou na Lua.
+simbolos:
+  - tex: h
+    nome: altura
+    texto: A distância que o corpo cai, partindo do repouso.
+    unidade: '\mathrm{m}'
+  - tex: g
+    nome: aceleração da gravidade
+    texto: Na Terra, cerca de 9,8 m/s². A velocidade cresce 9,8 m/s a cada segundo.
+    unidade: '\mathrm{m/s^2}'
+  - tex: 't^2'
+    nome: tempo de queda, ao quadrado
+    texto: Dobre o tempo e a altura *quadruplica*.
+    unidade: '\mathrm{s}'
+exemplo:
+  - tex: ['h = \frac{9{,}8 \cdot 2^2}{2}', 'h \approx 19{,}6\ \mathrm{m}']
+    nota: Uma queda de 2 s vem de uns 20 m, sem contar a resistência do ar.
+curiosidade: Em 1971, na Lua, o astronauta David Scott soltou um martelo e uma pena ao mesmo tempo. Sem ar, os dois tocaram o chão juntos.

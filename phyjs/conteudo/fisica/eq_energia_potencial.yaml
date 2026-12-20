@@ -1,0 +1,33 @@
+# Equação — escrito direto em português
+id: eq_energia_potencial
+tipo: equacao
+idioma: pt
+ordem: 21
+titulo: Energia Potencial Gravitacional
+gancho: Levantar um objeto *guarda energia* nele. Quanta? Esta equação diz.
+equacao: 'E_p = m\,g\,h'
+tags: [energia, gravidade, mecanica]
+legenda: >
+  A energia potencial gravitacional é massa vezes gravidade vezes altura. Ela fica guardada enquanto o
+  corpo está no alto e vira movimento quando ele cai. As hidrelétricas usam essa energia da água.
+simbolos:
+  - tex: 'E_p'
+    nome: energia potencial
+    texto: A energia guardada pela altura. Vira movimento quando o corpo cai.
+    unidade: '\mathrm{J}'
+  - tex: m
+    nome: massa
+    texto: Quanto de matéria o corpo tem.
+    unidade: '\mathrm{kg}'
+  - tex: g
+    nome: aceleração da gravidade
+    texto: Na Terra, cerca de 9,8 m/s².
+    unidade: '\mathrm{m/s^2}'
+  - tex: h
+    nome: altura
+    texto: Medida a partir de um nível escolhido como zero.
+    unidade: '\mathrm{m}'
+exemplo:
+  - tex: ['E_p = 1000\ \mathrm{kg} \cdot 9{,}8 \cdot 100\ \mathrm{m}', 'E_p = 980\,000\ \mathrm{J}']
+    nota: Uma tonelada de água a 100 m de altura guarda quase um milhão de joules.
+curiosidade: Na usina de Itaipu, a água cai de uma altura de cerca de 120 m antes de girar as turbinas.

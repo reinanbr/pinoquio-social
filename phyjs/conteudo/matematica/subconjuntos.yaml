@@ -1,0 +1,23 @@
+# Prova — escrito direto em português
+id: subconjuntos
+tipo: prova
+idioma: pt
+ordem: 24
+titulo: Quantos Grupos Dá Para Formar?
+gancho: Com 10 amigos, quantos grupos diferentes dá para montar, do vazio a todos juntos? *1.024*.
+equacao: '2^{10} = 1024'
+tags: [conjuntos, combinatoria, potencias]
+legenda: >
+  Um conjunto com n elementos tem 2ⁿ subconjuntos: para cada elemento há duas escolhas, entrar ou
+  não entrar. Por isso 10 elementos dão 1.024 subconjuntos, e 20 dão mais de um milhão.
+passos:
+  - tex: '\{a, b\}:\ \emptyset,\ \{a\},\ \{b\},\ \{a, b\}'
+    nota: Com 2 elementos há 4 subconjuntos, contando o vazio e o conjunto inteiro.
+  - tex: '2 \cdot 2 \cdot 2 \cdots 2'
+    nota: Para montar um grupo, decida elemento por elemento se ele *entra ou não*. Duas escolhas para cada.
+  - tex: '2^n'
+    nota: São n decisões independentes, então há 2ⁿ grupos possíveis.
+  - tex: '\{a, b, c\} \Rightarrow 2^3 = 8'
+    nota: Com 3 elementos, 8 subconjuntos.
+  - tex: '2^{10} = 1024'
+    nota: Com 10 amigos, 1.024 grupos. Com 20, mais de *um milhão*.

@@ -1,0 +1,20 @@
+# Conceito — escrito direto em português
+id: buraco_negro
+tipo: conceito
+idioma: pt
+ordem: 22
+titulo: O Que É um Buraco Negro?
+gancho: Um lugar de onde *nem a luz* consegue sair. Como isso é possível?
+equacao: 'r_s = \frac{2GM}{c^2}'
+tags: [buraconegro, gravidade, relatividade]
+legenda: >
+  Um buraco negro concentra tanta massa num espaço tão pequeno que nem a luz escapa. O raio do
+  horizonte é 2GM/c², uns 3 km para a massa do Sol.
+capitulos:
+  - texto: Para escapar da gravidade da Terra, um foguete precisa de 11,2 km por segundo. Mais massa concentrada, mais velocidade.
+  - texto: Se a massa ficar compacta o bastante, nem a luz, a 300 mil km por segundo, consegue sair.
+  - texto: A fronteira é o *horizonte de eventos*. Seu raio é o raio de Schwarzschild.
+    tex: 'r_s = \frac{2GM}{c^2}'
+  - texto: Para virar buraco negro, o Sol teria de caber numa bola de uns 3 km de raio. A Terra, numa de menos de 1 cm.
+  - texto: Em 2019, o Event Horizon Telescope mostrou a primeira imagem da sombra de um buraco negro, na galáxia M87.
+curiosidade: No centro da nossa galáxia há um buraco negro de cerca de 4 milhões de massas solares, o Sagitário A*.

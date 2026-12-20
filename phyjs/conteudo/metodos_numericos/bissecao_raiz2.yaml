@@ -1,0 +1,25 @@
+# Prova — escrito direto em português
+id: bissecao_raiz2
+tipo: prova
+idioma: pt
+ordem: 17
+titulo: Achando √2 pela Metade
+gancho: Para achar √2 basta perguntar *maior ou menor?* e cortar o intervalo ao meio.
+equacao: '\sqrt{2} \approx 1{,}41421'
+tags: [bissecao, raizes, aproximacao]
+legenda: >
+  O método da bisseção acha raízes cortando um intervalo ao meio, sempre do lado onde está a
+  resposta. Cada corte divide o erro por 2: com 20 cortes, √2 sai com erro menor que um milionésimo.
+passos:
+  - tex: '1^2 = 1 < 2 < 4 = 2^2'
+    nota: √2 está entre 1 e 2, porque 1² é menor que 2 e 2² é maior.
+  - tex: '1{,}5^2 = 2{,}25 > 2'
+    nota: Teste o meio, 1,5. Passou de 2, então √2 está entre 1 e 1,5.
+  - tex: '1{,}25^2 = 1{,}5625 < 2'
+    nota: Meio de novo, 1,25. Ficou abaixo, então √2 está entre 1,25 e 1,5.
+  - tex: ['1{,}375^2 \approx 1{,}89 < 2', '1{,}4375^2 \approx 2{,}07 > 2']
+    nota: Cada pergunta corta o intervalo pela metade.
+  - tex: '1{,}40625 < \sqrt{2} < 1{,}4375'
+    nota: Depois de 5 cortes, o intervalo já é menor que 0,04.
+  - tex: '\sqrt{2} \approx 1{,}41421'
+    nota: Com 20 cortes, o erro fica abaixo de um milionésimo. É o *método da bisseção*.

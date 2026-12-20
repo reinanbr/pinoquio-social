@@ -1,0 +1,29 @@
+# Equação — escrito direto em português
+id: eq_hooke
+tipo: equacao
+idioma: pt
+ordem: 19
+titulo: A Lei de Hooke
+gancho: Quanto uma mola estica? *Na proporção da força*. É assim que funciona a balança de mola.
+equacao: 'F = k \cdot x'
+tags: [mola, forca, elasticidade]
+legenda: >
+  Lei de Hooke: a força de uma mola é proporcional ao quanto ela é deformada. Vale enquanto a mola
+  não é esticada demais. Passando do limite elástico, ela fica deformada para sempre.
+simbolos:
+  - tex: F
+    nome: força
+    texto: A força que estica ou comprime a mola.
+    unidade: '\mathrm{N}'
+  - tex: k
+    nome: constante elástica
+    texto: A dureza da mola. Quanto maior, mais força para esticar.
+    unidade: '\mathrm{N/m}'
+  - tex: x
+    nome: deformação
+    texto: Quanto a mola esticou ou encolheu.
+    unidade: '\mathrm{m}'
+exemplo:
+  - tex: ['F = 200\ \mathrm{N/m} \cdot 0{,}05\ \mathrm{m}', 'F = 10\ \mathrm{N}']
+    nota: Uma mola de 200 N/m esticada 5 cm puxa com 10 N, o peso de cerca de 1 kg.
+curiosidade: Hooke publicou a lei em 1676 como um anagrama em latim, ceiiinosssttuv. Só em 1678 revelou a frase, ut tensio, sic vis (como a extensão, assim a força).

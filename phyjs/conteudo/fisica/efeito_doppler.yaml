@@ -1,0 +1,21 @@
+# Conceito — escrito direto em português
+id: efeito_doppler
+tipo: conceito
+idioma: pt
+ordem: 23
+titulo: O Efeito Doppler
+gancho: A sirene da ambulância fica *mais aguda* quando vem e mais grave quando vai. Por quê?
+equacao: 'f'' = f\,\frac{v}{v - v_f}'
+tags: [som, ondas, doppler]
+legenda: >
+  Quando a fonte de uma onda se aproxima, as cristas chegam mais juntas e a frequência sobe; quando se
+  afasta, a frequência cai. O mesmo efeito, na luz, revelou a expansão do universo.
+capitulos:
+  - texto: O som é uma onda. O tom depende da frequência, quantas cristas chegam ao seu ouvido por segundo.
+  - texto: Quando a sirene vem na sua direção, cada crista sai um pouco mais perto de você. As cristas chegam *apertadas*.
+  - texto: Mais cristas por segundo, som mais agudo. Quando ela se afasta, as cristas se espaçam e o som fica grave.
+    tex: 'f'' = f\,\frac{v}{v - v_f}'
+  - texto: Uma sirene de 700 Hz a 72 km/h, ou 20 m/s, chega até você a uns 743 Hz.
+    tex: 'f'' = 700 \cdot \frac{343}{343 - 20} \approx 743\ \mathrm{Hz}'
+  - texto: Com a luz é igual. Galáxias que se afastam têm a luz *desviada para o vermelho*. Foi assim que se viu o universo se expandir.
+curiosidade: Christian Doppler propôs o efeito em 1842. Em 1845, Buys Ballot o testou com músicos tocando num trem em movimento.
