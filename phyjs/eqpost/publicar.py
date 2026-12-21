@@ -306,7 +306,7 @@ def escolher_som(cel: Celular, som: dict, trilha: dict, avisos: list) -> None:
         aut = sorted((n for n in nos if cel.achar([som["escolhido"]["autor"]], [n])), key=lambda n: n["caixa"][1])
         return (tit[0]["texto"] if tit else ""), (aut[0]["texto"] if aut else "")
 
-    no = cel.esperar(som["abrir"], 15, avisos)
+    no = cel.esperar(som["abrir"], 30, avisos)   # 20/12/2026: 15 s foi pouco com o app lento
     if not no:
         raise Falha("o botão de adicionar som não apareceu")
     cel.tocar(no)
@@ -903,13 +903,18 @@ def publicar_rede(cel: Celular, rede: str, app: dict, pacote: str, tela, pasta: 
             cel.abrir_no_app(pacote, tela, uri)
         # o 1º passo com seletores diz se o vídeo abriu (o passo "som" traz o do editor)
         primeiro = next(p for p in app["passos"] if not p.get("voltar"))
-        if not pela_galeria and not primeiro.get("opcional") and not cel.esperar(
-                primeiro.get("editor") or primeiro.get("tocar") or primeiro.get("campo") or primeiro.get("publicar"),
-                max(primeiro.get("espera", 20), 45 if primeiro.get("som") else 0), avisos):
+        abriu = (primeiro.get("editor") or primeiro.get("tocar") or primeiro.get("campo")
+                 or primeiro.get("publicar"))
+        espera_abrir = max(primeiro.get("espera", 20), 45 if primeiro.get("som") else 0)
+        if not pela_galeria and not primeiro.get("opcional") and not cel.esperar(abriu, espera_abrir, avisos):
             log("    o app não abriu o vídeo: compartilhando de novo")
             cel.d.press("home")
             pausa(2, 4)
             cel.abrir_no_app(pacote, tela, uri)
+            # 20/12/2026 21:08: depois do 2º compartilhamento o robô seguiu direto e o editor do
+            # TikTok só apareceu depois da espera do botão de som. Agora espera o editor de novo.
+            if not cel.esperar(abriu, espera_abrir, avisos):
+                log("    o app ainda não mostrou o editor depois do 2º compartilhamento")
         etapa = "seguir os passos do app"
         conhecidas = list(pub.get("trilhas") or [])
         random.Random(f"reserva-{pasta.name}").shuffle(conhecidas)

@@ -41,6 +41,13 @@ Datas no horário de Brasília.
   mais de 8 s, para medir.
 - **TikTok (medido):** o campo de busca de sons levou 9, 13, 13 e 19 s para aparecer ao longo do dia.
   A espera passou de 20 para 35 s.
+- **TikTok (21:08, Céu da Semana):** o app não abriu o vídeo no 1º compartilhamento. Depois do 2º, o
+  robô seguiu direto e esperou só 15 s pelo botão "Adicionar som", e a tela salva mostra o editor
+  aberto com o botão logo depois. Agora, depois do 2º compartilhamento, o robô espera o editor de
+  novo (45 s), e a espera pelo botão de som passou para 30 s.
+- **Céu da Semana reprovado (21:00):** o pacote tinha sido gerado em 13/12, antes da zona segura e
+  do rodízio de visuais, e tinha texto embaixo dos botões da direita. A verificação reprovou, o
+  robô refez o pacote (visual lousa, 266 s) e publicou. Não há outros pacotes antigos na fila.
 - **gpcvsf, rio repetido:** a bacia do Rio Xingu saiu em 19 e 20/12. Desde 15/12 o template do
   slot "geo" é sorteado por peso, e os dois dias de cada par usavam o mesmo índice de rio. O
   satélite já mudava de lugar no dia ímpar, mas a bacia não. Agora a bacia também muda: no dia
