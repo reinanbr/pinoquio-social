@@ -315,7 +315,7 @@ def escolher_som(cel: Celular, som: dict, trilha: dict, avisos: list) -> None:
         # 20/12/2026 09:45: depois de trocar de faixa a folha de sons demorou a carregar, e a lupa
         # estava na tela logo depois dos 10 s de espera; agora são 25 s, e a demora vai para o log
         t0 = time.monotonic()
-        lupa = cel.esperar(som["pesquisar"], 25, avisos)
+        lupa = cel.esperar(som["pesquisar"], 45, avisos)   # 21/12: medida em 22 s
         if not lupa:
             raise Falha("a busca de sons não apareceu")
         if time.monotonic() - t0 > 8:
@@ -329,7 +329,7 @@ def escolher_som(cel: Celular, som: dict, trilha: dict, avisos: list) -> None:
         # 19/12/2026 13:13: o campo apareceu logo depois dos 10 s de espera. Medido em 20/12: 9, 13 e
         # 19 s (a página de busca carrega pela VPN). Agora são 35 s.
         t0 = time.monotonic()
-        campo = cel.esperar(som["campo"], 35, rascunho)
+        campo = cel.esperar(som["campo"], 50, rascunho)   # 21/12: medido em 29 s
         if campo and time.monotonic() - t0 > 8:
             log(f"    o campo de busca de sons demorou {time.monotonic() - t0:.0f} s para aparecer")
         if not campo and rascunho and cel.fechar_aviso(cel.nos(), rascunho):

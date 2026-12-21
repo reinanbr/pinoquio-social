@@ -4,6 +4,14 @@ O que mudou no Pinóquio Social, do mais novo para o mais velho. Cada entrada di
 aprendeu com os posts, os logs, os bloqueios e os erros, e o que passou a fazer diferente.
 Datas no horário de Brasília.
 
+## 21/12/2026: busca de sons do TikTok ainda mais lenta
+
+- Às 09:11 a lupa da busca de sons levou 22 s para aparecer (limite de 25 s) e o campo de busca
+  levou 29 s (limite de 35 s). O post saiu de primeira, mas perto do limite. Desde 19/12 as medidas
+  vêm subindo: campo em 9, 13, 19, 20 e agora 29 s.
+- As esperas passaram para 45 s (lupa) e 50 s (campo). Quando o elemento aparece antes, o robô
+  segue na hora, sem esperar o resto.
+
 ## 20/12/2026: busca de sons lenta no TikTok; rio repetido no gpcvsf
 
 ### Novo: 30 roteiros do phyjs
